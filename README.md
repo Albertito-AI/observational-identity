@@ -4,6 +4,8 @@
 
 ## What Does a Quantum Observer Remember? Entangled tests, repeated preparations and a law for finite lists
 
+[Zenodo · 10.5281/zenodo.25707555](https://doi.org/10.5281/zenodo.25707555)
+
 **Version 6.0 · 28 December 2026 · Albert Tan Sin Hon · [ORCID](https://orcid.org/0009-0001-8996-7933)**
 
 [32-page paper](v6/Observational_Identity_VI.pdf) · [Offline experiment](v6/Observational_Identity_VI_Lab.html) · [Mathematical source](v6/Observational_Identity_VI.tex) · [Numerical checks](v6/checks.txt)
