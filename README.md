@@ -4,6 +4,8 @@
 
 ## What Can an Infinite Record Reveal? Quantum copies on a schedule and the cost of choosing when to look
 
+[Zenodo · 10.5281/zenodo.25708596](https://doi.org/10.5281/zenodo.25708596)
+
 **Version 7.0 · 28 December 2026 · Albert Tan Sin Hon · [ORCID](https://orcid.org/0009-0001-8996-7933)**
 
 [30-page paper](v7/Observational_Identity_VII.pdf) · [Offline experiment](v7/Observational_Identity_VII_Lab.html) · [Mathematical source](v7/Observational_Identity_VII.tex) · [Numerical checks](v7/checks.txt)
