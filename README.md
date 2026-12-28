@@ -4,6 +4,8 @@
 
 ## The Geometry of the Unknowable. Local sensitivity, global identification and the cost of feedback
 
+[Zenodo · 10.5281/zenodo.25706215](https://doi.org/10.5281/zenodo.25706215)
+
 **Version 4.0 · 28 December 2026 · Albert Tan Sin Hon · [ORCID](https://orcid.org/0009-0001-8996-7933)**
 
 [29-page paper](v4/Observational_Identity_IV.pdf) · [Offline experiment](v4/Observational_Identity_IV_Lab.html) · [Mathematical source](v4/Observational_Identity_IV.tex) · [Numerical checks](v4/checks.txt)
