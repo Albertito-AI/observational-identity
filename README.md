@@ -4,6 +4,8 @@
 
 ## How Much of Reality Can a Finite Mind Remember? The cost of quantum deadlines and rare overruns in sequential decisions
 
+[Zenodo · 10.5281/zenodo.25714091](https://doi.org/10.5281/zenodo.25714091)
+
 **Version 8.0 · 28 December 2026 · Albert Tan Sin Hon · [ORCID](https://orcid.org/0009-0001-8996-7933)**
 
 [32-page paper](v8/Observational_Identity_VIII.pdf) · [Offline experiment](v8/Observational_Identity_VIII_Lab.html) · [Mathematical source](v8/Observational_Identity_VIII.tex) · [Numerical checks](v8/checks.txt)
