@@ -1,0 +1,35 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Same distances, different decisions</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152d42;background:#f5f4f0;font:17px/1.55 Georgia,serif}
+main{margin:0 auto;max-width:940px;padding:clamp(15px,4vw,48px)}header,small,label,strong,button,output,footer{font-family:system-ui,sans-serif}
+header,footer{color:var(--a);font-size:13px;font-weight:660;letter-spacing:.09em}header{border-bottom:1px solid #ccd3d3;padding-bottom:16px}h1{font-size:clamp(32px,5vw,48px);line-height:1.13;margin:24px 0 10px}p{margin:10px 0 18px}section{padding:clamp(14px,3vw,25px);background:white;border-radius:12px}
+.controls,.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}label,output{font-weight:640;font-size:14px}output{float:right;color:var(--a)}input{display:block;accent-color:var(--a);width:100%;margin:13px 0 8px}
+svg{display:block;margin:12px auto;width:100%;max-width:680px}svg text{font:16px system-ui;fill:#152d42}strong{font-size:24px;color:var(--a);display:block}
+button{background:var(--a);color:white;border:0;font-weight:620;padding:11px 16px;border-radius:5px;cursor:pointer}
+small{display:block;font-size:14px}footer{letter-spacing:0;margin-top:18px}a{color:inherit}button:focus-visible{outline:3px solid #d48c48;outline-offset:2px}
+@media(max-width:580px){.controls,.grid{grid-template-columns:1fr} body{font-size:16px}svg text{font-size:20px}}
+</style>
+<body style="--a:#49328a"><main><header>ATLAS OPEN MATHEMATICS &nbsp; / &nbsp; OBSERVATIONAL IDENTITY IV</header><h1>Same distances, different decisions</h1><p>Both instruments preserve every pairwise Hellinger distance. Limit the number of command sequences available to the observer and see how well the observer can reproduce the wider experiment.</p>
+<section><div class="controls"><label>Target width q<output id="a0v"></output><input type="range" id="a0" min="2" max="32" step="1" value="4"></label><label>Observer width p<output id="a1v"></output><input type="range" id="a1" min="1" max="32" step="1" value="1"></label><label>Blocks K<output id="a2v"></output><input type="range" id="a2" min="2" max="80" step="1" value="12"></label><label>Alternatives N<output id="a3v"></output><input type="range" id="a3" min="2" max="5000" step="1" value="1000"></label></div><svg id="plot" viewBox="0 0 520 220" role="img" aria-label="Three total variation errors or bounds for the analytic example, shifted bit, and unrestricted supremum."></svg>
+<div class="grid" aria-live="polite"><div><small>Sharp supremum over examples</small><strong id="left"></strong></div><div><small>Certified lower bound in this family</small><strong id="right"></strong></div></div><p id="note"></p>
+<button id="reset">Restore example</button></section><p>The block construction uses analytic response laws with one real parameter. A weak identifying bit uses τ = 0.001. The shifted-bit calculation refers to a separate experiment. Width counts complete command sequences per fixed seed. The supremum permits arbitrarily large finite output alphabets. The lower bound uses an algebraic estimate without constructing the very large set of readings.</p>
+<footer>Albert Tan Sin Hon · 28 December 2026 · <a href="https://github.com/Albertito-AI/observational-identity">Source and paper</a> · CC BY 4.0 / MIT</footer></main>
+<script>
+const el=id=>document.getElementById(id), txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>', rect=(x,y,w,h,col)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+col+'"/>'
+const controls=[...document.querySelectorAll('input')];
+const run=()=>{let args=controls.map(a=>{el(a.id+'v').textContent=a.value;return Number(a.value)});update(...args)}
+controls.forEach(c=>c.oninput=run);el('reset').onclick=()=>{controls.forEach(c=>c.value=c.defaultValue);run()}
+
+function update(q,p,k,n){
+ const used=Math.min(q,p),limit=1-used/q,z=(1+1/n)/Math.sqrt(n*(1+2/n**2+1/n**3)),a=z*z/(1+z*z)
+ const certified=Math.max(0,limit*((1-a)**k-1/k)-.001),bit=limit*.10903626339714512
+ const pct=x=>(100*x).toFixed(3)+'%'
+ let bar=(y,t,v,c)=>txt(25,y,t)+txt(379,y,pct(v))+rect(25,y+10,462,16,'#ebe8f0')+rect(25,y+10,462*v,16,c)
+ el('plot').innerHTML=bar(25,'Supremum',limit,'#49328a')+bar(96,'Block lower bound',certified,'#00635c')+bar(167,'Exact shifted-bit error',bit,'#b44b2f')
+ el('left').textContent=pct(limit);el('right').textContent=pct(certified)
+ el('note').textContent=p>=q?'All the target commands are available. Exact simulation is possible.':'The controller can use '+used+' out of '+q+' possible sequences. The block construction certifies at least '+pct(certified)+' error in total variation. A lower bound of zero alone would leave the outcome open.'
+}
+
+run()
+</script></body></html>

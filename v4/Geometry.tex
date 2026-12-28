@@ -1,0 +1,66 @@
+\bpage{A clock without a counter}
+Imagine a clock with one hand and no counter for completed turns. A small movement of the hand is easily recognised. An hour can be lost without leaving any trace at all. A second instrument, exceedingly insensitive to a small change, may keep precisely the information the first throws away.
+
+It would be natural to equip the states of this clock with a distance, declaring two states close if no affordable experiment can easily separate them. To propose a distance is to risk losing information. A severe test is whether two devices which induce the same geometry can be used interchangeably, without knowledge of the true state.
+
+\feature{Even the entire array of pairwise Hellinger distances of every permitted policy can leave a large error in the simulation of one observation by another. This happens already with strictly positive probabilities and known analytic response laws.}
+
+The third study \cite{III} asked whether it pays to ask a preliminary question before sacrificing a detector. Here a preliminary observation may instead determine which of many subsequent commands should be sent. I distinguish the number of available courses of action, the number of rounds and the total energy. Each can be restricted while the others remain ample.
+
+\lead{Three comparisons}
+A pairwise calculation gives the experimenter two proposed worlds before the experiment is designed. A uniform calculation asks for one design to confront every pair supplied later. A simulation calculation asks for enough information to reproduce the record of another device, whatever question will later be asked of it. These tasks admit distinct numerical answers. All laws and all prices are public in the models below. The unknown is the underlying parameter.
+
+\bpage{What counts as a possible observation}
+Let $x$ range over a domain in $\R^a$. For now the horizon, command sets and alphabets of replies are finite. A policy assigns a legal command to each available history. Earlier commands can close a port, exhaust a budget or use up a time slot. Admissibility depends only on the recorded history. Any failure carrying information about $x$ must be modelled as an outcome. Pad a stopped history with deterministic blanks on its singleton alphabet.
+
+At an active node the next reply has strictly positive probabilities $K_x(z\mid h,u)$ on a fixed alphabet, twice continuously differentiable near the parameter. Here $h$ is the preceding record and $u$ denotes the command or command prefix as required. A deterministic policy $\pi$ induces a law $P_x^\pi$ on its leaves by multiplying conditional probabilities. Commands are recoverable from the observations and rule. For a randomised procedure keep a parameter-independent seed in the record. Pre-sampling its private draws reduces it to a mixture of the finitely many deterministic trees.
+
+\lead{A convention with a factor of two}
+Use $\psi_\pi(x)=(\sqrt{P_x^\pi(z)})_z$ and
+\[
+ D_\pi(x,y)=\|\psi_\pi(x)-\psi_\pi(y)\|_2,\qquad
+ D(x,y)=\max_\pi D_\pi(x,y).
+\]
+Our squared Hellinger distance is twice one minus the affinity. It ranges from zero to two. With the seed recorded, the squared distance of a mixture is the mixture of the squared distances by direct integration. Erasing information can only reduce this chord by Cauchy--Schwarz.
+
+Each chord obeys the triangle inequality. So does their maximum. Its zero classes consist exactly of states giving the same law under every policy. Identifying each zero class gives a metric space. Equality is tested under the same schedule in the two worlds. The test does not permit a relabelling chosen with knowledge of the world.
+
+\bpage{The lengths induced by intervention}
+Let $I_\pi(x)$ be the Fisher matrix of the entire leaf law. Then
+\[
+ F_x(v)=\max_\pi\|\dd\psi_\pi(x)v\|_2
+       =\tfrac12\max_\pi\sqrt{v^\top I_\pi(x)v}.
+\]
+This follows by differentiating each square root. $F$ is a continuous field of seminorms, a norm where the joint derivative has trivial kernel. The largest quadratic need not be differentiable where optimisers exchange places. We do not assume a smooth Riemannian metric.
+
+\begin{theorem}[Chords and lengths]\label{thm:length}
+For an absolutely continuous parameter path $\gamma$ with compact image in the domain, its length computed by sums of $D$ over partitions is
+\[
+                \ell(\gamma)=\int_0^1 F_{\gamma(t)}(\dot\gamma(t))\,\dd t .
+\]
+The infimum $d(x,y)$ over such paths between the prescribed representatives dominates $D(x,y)$. An empty infimum is infinite.
+\end{theorem}
+\begin{proof}
+Map the path by $\Psi=(\psi_\pi)_\pi$ into the finite product of the Euclidean leaf spaces equipped with the maximum of their norms. $D$ is the induced chord. The image is absolutely continuous by the chain rule on the compact path. Its derivative has norm $F_{\gamma(t)}(\dot\gamma(t))$ almost everywhere. The integral bounds every partition sum by the fundamental theorem of calculus. For the reverse inequality use dyadic partitions. Their sums are the integrals of the norms of the interval averages of the derivative. These averages converge in $L^1$ by approximation with continuous functions and contractivity of averaging. This gives equality. The triangle inequality yields the last assertion.
+\end{proof}
+
+At an interior point Taylor expansion also gives $D(x,x+h)=F_x(h)+O(|h|^2)$ uniformly on compact subsets, by finiteness. In the special case of one unrestricted probability simplex, square-root coordinates give the spherical geometry discussed in \cite[Section 3.2]{Mielke}. The maximum over policies gives a different geometry.
+
+\bpage{What the metric remembers}
+There is a distinction between travelling along parameter paths and moving inside the observation space. The latter space is the image of $\Psi$. Its own path metric permits every continuous rectifiable image path, even one with no lift joining the specified representatives. It is bounded below by $D$ and above by $d$. Where $\Psi$ is a smooth embedding with locally Lipschitz inverse on its image, the two path metrics coincide. Indeed, use arc length on a rectifiable image path, cover its compact image by finitely many inverse charts and subdivide using a Lebesgue number. The lifted path is absolutely continuous. The clock example below shows why omitting the lifting condition would be dangerous.
+
+\lead{How to calculate the local norm}
+The score increment at each stage has conditional mean zero because the next probabilities sum to one. Cross terms in the second moment of the sum of scores vanish by conditioning on the earlier history. In direction $v$ the Fisher information is therefore an expected sum of local rewards
+\[
+ J_x(h,u;v)=\sum_z\frac{(\partial_v K_x(z\mid h,u))^2}{K_x(z\mid h,u)}.
+\]
+Start at zero on the leaves. Taking the maximum over legal commands of the immediate reward plus the mean of the child values gives $4F_x(v)^2$ at the root by induction. For the chord use leaf values one, minimise over commands and sum the child values with weights $\sqrt{K_xK_y}$. The root gives $1-D^2/2$. These recursions agree to second order after scaling. The best command can change at a finite separation.
+
+\lead{Decision errors}
+For two equiprobable states the best error for a given policy is $(1-\mathrm{TV})/2$, where $\mathrm{TV}$ is half the sum of absolute differences. The identity $|p-q|=|\sqrt p-\sqrt q|(\sqrt p+\sqrt q)$ and Cauchy--Schwarz give
+\[
+          D_\pi^2/2\ \le\ \mathrm{TV}\ \le\
+                        D_\pi\sqrt{1-D_\pi^2/4}.
+\]
+These are bounds. Equality of Hellinger chords alone does not promise equality of even the simplest decision risks.
+

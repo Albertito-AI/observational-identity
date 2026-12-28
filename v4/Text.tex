@@ -1,0 +1,89 @@
+\par\smallskip{\footnotesize\color{slate}A shifted binary sensor preserves every Hellinger distance. The best conversion of a missed reading back to the target still leaves an error. The two extremes balance in Proposition~\ref{prop:bit}.}
+\lead{Abstract}
+What would we lose if we knew every statistical distance between possible worlds? I consider observers who may act on earlier replies but have a limited number of possible command sequences per fixed private seed. If the target can use $q$ sequences and its imitator only $p\le q$, the sharp supremum of the least worst-case error of simulation in total variation is $1-p/q$. This remains true with a single identifiable analytic parameter, positive probabilities and identical Hellinger distances under every policy. The number of possible readings may grow. I derive sharp bounds on the loss of distance under restricted feedback, give an instrument that is locally optimal everywhere yet blind to entire turns of a clock, and solve a separate allocation problem for destructive detectors. The examples separate local sensitivity, global identification and the ability to answer a later question.
+\input{cover.inc}
+\input{Geometry}
+\bpage{What it means to reproduce an experiment}
+Let $P_x$ be the law available to an observer and $Q_x$ the record she has been asked to reproduce. The observer can use any stochastic processing rule $K$ independent of $x$. The one-sided deficiency, with the total variation convention used here, is
+\[
+             \inf_K\sup_x\|KP_x-Q_x\|_{\rm TV}.
+\]
+If this is small, every decision based on the second record can be carried out approximately with the first. For a reward in $[0,1]$, compose its decision rule with $K$. At each $x$ the reward discrepancy is bounded by total variation by integration of level sets. A prior producing a gap in optimal expected reward consequently proves a lower bound. The simulations below allow the output label itself to be changed.
+
+This decision criterion comes from the classical comparison of experiments \cite{Blackwell,LC}. In our use, the observer may first optimise the available experiment subject to a command restriction. All the postprocessing and the experimental rule must work simultaneously at every parameter. Neither is allowed to depend on the comparison which will eventually be requested.
+
+\lead{A place among existing questions}
+The chord calculation uses square-root probabilities, the design argument uses a finite convex game, and the operational comparison uses deficiency. These methods are established. The issue is how far their answers can separate under the very same restriction on control. In particular, a pointwise maximum over experiments can discard which experiment gave each maximum. Theorem~\ref{thm:sharpTV} removes that explanation by making \emph{every} experiment have the same chord for the same pair.
+
+For another distinction, in controlled binary hypothesis testing a fixed policy can already attain an asymptotic error exponent under suitable hypotheses \cite[Proposition 1]{NAV}. Here the target can be a whole finite record, and the question need not be binary. Later a separate Gaussian example will show exactly when a pair can be treated without feedback in that model.
+
+\input{Design}
+\input{Adaptive}
+\bpage{Reading the bound as an experiment}
+Suppose four second commands might be needed and only one may be fixed in advance. The three examples below all give the restricted observer the entire pairwise geometry of the target.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Instrument or class & Least worst error of simulation\\\midrule
+All routes have the identical law & $0$\\
+Shifted terminal bit, Proposition~\ref{prop:bit} & $0.0817772$ approximately\\
+Supremum in Theorem~\ref{thm:sharpTV} & $0.75$\\\bottomrule
+\end{tabular}
+\end{center}
+\fig{width.pdf}{On the left is the sharp supremum. On the right is the positive part of $(1-a)^K-1/K$ in the block example before the optional identifying bit. The number of alternatives per block must grow if the bound is to approach one in this construction.}
+
+The number $0.75$ is an asymptotic worst case over instruments. It is not a misclassification probability measured in a sensor. With only two possible terminal letters the upper bound in the same comparison is $0.375$. The quantitative argument therefore has a price in observable complexity. Charging for that complexity would impose a further physical restriction.
+
+The common distance in the shifted example agrees across policies within that example. The examples in the table need not have the same metric as one another. The direction of simulation matters as well. The target controller, allowed the wider choice, could always elect to use the narrower policy.
+
+\input{Gaussian}
+\bpage{Attempts to evade the examples}
+\lead{A hidden return channel}
+If the laboratory is allowed to command its own detector on receipt of the first label, the observer may be implementing the full policy despite having sent only one message. The restriction counts distinct command sequences at the apparatus for a fixed private seed. Delegating the choice does not reduce that count. Conversely a prior random choice among a million fixed schedules has width one under this convention.
+
+\lead{Hardware failures}
+The simulation with erasure uses a legal continuation at the point of departure. If legal words can be disabled by a random reply, a preselected word might be impossible. For example a first fair bit could make only the matching second action safe. Each width-one policy would then fail on some histories. The uniform pruning formula is not a theorem for that device.
+
+\lead{A different notion of the same}
+Zero distance for two states of a fixed observation scheme means equality of the admissible laws. Equal distances for two schemes compare numerical functions on pairs. An orthogonal operation on square roots can preserve all these numbers while no stochastic operation on sampled observations implements the transformation. Knowing the response functions, including the transformation itself, does not supply the missing observation.
+
+\lead{A question still open}
+For two replies, fix the number of terminal symbols, a lower probability bound on each and a uniform derivative bound. What is the sharp simulation loss subject to the common chord condition? The finite alphabet estimate and the binary example give upper and lower tests. The large-block argument cannot decide the fixed-alphabet extremum. A further problem would charge for the memory needed to represent each possible reply.
+
+\feature{The geometric information tells us which states a policy separates and at what local rate. To decide whether the policy can replace another in every later enquiry we must also ask which transformations of records it permits.}
+
+\bpage{Reproduction and limits of the evidence}
+The companion experiment lets the reader alter the two widths and the size of the block construction. The guaranteed discrepancy from the analytic construction is clipped at zero and includes the cost of a weak identifying bit. The laboratory calculates a bound. It does not construct the interpolation polynomial for a parameter list whose length grows exponentially.
+
+The numerical programme independently optimises a two-point comparison by linear programming, compares the Gram matrices of the reflected blocks and checks the equality of the ordinary mixture with the special law. In the shifted-bit problem at $p=1,q=2$, a comparison with upper angle $\pi/3-10^{-7}$ gives $0.054518125$, against a limiting value $0.054518132$. A finite linear programme only tests its own prior support. The uniform assertion follows from the opposing analytic bounds.
+
+For the array at $m=k=8$, $E=6$, the following are squared ratios to the optimised pairwise chord. The optimal number $j$ falls as overhead increases.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}\toprule
+Charge $c$ & $j$ & Guaranteed squared ratio\\\midrule
+0 & 8 & 0.528945\\
+0.25 & 7 & 0.399479\\
+0.50 & 4 & 0.317357\\
+1 & 3 & 0.238653\\
+2 & 2 & 0.160979\\\bottomrule
+\end{tabular}
+\end{center}
+A separate mesh over doses checks the two-port boundary. No statistical data from an observatory enter these calculations.
+
+\lead{Provenance}
+Albert Tan Sin Hon, 28 December 2026. OpenAI Codex assisted with research, mathematical arguments, drafting, computation, figures and internal adversarial review. Some reviewers also developed the arguments. This working paper has not undergone independent journal review. No claim of historical priority is made.
+
+\clearpage\begingroup\small
+\begin{thebibliography}{10}
+\bibitem{III} A. Tan Sin Hon. \emph{When Is a Question Worth Asking?} Observational Identity III (2026). \href{https://doi.org/10.5281/zenodo.25705653}{Zenodo 25705653}.
+\bibitem{Mielke} A. Mielke. Some notes on the Hellinger distance and various Fisher--Rao distances. \pre{2510.02537}, Section 3.2.
+\bibitem{Blackwell} D. Blackwell. Equivalent comparisons of experiments. \emph{Annals of Mathematical Statistics} 24 (1953), 265--272. \href{https://doi.org/10.1214/aoms/1177729032}{doi:10.1214/aoms/1177729032}.
+\bibitem{LC} E. Mariucci. Le Cam theory on the comparison of statistical models. \pre{1605.03301}, Definitions 2.5 and 2.6.
+\bibitem{NAV} S. Nitinawarat, G. Atia and V. V. Veeravalli. Controlled sensing for multihypothesis testing. \pre{1205.0858}, Proposition 1.
+\bibitem{KW} J. Kiefer and J. Wolfowitz. The equivalence of two extremum problems. \emph{Canadian Journal of Mathematics} 12 (1960), 363--366. \href{https://doi.org/10.4153/CJM-1960-030-4}{doi:10.4153/CJM-1960-030-4}.
+\bibitem{DMS} H. Dette, V. B. Melas and P. Shpilev. Robust $T$-optimal discriminating designs. \pre{1309.4652}, standardised maximin criterion and the efficiency in (2.4).
+\bibitem{PP} A. P\'azman and L. Pronzato. Optimum design accounting for the global nonlinear behavior of the model. \pre{1310.5559}, Section 7.2.
+\bibitem{BP} M. Boreale and F. Pampaloni. Quantitative information flow under generic leakage functions and adaptive adversaries. \emph{Logical Methods in Computer Science} 11(4), article 5 (2015), \pre{1507.05766}, Theorem 4.5.
+\bibitem{AFS} A. Argyriou, R. Foygel and N. Srebro. Sparse prediction with the $k$-support norm. \emph{Advances in Neural Information Processing Systems} 25 (2012), \href{https://papers.nips.cc/paper_files/paper/2012/file/99bcfcd754a98ce89cb86f73acc04645-Paper.pdf}{conference paper}, Section 2.1.
+\end{thebibliography}\endgroup
+

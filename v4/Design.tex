@@ -1,0 +1,75 @@
+\bpage{A single experiment for all pairs}\label{sec:design}
+Knowing the best test for every proposed pair is a privilege. Before collecting the data one may not know which pair a critic will propose. Can one procedure give a substantial fraction of the best distance for every pair?
+
+Let $M$ be the number of deterministic policies under consideration, and let $D_i$ denote their individual chords. A single random experiment chooses $i$ with probability $w_i$ independently of the parameter and records the index. For $D(x,y)>0$ form the vector
+\[
+ s_i(x,y)=\frac{D_i(x,y)^2}{D(x,y)^2},\qquad
+ K=\overline{\{s(x,y):D(x,y)>0\}}\subset[0,1]^M .
+\]
+Assume $K$ nonempty. Every vector in it has largest coordinate one. The worst squared efficiency of the experiment and its best possible value are
+\[
+ b(w)=\min_{s\in K}w\cdot s,\qquad b_*=\max_{w\in\Delta_M} b(w)
+\]
+with $\Delta_M$ the probability simplex. The retained index is essential. Erasing it could average away the very difference of interest.
+
+\begin{theorem}[A certificate using at most $M$ comparisons]\label{thm:cert}
+The squared efficiency satisfies
+\[
+ b_*=\min_{u\in\operatorname{conv} K}\max_i u_i\ \ge\ \frac1M .
+\]
+There are optimal $w,u$ such that $u$ mixes at most $M$ vectors in $K$, each satisfying $w\cdot s=b_*$. Every policy used by $w$ satisfies $u_i=b_*$. Conversely the inequalities $w\cdot s\ge b$ for all $s\in K$ and $u_i\le b$ for all $i$ certify $b_*=b$ whenever $u\in\operatorname{conv}K$ and $w\in\Delta_M$.
+\end{theorem}
+Members of the closure may be limiting comparisons. Requiring every witness to be a pair of distinct states would falsely assert attainment away from a diagonal.
+
+\bpage{The dimension that enters the guarantee}
+\begin{proof}[Proof of Theorem~\ref{thm:cert}]
+The convex hull is compact in finite dimension. If $b=\min_u\max_i u_i$, it is disjoint from the open box $\{v:v_i<b\ \forall i\}$. A separating functional must have nonnegative coordinates because the box extends indefinitely downwards. Normalise them to sum to one. The supremum on the box is $b$, giving $w\cdot s\ge b$. The reverse bound follows by evaluation at a minimiser $u$. Equality in the two averages forces both support conditions. The relevant face lies in one affine hyperplane, so by convex reduction at most $M$ points suffice. Indeed, any longer list admits an affine dependence, along which weights can be moved until one vanishes. Uniform $w$ gives $1/M$. The converse follows from the same two bounds.
+\end{proof}
+
+\lead{A rank refinement}
+Let $\Psi=(\psi_1,\ldots,\psi_M)$ be the concatenation of all square-root vectors. Let $V$ be the span of its differences, $r=\dim V>0$. On $V$ let $A_i$ be the compression of the orthogonal projection onto block $i$. Then $\sum_i A_i=I_V$. Choose $w$ maximising $\det A$ for $A=\sum_i w_i A_i$. Uniform weights give a positive determinant. The derivative of $\log\det$ towards each vertex gives $\operatorname{tr}(A^{-1}A_i)\le r$. Since a positive matrix has largest eigenvalue at most its trace,
+\[
+ A_i\preceq rA,\qquad b_*\ge 1/\min(M,r).
+\]
+This is the classical determinant design argument \cite{KW} used on the span of chords. The same reasoning on the span of derivatives at a single point of positive derivative rank gives the local bound $1/\operatorname{rank}\dd\Psi$. It allows a different design at each point. Replacing $r$ in the global conclusion by the dimension of the parameter space is in general false.
+
+The efficiency objective belongs to the family of standardised maximin designs \cite{DMS}. The distinction between a local derivative and a distant comparison has precedents in extended optimal design \cite[Section 7.2]{PP}. Here the denominator for each pair is the best feasible experiment for that very pair.
+
+\bpage{One parameter, arbitrarily many indispensable probes}
+\label{sec:analytic}
+Let $m\ge1$. A parameter $t$ moves in $[0,m]$. The first instrument reads a phase which completes one turn per unit time. It has three outcomes. Its vector of square-root probabilities is
+\[
+ \psi_0(t)=\sqrt{1-r_0^2}\,e+
+       r_0\big(u\cos(2\pi t)+v\sin(2\pi t)\big),
+\]
+where $e=(1,1,1)/\sqrt3$, $u,v$ complete an orthonormal basis and $0<r_0<1/\sqrt3$. Every entry is positive by Cauchy--Schwarz, since $u_i^2+v_i^2=2/3$. Its speed is $2\pi r_0$ everywhere. Its chord between any adjacent integers vanishes.
+
+There are also $m$ binary probes. For $1\le j\le m$ let $P_j$ be the interpolation polynomial of degree at most $m$ with
+\[
+                 P_j(i)=\mathbf1_{\{i\ge j\}}\quad(0\le i\le m).
+\]
+Between integer instants use the clock
+\[
+         \tau(t)=t-\sin(2\pi t)/(2\pi).
+\]
+It is strictly increasing, fixes every integer and has $\tau'(i)=0$ at those integers. Give probe $j$ the square-root vector $(\cos\alpha_j,\sin\alpha_j)$ with $\alpha_j(t)=\pi/4+\epsilon P_j(\tau(t))$. Compactness permits $\epsilon>0$ so small that each angle lies strictly in $(0,\pi/2)$ and $\epsilon|(P_j\circ\tau)'|<2\pi r_0$ everywhere. All kernels are positive and analytic on a neighbourhood of the interval. The single legal exposure is destructive.
+
+\begin{theorem}[An optimal local instrument can be globally blind]\label{thm:analytic}
+This one-parameter family is identifiable. The phase instrument alone uniquely maximises local speed at every point and gives exactly the full length of every path. Its worst chord efficiency is zero. The globally optimal squared efficiency of any single randomised design is exactly $1/(m+1)$, attained uniquely by equal weights.
+\end{theorem}
+Here all path lengths for the phase instrument are evaluated along the original parameter paths. Identification of their endpoints in the quotient is a separate operation.
+
+\bpage{Making the comparison at a finite separation}
+\begin{proof}
+The polynomial identity $\sum_jP_j(t)=t$ holds by interpolation. The angles are recovered from the binary laws on the specified interval. Their sum therefore recovers $\tau(t)$ and hence $t$. The strict speed inequalities prove the assertion about paths and local optimality.
+
+Each pair $j-1,j$ isolates probe $j$, so a guarantee $b$ requires $w_j\ge b$ for every $j\ge1$. The normalised chord vector at $0,t$ tends to the phase vertex as $t\downarrow0$, because the auxiliary speeds vanish and the phase speed does not. Thus $w_0\ge b$ as well. Summing gives $b\le1/(m+1)$, with equality forcing all weights equal. Theorem~\ref{thm:cert} supplies the matching lower bound.
+\end{proof}
+
+A locally optimal observation can therefore fail at a visible scale of the parameter even if all its local distances are exactly right. With the phase alone the quotient of the interval is a circle. It permits a constant path between the images of two adjacent integers. The original interval requires positive length between them. This distinction would disappear if one only recorded the local Fisher information.
+
+
+\fig{phase.pdf}{Three auxiliary probes, with $r_0=0.30$ and $\epsilon=0.12$. Left, every auxiliary speed is dominated. Right, normalised squared chords for the comparisons $(0,t)$, up to the first return. The limiting point at zero belongs to the closure in Theorem~\ref{thm:cert}.}
+
+\lead{Small calibration errors}
+The strict local speed gap survives sufficiently small smooth perturbations on the compact interval. At each of the finitely many witness pairs the best chord is positive. The normalised vector there therefore varies continuously. The same holds for the limiting vector at zero by its nonzero speed. If the off-axis entries of each witness are at most $\xi$, then $b(w)\le\min_i w_i+\xi$. Thus exact blindness is fragile while a severe loss of efficiency persists.

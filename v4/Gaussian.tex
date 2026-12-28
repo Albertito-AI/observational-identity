@@ -1,0 +1,80 @@
+\bpage{Charging each exposure}
+\label{sec:array}
+The finite theory counts possible responses. What if a fixed transmitter and a distant laboratory limit both energy and time? Consider the following separate experiment with continuous outputs. There are $m$ one-use detectors. At port $i$ a pulse of dose $e_i\ge0$ produces
+\[
+            Y_i=\sqrt{w(e_i)}\,x_i+Z_i,\qquad w(e)=1-e^{-e}.
+\]
+The independent $Z_i$ are standard normal, the unknown vector $x$ is in $\R^m$, and the dose unit is the saturation scale. Use $w(0)=0$ for an unused detector. An active detector also costs $c\ge0$. Every realised schedule must satisfy
+\[
+       \sum_i e_i+c\,\#\{i:e_i>0\}\le E,\qquad
+                   \#\{i:e_i>0\}\le k,\qquad E>c,\quad 1\le k\le m .
+\]
+A detector is destroyed by one exposure. No reset occurs. Commands and replies are serial and each completed exchange takes time $\tau>0$. With time allowance $H\ge\tau$ one may take $k=\min(m,\lfloor H/\tau\rfloor)$. For stations at rest at separation $R$ and propagation speed $v$, $2R/v$ is a possible round trip before any processing delay. No station may transmit additional measurements outside this interface.
+
+Admit measurable rules selecting the next unused port and dose after each reply, with a recorded independent seed. Pad after stopping with independent parameter-free noise. Let $\mathcal A$ be the compact union of feasible allocations, including zero, and define
+\[
+ V(z)=\max_{e\in\mathcal A}\sum_i w(e_i)z_i^2,\qquad
+                   N(z)=\tfrac12\sqrt{V(z)}.
+\]
+It is a norm since single-port choices separate vectors and each fixed allocation supplies a seminorm. The full parameter space is used so that a local perturbation along every coordinate is always legal.
+
+\bpage{In this array feedback gains nothing for a named pair}
+\begin{theorem}[An exact budget geometry]\label{thm:array}
+For $\Delta=x-y$ the maximum chord and the path distance satisfy
+\[
+       D(x,y)^2=2(1-e^{-V(\Delta)/8}),\qquad
+       F_x(v)=N(v),\qquad d(x,y)=N(\Delta).
+\]
+No adaptive rule improves the first expression over a predetermined allocation. In the formula for $V$, at fixed active count one need only try ports with the largest $|z_i|$.
+\end{theorem}
+\begin{proof}
+For the standard normal density $\phi$, taking the geometric mean of $\phi(t-a)$ and $\phi(t-b)$ produces $\phi(t-(a+b)/2)\exp(-(a-b)^2/8)$. At the same recorded history the command is the same under both hypotheses. Multiplying conditional densities, including the common seed measure, gives the affinity under a policy $\pi$ as
+\[
+ \int \sqrt{\dd P_x^\pi\,\dd P_y^\pi}
+  =\avg_{(x+y)/2}^{\pi}\exp\left(-\tfrac18
+             \sum_i w(e_i)\Delta_i^2\right).
+\]
+This equality uses the linear mean at every history. The exponent is at least $-V(\Delta)/8$ pathwise, and a constant optimal allocation gives equality. Expansion at zero supplies $F$ and the norm triangle inequality gives the distance, attained on a segment. Swapping an active dose to a larger available magnitude never decreases the objective.
+\end{proof}
+
+For a candidate support $J$ of size $j$ with $E>jc$, solve
+\[
+ e_i=\big[\log(z_i^2/\xi)\big]_+,\qquad
+                  \sum_{i\in J}e_i=E-jc .
+\]
+Take a zero dose for zero magnitude. This is the concave maximum by equal marginal gains on positive entries and smaller gains at unused ones. For $z=0$ take $V=0$ directly. Otherwise omit all-zero candidates. If a dose vanishes, the reduced support can recover the unused fees. Comparing $1\le j\le k$ with positive available dose therefore gives the exact answer.
+
+\bpage{A single design even against adaptive rivals}
+A schedule maximising the last formula can depend on both hypothetical worlds. We now demand one schedule for all worlds, and measure efficiency by the smallest squared chord ratio to the optimum. Define
+\[
+       W=\max_{\substack{1\le j\le k\\jc<E}}
+                       j\,w(E/j-c),\qquad w_1=w(E-c).
+\]
+\begin{theorem}[An exact price for having to choose first]\label{thm:universal}
+Over all policies, including adaptive ones,
+\[
+       \sup_\pi\ \inf_{x\ne y}
+           \frac{D_\pi(x,y)^2}{D(x,y)^2}
+                      =\frac{W}{m w_1}.
+\]
+Choose a maximising $j$, take a uniform subset of that size and split the available dose equally. Record the subset. This single policy works at every parameter value and every separation.
+\end{theorem}
+\begin{proof}
+Concavity gives $\sum_i w(e_i)\le W$ on each path. Fix a midpoint $u$. For any rule there is an index $i$ with $\avg_u^\pi w(e_i)\le W/m$. Compare $u\pm t\,\mathbf e_i/2$. The midpoint rule in the affinity identity is fixed as $t\to0$, and bounded convergence of the divided loss gives the limiting ratio $\avg_u^\pi w(e_i)/w_1$. This proves the upper bound without differentiating the policy.
+
+For the proposed subset schedule let $S=\sum_i w(e_i)\Delta_i^2$. Then $\avg S=(W/m)\|\Delta\|_2^2$ while $0\le S\le V(\Delta)\le w_1\|\Delta\|_2^2$. The increasing concave function $h(s)=1-\exp(-s/8)$ satisfies $h(S)\ge S h(V)/V$ for $V=V(\Delta)>0$. Taking expectations proves the guarantee.
+\end{proof}
+Time and overhead appear separately. A longer deadline cannot make a costly extra exposure useful merely by permitting it. More energy cannot recover a reply arriving after the deadline.
+
+\bpage{A boundary one can calculate}
+With $s=E/j$, the continuous relaxation of the numerator $j(1-\exp(c-E/j))$ has derivative $1-(1+s)e^{c-s}$ in $j$. For $c>0$ there is exactly one positive $s_c$ with
+\[
+                   s_c-\log(1+s_c)=c.
+\]
+The function on the left increases from zero to infinity and $s_c>c$. Thus, after clipping to the permitted interval, the neighbouring feasible integers around $E/s_c$ suffice. For $c=0$ the derivative is positive and $j=k$ works. For $k=1$ the squared efficiency is $1/m$. If $c=0$ and $E\to\infty$ at fixed $k$, it tends to $k/m$.
+
+\fig{array.pdf}{Eight detectors and a budget of six dose units. Left, the exact guarantee under four deadlines as the cost per transaction rises. Right, the unit ball of the local norm for two detectors at the stated cost. A restriction to one exposure gives a square.}
+
+\lead{Why the third paper gave a different answer}
+In \cite{III} the preliminary reading affects the allocation between a live port and a blind one, and the loss is a sign error in the presence of an unknown port. Here a nominated pair fixes the informative directions and a linear Gaussian mean supplies a common midpoint experiment. The objectives, legal schedules and nuisance parameters differ. The absence of a gain here cannot be inferred merely from Gaussian noise. An average energy constraint would also invalidate the pathwise comparison with $V$.
+

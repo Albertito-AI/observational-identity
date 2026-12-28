@@ -1,22 +1,21 @@
 cff-version: 1.2.0
 message: Use the preferred citation for the paper. This file accompanies its verification software.
-title: When Is a Question Worth Asking? Causal feedback, irreversible measurements and the price of a reply
+title: The Geometry of the Unknowable. Local sensitivity, global identification and the cost of feedback
 type: software
 authors:
 - family-names: Tan
   given-names: Sin Hon Albert
   orcid: https://orcid.org/0009-0001-8996-7933
-version: '3.0'
+version: '4.0'
 date-released: '2026-12-28'
 url: https://github.com/Albertito-AI/observational-identity
 preferred-citation:
   type: report
-  title: When Is a Question Worth Asking? Causal feedback, irreversible measurements and the price of a reply
+  title: The Geometry of the Unknowable. Local sensitivity, global identification and the cost of feedback
   authors:
   - family-names: Tan
     given-names: Sin Hon Albert
     orcid: https://orcid.org/0009-0001-8996-7933
-  version: '3.0'
+  version: '4.0'
   year: 2026
-  url: https://github.com/Albertito-AI/observational-identity/blob/main/v3/Observational_Identity_III.pdf
-  doi: 10.5281/zenodo.25705653
+  url: https://github.com/Albertito-AI/observational-identity/blob/main/v4/Observational_Identity_IV.pdf

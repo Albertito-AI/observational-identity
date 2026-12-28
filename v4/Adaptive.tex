@@ -1,0 +1,256 @@
+\bpage{How many courses of action must remain open?}
+\label{sec:words}
+An instrument can have a million possible readings and a controller with only two possible responses. Suppose the deadline forbids an extra round. How much of the original experiment can survive a reduction in the number of possible courses of action?
+
+Consider $n\ge2$ rounds. At each round there is a finite alphabet of readings common to all command histories at that round. All conditional probabilities are positive. A \emph{word} is a complete sequence of commands. There is a fixed finite list of legal words. Each is executable whatever readings arrive. A hard cost ceiling on command sequences fits this rule. A battery whose observed random discharge invalidates a promised sequence may violate it. Physical damage and memory can still enter every response kernel.
+
+A deterministic policy has width $r$ if exactly $r$ different words can result. For a randomised policy impose the width bound separately for every fixed private seed. Keep the seed in the record. Write $D_k,F_k,d_k$ for the chord, local gauge and path distance allowing width at most $k$. Thus width one permits a random open-loop schedule. Mixtures average squared Hellinger distances when the seed is retained. For a given pair a deterministic maximiser suffices.
+
+\begin{theorem}[Simulation with an erasure]\label{thm:pruning}
+Given a width-$r$ deterministic policy and $1\le p\le r$, a randomised policy of width at most $p$ can reproduce its entire record with a flagged erasure. For every parameter the law after processing is
+\[
+       (p/r)P+(1-p/r)\delta_{\bot},
+\]
+where $P$ is the intended record law and $\bot$ a separate symbol. The controller and processing rule are common to all parameters.
+\end{theorem}
+\begin{proof}
+Select a uniform subset of $p$ original words in advance. Follow the old rule until its proposed command would leave no selected continuation. At that instant finish along any selected word consistent with the commands already given and flag erasure. Every original terminal history survives with its original probability conditional on any subset containing its word. For all other subsets that history cannot be returned unflagged. Average over subsets.
+\end{proof}
+
+\bpage{What the rejected branches still disclose}
+\label{sec:rejected}
+No new transaction was used. In a different setting Boreale and Pampaloni \cite[Theorem 4.5]{BP} compare adaptive with non-adaptive information by extending the schedule. The erasure construction keeps the original deadline and permits order-dependent kernels.
+
+For $1\le p\le q$, thin the successful records further if necessary to retain the same fraction $p/q$ for each original seed of a width-at-most-$q$ policy. This also simulates the correct joint law of the original seed and readings on success. An erasure multiplies squared Hellinger distance by its retention probability. Processing cannot increase that distance, by Cauchy--Schwarz applied separately to the input masses reaching each output. Thus $D_p^2\ge(p/q)D_q^2$. We can do better if even a poorly directed measurement remains informative.
+
+Fix two parameters $x,y$. For raw history $h=(z_1,\ldots,z_{t-1})$ and legal command prefix $u=(u_1,\ldots,u_t)$, write $K_x(z\mid h,u)$ for the next-letter probability. Define
+\[
+ A_t(z\mid h,u)=\sqrt{K_x(z\mid h,u)K_y(z\mid h,u)},\qquad
+ B_t(h,u)=2-2\sum_z A_t(z\mid h,u).
+\]
+At the same $h$ compare any two such prefixes $u,w$ having the same first command. Suppose that for constants $0\le\lambda,\kappa\le1$,
+\begin{align*}
+ A_t(z\mid h,u)&\ge\lambda A_t(z\mid h,w)
+                              &&(2\le t<n,\ \text{all }z),\\
+ B_t(h,u)&\ge\kappa B_t(h,w) &&(2\le t\le n).
+\end{align*}
+The first inequality regulates the weight with which a promising history can be reached. The second regulates how useful its next reading remains. They include both orders of the prefixes. The second permits both losses to vanish.
+
+\begin{theorem}[Sharp loss under a restriction of width]\label{thm:width}
+Put $\eta=\kappa\lambda^{n-2}$, taking the empty power as one. Then
+\[
+ D_p(x,y)^2\ \ge\ \bigl[\eta+(1-\eta)p/q\bigr]D_q(x,y)^2 .
+\]
+Uniform hypotheses give the same bound for $F_p^2$ against $F_q^2$ and $d_p^2$ against $d_q^2$. These constants are sharp.
+\end{theorem}
+
+\bpage{Accounting for the histories that survive}
+\label{sec:account}
+\begin{proof}[Proof of Theorem~\ref{thm:width}, inequalities]
+For a deterministic policy $\pi$ let $u_t^\pi(h)$ denote the full command prefix through $t$, obtained by feeding it the successive letters in $h$. Put
+\[
+ W_t^\pi(h)=\prod_{s<t}
+ A_s(z_s\mid z_{<s},u_s^\pi(z_{<s})),\qquad
+ C_t^\pi(h)=W_t^\pi(h) B_t(h,u_t^\pi(h)).
+\]
+All $C_t^\pi(h)$ are nonnegative. The squared chord of this policy equals
+\[
+                       \sum_{t=1}^n\sum_{|h|=t-1} C_t^\pi(h).
+\]
+Indeed $C_t^\pi(h)$ is twice the weight arriving at $h$ less twice the total weight of its children. The sum telescopes from unit mass to final affinity. Recording the commands adds no ambiguity since the raw history determines them under the fixed rule.
+
+Let an optimal policy for $D_q$ use $r$ words. If $r\le p$ the result follows. Otherwise prune as in Theorem~\ref{thm:pruning} and use the readings even after divergence. For each fixed subset the pruned rule $\psi$ has the same first command. At any raw history the products through time $t-1$ therefore satisfy $W_t^\psi\ge\lambda^{t-2} W_t^\pi$ for $t\ge2$. Hence $C_t^\psi\ge\eta C_t^\pi$ everywhere, including round one.
+
+There is a further saving. Suppose $b$ of the $r$ original words extend the command prefix $u_t^\pi(h)$. At least one does. If the selected subset meets these $b$ words the two rules agree through $t$ on $h$. The chance of agreement is at least
+\[
+      1-\frac{\binom{r-b}{p}}{\binom rp}\ \ge\ \frac pr ,
+\]
+with zero numerator when $r-b<p$. Thus the expected contribution is at least $[\eta+(1-\eta)p/r]C_t^\pi(h)$. Sum and use $r\le q$. The same random pruning of any fixed policy works simultaneously for all pairs under uniform hypotheses. Passing to infinitesimal increments gives the gauge bound. Comparing lengths along each common path and taking infima gives the assertion for distances.
+\end{proof}
+
+\bpage{An instrument attaining all the bounds}
+\label{sec:ports}
+A first reading $i$ drawn uniformly from $m$ labels has no information about the unknown $\theta\in(0,\pi/2)^m$. The next command chooses a port $j$. All other commands are compulsory. There are $n-2$ intermediate binary readings, called gates, in rounds $2$ through $n-1$. For $n=2$ the port is chosen at the terminal reading and there are no gates.
+
+Take $0<\lambda\le1$, $0<s\le1/(1+\lambda)$ and $0<\sigma<1$. Conditional on $i,j$ the gates pass independently, with probability $s$ for $j=i$ and $\lambda s$ otherwise. The fail probabilities also obey the weight comparison because $1-s\ge\lambda(1-\lambda s)$.
+
+If any gate fails, the terminal reading has the same fixed positive three-letter law for all parameters and routes. If all pass, its probabilities are
+\[
+       (a\cos^2\theta_i,\ a\sin^2\theta_i,\ 1-a).
+\]
+Use $a=\sigma$ on a match and $a=\kappa\sigma$ on a miss, for $0<\kappa\le1$. For $\kappa=0$ use the fixed positive law on a miss. With $\Delta=\theta-\theta'$ and $z_i=2\sin(|\Delta_i|/2)$ the terminal squared chord on a match after passes is $\sigma z_i^2$. On a miss it is exactly $\kappa$ times that value. All earlier local losses vanish.
+
+For $1\le k\le m$, write $|v|_{(1)}\ge\cdots\ge |v|_{(m)}$ for the ordered magnitudes and put
+\[
+ Q_k(v)=\eta\sum_{i=1}^m v_i^2+
+          (1-\eta)\sum_{i=1}^k |v|_{(i)}^2,
+ \qquad c=\sigma s^{n-2}/m .
+\]
+\begin{theorem}[The routed instrument]\label{thm:ports}
+Throughout this open box,
+\[
+ D_k(\theta,\theta')^2=cQ_k(z),\qquad
+ F_{k,\theta}(v)^2=cQ_k(v),\qquad
+ d_k(\theta,\theta')^2=cQ_k(\Delta).
+\]
+\end{theorem}
+
+\bpage{Where the shortest routes lie}
+\label{sec:short}
+\begin{proof}[Proof of Theorem~\ref{thm:ports} and sharpness in Theorem~\ref{thm:width}]
+A policy using at most $k$ words can match at most $k$ labels. Every chosen set of $k$ labels can be matched by sending the others to any member of the set. A matched label contributes $cz_i^2$ by the pass probability and the terminal law. A missed label contributes $c\eta z_i^2$. Choose the $k$ largest. This proves the first formula and differentiation along a direction gives the second, also at ties since $Q_k$ is continuous.
+
+The square root of $Q_k$ is a norm. It is the maximum of the weighted Euclidean seminorms obtained by choosing the $k$ coordinates in the second sum, and these separate vectors. Every path has length at least that norm of its displacement multiplied by $\sqrt c$, by the triangle inequality. The segment stays in the box and attains the bound. If $q$ coordinates have equal nonzero changes and all others are fixed, the squared ratio at widths $p,q$ is exactly $\eta+(1-\eta)p/q$ for both distances. The same direction works for the gauges. For $n=2$ there is no weight comparison, so even if $\lambda=0$ is prescribed use any positive value in the construction. For $n>2$, $\lambda=0$, the zero-sensitivity example attains the bound if $\kappa=0$. If $\kappa>0$ take $\lambda\downarrow0$ to prove sharpness within strictly positive models.
+\end{proof}
+
+At $\eta=0$ the norm is the familiar dual of the $k$-support norm \cite[Section 2.1]{AFS}. The calculation supplies an operational realisation and a sharp interpolation. For $\eta>0$ the term $\eta\|v\|_2^2$ makes $Q_k$ strictly convex, since the remaining term is a maximum of convex quadratics. The segment is then the only shortest route up to monotone reparametrisation. At $\eta=0$, $m=2$, $k=1$, the route can wander in the second coordinate at any speed bounded by that of the monotonically increasing first coordinate, provided it reaches the prescribed endpoint with first displacement dominant.
+
+\lead{A restriction worth keeping}
+Width counts possible command sequences per fixed seed. It measures neither the number of replies nor the bits sent. Timing, waiting and silence must appear as commands if they change the apparatus. A separate communication constraint must be checked before a width-optimal rule is physically available.
+
+\bpage{Every distance agrees. Can one instrument replace the other?}
+\label{sec:shift}
+There is a more severe test. Suppose every policy gives exactly the same distance for every pair. Can a single fixed schedule then replace feedback in a decision problem?
+
+Use two rounds and $q\ge2$ ports. As before the first reading is a uniform label $i$. Now $0<\theta_i<\pi/3$. The terminal bit has probability of one
+\[
+ P(\theta_i)=\sin^2\theta_i\quad(j=i),\qquad
+ R(\theta_i)=\sin^2(\theta_i+\pi/12)\quad(j\ne i).
+\]
+All these angles lie in the first quadrant. Shifting both angles by the same amount preserves the inner product of their square-root probability vectors. Thus every policy, with the seed retained, has the same squared chord
+\[
+           \frac4q\sum_i\sin^2\bigl((\theta_i-\theta_i')/2\bigr).
+\]
+Even equality of every individual chord gives the following limitation.
+
+\begin{theorem}[A separation in decision risk]\label{thm:separation}
+Let $P^*_\theta$ be the fully matched record $(i,Y)$. For any randomised width-at-most-$p$ controller, $1\le p\le q$, and any parameter-independent processing of its record to a pair $(i',Y')$ with law $Q_\theta$,
+\[
+     \sup_\theta\|Q_\theta-P^*_\theta\|_{\rm TV}
+                \ \ge\ \frac{1-p/q}{16},
+\]
+where total variation is the supremum over events. If a separate erasure is allowed and exact simulation on success is required at a constant success probability, its largest possible value is $p/q$.
+\end{theorem}
+
+A rotation of square-root coordinates explains the equality of the chords. Applying that rotation to amplitudes is a different operation from processing a single sampled bit with a stochastic matrix. To quantify the distinction it suffices to give the observer a choice of which question to answer.
+
+\bpage{A decision that witnesses the discrepancy}
+\label{sec:witness}
+\begin{proof}[Proof of Theorem~\ref{thm:separation}]
+Put $b=\pi/6$, take $0<h<b$ and draw the coordinates independently from $b-h,b,b+h$ with probabilities $1/4,1/2,1/4$. Give coordinate $i$ the sign $S_i=+1$ at the outer points and $-1$ at the centre. An action chooses any coordinate and guesses its sign for a unit reward if right. Each sign has mean zero.
+
+For a coordinate $\theta_i$ direct differencing gives
+\[
+ \avg[S_i P(\theta_i)]
+ =\frac{\cos(2b)(1-\cos(2h))}{4}
+ =:\gamma_h,\qquad
+ \avg[S_i R(\theta_i)]=0.
+\]
+The shift places the middle angle at $\pi/4$. Consequently on a miss the bit tells nothing about any sign. On a match the expected reward is maximised by choosing the reported coordinate and answering positive for one and negative for zero. Indeed the two unnormalised signed masses are $\gamma_h$ and $-\gamma_h$, while all other coordinates remain fair. This gives $1/2+\gamma_h$ on a match.
+
+Conditional on the seed at most $p$ labels can match, and the label and seed are independent of the signs. The best expected reward is therefore at most $1/2+(p/q)\gamma_h$, even allowing arbitrary processing. The fully matched rule applied after processing differs in reward from its target by at most the supremum total variation, since rewards lie in $[0,1]$. Subtract and let $h\uparrow b$. Then $\gamma_h\to1/16$. No parameter on the boundary was used.
+
+An exact simulation with constant success probability $e$ gives reward $1/2+e\gamma_h$ by guessing fairly after erasure. Thus $e\le p/q$, attained by Theorem~\ref{thm:pruning}.
+\end{proof}
+
+\feature{Identical pairwise distances can coexist with arbitrarily small guaranteed chances of exact simulation. One may keep $p=1$ and increase $q$. The discrepancy already occurs with positive probabilities, a smooth parameter box and two rounds.}
+
+\bpage{The exact discrepancy for the shifted bit}
+\label{sec:exactbit}
+The preceding test is transparent but conservative. There is an exact value, obtained by finding the most troublesome pair of angles and adjusting the prior to it. Put $B=\pi/3$, evaluating $P,R$ at endpoints by continuity. There is a unique $0<\beta<P(B)/R(B)<1$ such that
+\[
+ \delta_*:=P(B)-\beta R(B)
+       =\max_{0\le t\le B}\bigl\{\beta R(t)-P(t)\bigr\}.
+\]
+The left side decreases from a positive number to zero. The right side increases continuously from zero and is strictly positive for $\beta>0$, since $R(0)>0$. The maximiser $t_*$ is interior and unique. Indeed $P'/R'=\sin(2t)/\sin(2t+\pi/6)$ increases strictly from zero to $\sqrt3$. Thus $P-\beta R$ falls then rises. Its maximum occurs at $B$ and its minimum at $t_*$. Numerically $\beta\simeq0.686983$ and $\delta_*\simeq0.109036$.
+
+\begin{proposition}[Sharp error for a single shifted bit]\label{prop:bit}
+The infimum of the worst total variation error in Theorem~\ref{thm:separation} is exactly $(1-p/q)\delta_*$.
+\end{proposition}
+\begin{proof}
+Choose $p$ labels uniformly without replacement and route every other label to one of them. Match the selected labels. On a miss retain a one only with probability $\beta$. Keep the original label. At each label the processed success probability differs from its target by at most $(1-p/q)\delta_*$.
+
+For the converse choose $u<B$ close to $B$. Give \emph{all} coordinates a single common angle, $u$ with probability $w=R(t_*)/(R(t_*)+R(u))$ and $t_*$ otherwise. The question asks which angle was used. This choice of prior makes relabelling the output immaterial. On a miss, a one gives a posterior tie and a zero favours $t_*$. The best success probability is $1-w$. On a match, answering $u$ for one and $t_*$ for zero improves this by
+\[
+           wP(u)-(1-w)P(t_*)\longrightarrow \delta_*
+                         \qquad (u\uparrow B),
+\]
+since $w R(u)=(1-w)R(t_*)$. For $u$ sufficiently near $B$ the improvement is positive and the rule is optimal, as $w<1/2$. The chance of a match is at most $p/q$, independently of the common angle. Compare the two success probabilities as in Theorem~\ref{thm:separation} and take the limit.
+\end{proof}
+
+\bpage{How large can the discrepancy become?}
+\label{sec:sharpTV}
+For a specified width-at-most-$q$ target policy define $e_p$ as the infimum, over observers of width at most $p$ and all parameter-independent output processing, of the worst total variation error in reproducing the target record. There is no erasure symbol in this error criterion. All the instruments below have positive finite kernels, two rounds and a single real parameter.
+
+\begin{theorem}[Sharp uniform error despite isometry]\label{thm:sharpTV}
+For $1\le p\le q$,
+\[
+                 \sup e_p=1-p/q
+\]
+over such instruments and targets, even requiring analytic dependence on $(0,1)$, global identifiability, positive Fisher speed and exactly the same Hellinger chord for every policy on every parameter pair. The alphabet sizes may grow.
+\end{theorem}
+\begin{proof}[Proof, upper bound and one building block]
+In two rounds pruning preserves the original seed, first command and first reading. On erasure restore the target's second command and guess its terminal letter uniformly. With at most $M$ terminal letters this gives
+\[
+                  e_p\le (1-p/q)(1-1/M).
+\]
+Indeed, conditional on the prefix including the seed, a target command is omitted with probability at most $1-p/q$. On omission an independent uniform guess agrees with a target draw with probability at least $1/M$. Couple the retained cases exactly. Thus for $p<q$ no finite example attains the supremum.
+
+For the converse we build two laws related by an orthogonal map on their square roots. A mixture of many alternatives will hide a label almost completely.
+
+Let $N\ge2$, $u=N^{-1/2}(1,\ldots,1)$, and write a vector in $\R^{N+1}$ as $(r,v)$. Use the orthogonal involution
+\[
+        U(r,v)=(u\cdot v,\ v+(r-u\cdot v)u).
+\]
+It exchanges the first axis with the uniform tail direction and fixes their common orthogonal complement. Restrict to the open convex cone
+\[
+              \mathcal V=\{w:w>0,\ Uw>0\}
+\]
+with componentwise inequalities. For any unit $w\in\mathcal V$, a missed route uses probabilities $w_a^2$ and a matched route uses $(Uw)_a^2$. All angles between such square roots are preserved. Positivity is imposed on both sides because a negative component would be lost on taking a square root after squaring.
+\end{proof}
+
+\bpage{An invisible label with a conspicuous image}
+\label{sec:blocks}
+Choose $N$ positive unit vectors $v_j$ by permuting a single exceptional large entry and $N-1$ equal small entries. Specifically normalise $e_j+N^{-2}\mathbf 1$. Set
+\[
+ z=u\cdot v_j,\qquad a=\frac{z^2}{1+z^2},\qquad
+ w_j=(\sqrt a,\sqrt{1-a}\,v_j),\qquad
+ w_*=(\sqrt a,\sqrt{1-a}\,u).
+\]
+Here $z$ is independent of $j$ and tends to zero. Each $Uw_j=w_j$, whereas $Uw_*=(\sqrt{1-a},\sqrt a\,u)$. All these vectors belong to $\mathcal V$.
+
+\lead{The two effects}
+For a miss, the uniform mixture of the $N$ laws from $w_j$ is exactly the law from $w_*$. Its first probability is $a$ and every other probability is $(1-a)/N$. For a match, the first probability for $w_*$ jumps to $1-a$ while it remains $a$ for every $w_j$. Inner products have stayed fixed throughout.
+
+\begin{proof}[Proof of the lower bound on a finite family]
+Use $q$ ports as before. For each port label $i$, prepare $K\ge2$ blocks. Choose a position $B_i$ uniformly from $1,\ldots,K$ and place $w_*$ there. Fill the other positions independently with uniform choices among the $w_j$. Do this independently across labels. This specifies a prior on parameters. At a \emph{fixed} parameter all the vectors are fixed.
+
+After a uniform label $i$ and the routing command, the terminal letter is a tuple of $K$ independent block readings for that label, all matched if routed correctly and all missed otherwise. On a miss the mixture law conditional on $B_i$ is the same product at every position, so no $B_i$ can be guessed with probability above $1/K$. On a match the best probability $S$ of naming a label and guessing its position satisfies
+\[
+                         S\ge(1-a)^K .
+\]
+Indeed, report the sampled label and the unique block showing the first symbol when such a block exists. The special block alone shows that symbol with the displayed probability.
+\end{proof}
+
+\bpage{A single analytic parameter suffices}
+\label{sec:interpolation}
+\begin{proof}[Completion of Theorem~\ref{thm:sharpTV}]
+The previous prior is invariant under permutations of the port labels. Conditional on the seed and first label, the match decision gives no information about the chosen vectors. Consequently the best reward of a width-at-most-$p$ observer is bounded by
+\[
+                    (p/q)S+(1-p/q)/K .
+\]
+The target matches every label. Even if the observer rewrites the whole record, the target decision rule applied to that output cannot exceed this bound. By the unit reward argument the error is at least $(1-p/q)(S-1/K)$.
+
+Index the distinct finite parameter configurations by distinct knots $t_l\in(0,1)$. For each label and each block separately, write $w_l$ for its vector in configuration $l$ and let $L_l$ be the Lagrange cardinal polynomial with $L_l(t_j)=\mathbf1_{l=j}$. Use
+\[
+       w(t)=\frac{\sum_l L_l(t)^2 w_l}
+                      {\left\|\sum_l L_l(t)^2 w_l\right\|_2}.
+\]
+The numerator belongs to $\mathcal V$ because the weights are nonnegative and the cardinal polynomials sum to one. The normalisation is everywhere analytic. This interpolates all configurations simultaneously, maintaining positivity on both routes. Products of block affinities agree because $U$ preserves each inner product. Averaging over the observed first label and the retained seed preserves equality across all policies.
+
+Finally append to the terminal tuple an independent bit with probability $1/2+\tau t$ of one, $0<\tau<1/2$, on every route. It makes the laws identifiable with strictly positive Fisher speed and multiplies all pairwise affinities by a common factor. At every knot replacing this bit by a fair coin costs at most $\tau$ in total variation. Hence the lower-width reward increases by at most $\tau$, while the target can ignore the bit. We obtain
+\[
+             e_p\ge(1-p/q)\bigl[(1-a)^K-1/K\bigr]-\tau.
+\]
+First take $N$ large at fixed $K$, then $K$ large and $\tau$ small. This proves the supremum. No fixed alphabet size, response derivative bound or uniform probability floor across the sequence is asserted.
+\end{proof}
