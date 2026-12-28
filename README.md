@@ -4,6 +4,8 @@
 
 ## How Many Worlds Must We Compare? Complete tests, analytic rigidity and the limits of classical decisions
 
+[Zenodo · 10.5281/zenodo.25706843](https://doi.org/10.5281/zenodo.25706843)
+
 **Version 5.0 · 28 December 2026 · Albert Tan Sin Hon · [ORCID](https://orcid.org/0009-0001-8996-7933)**
 
 [27-page paper](v5/Observational_Identity_V.pdf) · [Offline experiment](v5/Observational_Identity_V_Lab.html) · [Mathematical source](v5/Observational_Identity_V.tex) · [Numerical checks](v5/checks.txt)
