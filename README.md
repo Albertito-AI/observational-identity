@@ -2,6 +2,8 @@
 
 ## Observational Identity II · What No Observer Can Decide. Known laws, adaptive experiments and a lifetime budget
 
+[Zenodo · 10.5281/zenodo.25704492](https://doi.org/10.5281/zenodo.25704492)
+
 **Version 2.0 · 28 December 2026 · Albert Tan Sin Hon · [ORCID](https://orcid.org/0009-0001-8996-7933)**
 
 [23-page working paper](Observational_Identity_II.pdf) · [Mathematical source](Observational_Identity_II.tex) · [Offline experiment](Observational_Identity_II_Lab.html) · [Numerical results](checks.txt)
