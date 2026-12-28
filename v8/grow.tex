@@ -1,0 +1,66 @@
+\bpage{A memory that grows while the examiner waits}\label{sec:grow}
+A horizon-specific machine at date $n$ may have had a large memory from the first date. Suppose the space instead grows as the specimens arrive. Allow all single-date channels. On date $i$ allow an exogenous list of $M_i$ channels, with $1\le M_i\le M_{i+1}$. Count the index used that day. The construction stores it until the next operation. The sequence of budgets is public. Set
+\[
+                      B_n=\sum_{i=1}^n M_i^{-2/\nu}.
+\]
+\begin{theorem}[Summable cost of a growing list]\label{thm:grow}
+There are positive constants $c,C$ depending only on $d$ with the following properties. A single list strategy with the stated memory at each date satisfies
+\[
+                    \inf_\psi p_n(\psi)\ge c s_n e^{-C B_n}
+                    \quad\text{for every }n .
+\]
+Every exogenous list strategy, even one designed afresh for each horizon with arbitrary correlations of its indices, satisfies
+\[
+                    \inf_\psi p_n(\psi)\le C s_n e^{-c B_n}.
+\]
+Thus within this class a fixed positive fraction of the daily benchmark survives at all dates precisely when $\sum_i M_i^{-2/\nu}<\infty$.
+\end{theorem}
+
+\lead{The scale of the distinction}
+At $d=2$ a fixed memory of order $\sqrt n$ from the first morning suffices for a run of length $n$. Growing it as $\lceil\sqrt i\rceil$ makes $B_n$ grow like $\log n$, so no exogenous list scheme retains a fixed fraction. At $M_i$ of order $\sqrt i(\log(i+1))^\alpha$ the criterion is $\alpha>1/2$ by the integral test.
+
+A policy which extracts information from earlier inputs and uses it to select a future gate need not be an exogenous list. The converse below relies on that distinction. It does not settle the corresponding question for a growing coherent memory.
+
+\bpage{Guessing a phase one digit at a time}
+\begin{proof}[Proof of Theorem~\ref{thm:grow}, construction]\renewcommand{\qedsymbol}{}
+Choose phases for the coordinates of $\psi$ relative to the first one. When a coordinate vanishes choose its phase arbitrarily. Only phases modulo $\pi$ matter. Put $K_i$ equal to the largest power of two at most $M_i^{1/\nu}$. Divide each of the $\nu$ phase circles of circumference $\pi$ into $K_i$ equal half-open intervals.
+
+At each refinement draw a uniformly random child of the current box, starting from the entire product of circles. A single label among $K_i^\nu$ possibilities is enough. The ancestors need never be stored. Equivalently in the analysis only, one uniform point $Z$ on the product of circles determines all its boxes. No such real-valued random seed is supplied to the machine. Use fresh independent bits on refinement.
+
+If $K_i<16$, release the mixed state. Otherwise use the phase gate with entries $1,e^{-2ia_1},\ldots,e^{-2ia_\nu}$, where the $a_j$ are interval midpoints. Fix any horizon $n$ and ray. With probability $(1/(8\sqrt n))^\nu$, each coordinate of $Z$ lies within $\pi/(16\sqrt n)$ of the correct phase modulo $\pi$. On this event the mismatch at each active date is at most
+\[
+          u_i=\frac{\pi}{16\sqrt n}+\frac{\pi}{2K_i}\le\frac{3\pi}{32}.
+\]
+The real part of the overlap, up to a common phase, is at least $\cos(2u_i)$ because it is a convex combination of such cosines and one. Its negative log squared modulus is at most $C_d(n^{-1}+K_i^{-2})$. The mixed dates cost $\log d$ each, bounded by $C_d K_i^{-2}$ with a larger constant. Sum, use $K_i>M_i^{1/\nu}/2$, and multiply by the event probability. The claimed bound follows since $s_n$ has order $n^{-\nu/2}$.
+\end{proof}
+
+The event used for the estimate depends on $n$ and the ray. The machine depends on neither. It is not supplied with the identity of a favourable branch.
+
+\bpage{Why changing the list cannot remove the sum}
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:grow}]
+For every fixed channel $\Phi$ we have
+\[
+                  \int F_\Phi^l\,d\mu\le s_l
+\]
+by applying Proposition~\ref{prop:ideal} to $l$ independent uses of $\Phi$. For $0<t\le1/2$ take $l=\lfloor1/t\rfloor$. Markov's inequality gives
+\[
+       \mu\{F_\Phi>1-t\}\le (1-t)^{-l}s_l\le C_d t^{\nu/2}.
+\]
+Use a union bound over the $M_i$ choices with $t=c_d M_i^{-2/\nu}$ for sufficiently small $c_d$. On at least half the rays the best loss $b_i(\psi)=1-\max_k F_{ik}(\psi)$ is at least $t$. Thus $\int b_i\,d\mu\ge c_d M_i^{-2/\nu}/2$.
+
+A bound on the exponent alone would lose the prefactor $s_n$. Split each score into two square roots. For the random index path $(k_i)$,
+\[
+ p_n(\psi)\le \exp\!\left(-\tfrac12\sum_i b_i(\psi)\right)
+                  \avg_{\rm path}\prod_i F_{i k_i}(\psi)^{1/2}.
+\]
+For each path H\"older's inequality bounds the integral of the product by
+\[
+         \prod_i\left(\int F_{ik_i}^{n/2}\,d\mu\right)^{1/n}
+                       \le s_{\lfloor n/2\rfloor}\le C_d s_n.
+\]
+It matters here that the mixing weights are independent of the ray. Integrate the logarithm of the score bound. Apply Jensen only to the second factor, after averaging the paths. This proves the upper estimate. If the minimum is zero there is nothing to prove.
+\end{proof}
+
+\lead{The limit of the argument}
+A live quantum register does not come with a list of $M_i$ possible states. The block effect estimate can handle that freedom for a constant cap. The last union bound cannot. Extending the summability criterion beyond exogenous lists is a separate problem.
+

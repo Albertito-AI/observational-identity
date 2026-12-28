@@ -1,0 +1,16 @@
+\bpage{How the clock pays for precision}
+\fig{ticks.pdf}{The example on page~\pageref{risk:example} with one to 48 ticks. Left, the logarithmic probability scale shows the additional saving from stopping at the score boundary. Right, the two quantities are plotted on their original scales. Both calculations start with score zero.}
+For this example $100$ readings fit in the budget, but $101$ do not. The chance of still being at work after $100$ readings factors into the probability of too few ticks and that of remaining inside the score boundary. This is a product of two survival probabilities because the clock tosses are independent of the step directions before stopping. The accompanying computation checks the product by propagating the full joint distribution as well.
+
+\lead{What remains to be determined}
+Does $M^2\gamma_M$ have a limit for qubits? Can coherent memory beat the leading constant of every exogenous list? Does the growing-list criterion survive when the specimen may influence the choice? The preceding results settle none of these questions. In the second experiment an interesting boundary is a target tending to $G(T)$ as $h$ decreases. Our constants depend on the fixed gap. The expenditure measures statistical information. An interpretation in joules would call for a model of the apparatus.
+
+\lead{Provenance}
+OpenAI Codex assisted with research, derivations, writing, computation, figures and internal adversarial review. Some reviewers contributed arguments. Neither historical priority nor independent peer review is claimed.
+
+\clearpage\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{riskvii} A. Tan Sin Hon. \emph{What Can an Infinite Record Reveal?} Observational Identity VII (2026). \doi{10.5281/zenodo.25708596}.
+\bibitem{clone} V. Brzi\'c, D. Grinko, M. Studzi\'nski and M. T. Quintino. Optimal physical approximations of pure-state cloning and transposition are complementary channels. \pre{2603.23628}, equation~(11) and Appendix C.
+\bibitem{comb} G. Chiribella, G. M. D'Ariano and P. Perinotti. Theoretical framework for quantum networks. \pre{0904.4483}, Theorem~5 and Corollary~3.
+\input{phaseref.inc}\input{riskref.inc}\end{thebibliography}\endgroup

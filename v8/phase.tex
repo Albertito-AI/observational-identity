@@ -1,0 +1,171 @@
+\bpage{Remember a meridian}
+\label{sec:meridian}
+The machine need never find the latitude of a qubit. Write a representative of its ray as
+\[
+ \psi=(\cos(\theta/2),e^{i\phi}\sin(\theta/2))^{\mathsf T}.
+\]
+If the longitude $\phi$ is known modulo $\pi$, the gate
+$U_a=\operatorname{diag}(1,e^{-2ia})$ with $a=\phi$ modulo $\pi$ supplies the conjugate exactly. Real inputs and the corresponding great circle already appear in the work on the qubit complement \cite{phaseB}. Here the longitude is unknown.
+
+Choose a label $k$ uniformly from $0,\ldots,M-1$ before any input arrives. Keep that one classical label. Apply $U_{\pi k/M}$ to every arrival and yield the result immediately. The single-date pass probability at angle $a$ is
+\[
+ |\psi^{\mathsf T} U_a\psi|^2
+    =1-\sin^2\theta\,\sin^2(\phi-a).
+\]
+The worst latitude is the equator. Conditional on the label the passes are independent. Thus we must average the $n$th powers. Taking the $n$th power of the average would describe a different machine.
+
+\begin{proposition}[The meridian grid]\label{prop:grid}
+Its worst-ray all-pass probability equals
+\[
+ g_n(M)=\frac1M\sum_{k=0}^{M-1}
+          \cos^{2n}\!\left(\frac{(k+1/2)\pi}{M}\right).
+\]
+For $1\le n<M$ this is $4^{-n}\binom{2n}{n}$. For $n\ge M$ the worst equatorial longitudes lie exactly halfway between neighbouring grid longitudes modulo $\pi$. As $M\to\infty$ with $n/M^2\to\tau\in(0,\infty)$,
+\[
+ M g_n(M)\longrightarrow
+ \sum_{j\in\mathbb Z} e^{-\pi^2\tau(j+1/2)^2}.
+\]
+\end{proposition}
+
+\feature{Take $M=2$. At an equatorial midpoint both gates have score $1/2$, so $g_n(2)=2^{-n}$. The unrestricted one-level machine already gives $(2/3)^n$. The grid is a construction. Its value at a small memory size need not be optimal.}
+
+\bpage{Why the midpoint is worst}
+\begin{proof}[Proof of Proposition~\ref{prop:grid}]
+Set $y_k=\cos^2(\phi-\pi k/M)$ and $x=\cos(2M\phi)$. The polynomial $T_M$ defined by $T_M(\cos u)=\cos(Mu)$ has leading coefficient $2^{M-1}$ by the cosine recurrence. Hence
+\[
+ \prod_{k=0}^{M-1}(1-ty_k)
+     =\frac{t^M}{2^{2M-1}}\left(T_M(2/t-1)-x\right).
+\]
+Indeed the $y_k$ are precisely the roots of $T_M(2y-1)-x$ for generic $\phi$. Continuity includes the repeated roots. Take minus the formal logarithm and differentiate the coefficients in $x$ to obtain
+\[
+ \sum_{m\ge1}\frac{t^m}{m}\frac{d}{dx}\sum_k y_k^m
+   =\frac{t^M}{2^{2M-1}}\prod_k(1-ty_k)^{-1}.
+\]
+For $-1<x<1$ the coefficients on the right vanish before degree $M$ and are strictly positive thereafter, including degree $M$. Thus the minimum occurs at $x=-1$, uniquely in $x$ for $n\ge M$. For $n<M$ average over $\phi$ and take the constant coefficient of $((e^{i\phi}+e^{-i\phi})/2)^{2n}$.
+
+For the limit, represent the half-integers modulo $M$ in $[-M/2,M/2)$. Each fixed term tends to its asserted Gaussian value. On $|u|\le\pi/2$, $\cos^{2n}u\le e^{-nu^2}$ by integrating $\tan u\ge u$ for nonnegative $u$ and using symmetry. Once $n/M^2\ge\tau/2$, this gives a summable Gaussian majorant on the half-integers, extending missing terms by zero.
+\end{proof}
+
+\lead{Two comparisons}
+For growing $n<M$, the ratio $g_n(M)/s_n$ tends to $2/\pi$ by Stirling's formula. On the scale $n/M^2\to\tau>0$, the denominator multiplied by $M$ tends to $\sqrt\pi/(2\sqrt\tau)$. Thus even the elementary grid retains a positive fraction of the unrestricted score for every fixed positive $\tau$. The fraction need not stay positive as $\tau$ grows.
+
+\bpage{The sharp exponential rate for a fixed catalogue}
+Suppose the machine chooses one qubit unitary from a list of at most $M$ by a draw independent of the ray. It must repeat that unitary throughout. Both the list and the weights may be designed for the horizon. Write $Q_n^{\mathrm{stat}}(M)$ for the optimal worst-ray score under these restrictions.
+
+\begin{proposition}[The price of a fixed list]\label{prop:zone}
+For $M\ge2$,
+\[
+ \frac1M\cos^{2n}\!\frac{\pi}{2M}
+ \le g_n(M)\le Q_n^{\mathrm{stat}}(M)
+ \le \cos^{2n}\!\frac{\pi}{2M}.
+\]
+In particular the optimal exponential loss rate in this class is
+$-2\log\cos(\pi/(2M))=\pi^2/(4M^2)+O(M^{-4})$.
+For $M=1$ the fixed-unitary worst score is zero.
+\end{proposition}
+\begin{proof}
+The lower bound keeps a nearest meridian. For the converse, identify a pure qubit with the unit vector
+$x=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$.
+The squared overlap of two rays is $(1+x\cdot y)/2$ by direct substitution. A unitary therefore induces an orthogonal action, since it preserves dot products with the images of an orthonormal basis. Its determinant is positive by connectedness, seen by varying its eigenphases continuously from zero. Conjugation reflects the second coordinate.
+
+For each unitary, composing its action with that reflection gives a real orthogonal $R$ of determinant $-1$. It has an eigenvector $v$ of unit length with eigenvalue $-1$. Splitting $x$ along $v$ and its orthogonal complement gives
+\[
+ \tfrac12(1+x\cdot Rx)\le 1-(x\cdot v)^2 .
+\]
+For $0<\alpha<\pi/(2M)$ the zones $|x\cdot v|\le\sin\alpha$ cannot cover the sphere. Their total angular width is at most $2M\alpha<\pi$, contrary to the necessary covering condition of Jiang and Polyanskii \cite{phaseJ}. At an uncovered direction every gate scores at most $\cos^2\alpha$. Average the $n$th powers and pass to the limit in $\alpha$. This also treats $M=1$.
+\end{proof}
+
+The converse uses the fixed list throughout. Allowing the machine to change its list during a run calls for a separate analysis.
+
+\bpage{A catalogue in every dimension}
+\label{sec:lattice}
+Write the coordinates as $\psi_j=\sqrt{p_j}\,e^{i\phi_j}$, with $\sum_jp_j=1$. At a zero coordinate choose its phase arbitrarily. We need approximate agreement of the phases modulo $\pi$, after one common shift. The magnitudes can be left alone.
+
+Choose a positive multiple $K$ of $d$. Use the labels
+\[
+ \left\{k\in(\mathbb Z/K\mathbb Z)^d:\sum_j k_j=0\pmod d\right\}
+    \big/\{(a,\ldots,a):a\in\mathbb Z/K\mathbb Z\}.
+\]
+There are $J=K^{d-1}/d=K^\nu/d$ of them, since one congruence costs a factor $d$ and each orbit has $K$ elements. Adding the same residue everywhere preserves the congruence. For each label choose a representative and use the diagonal unitary with entries $e^{-2\pi i k_j/K}$. A change of representative affects only the common phase.
+
+\lead{The rounding step}
+Put $y_j=K\phi_j/\pi$, $m_j=\lfloor y_j\rfloor$, and let $r$ be the least nonnegative residue of $-\sum_jm_j$ modulo $d$. Raise by one the $r$ integers whose fractional remainders $y_j-m_j$ are largest, breaking ties arbitrarily. Denote the resulting integers by $k_j$. Their sum is divisible by $d$. The residuals $y_j-k_j$ lie in an interval of length at most one. Indeed the smallest raised remainder before subtraction was at least the largest unraised one when $r>0$.
+
+The amplitude $\sum_j p_j e^{2\pi i(y_j-k_j)/K}$ lies in the convex hull of an arc of width at most $2\pi/K$. Projection on its central radius gives modulus at least $\cos(\pi/K)$. Reduction modulo $K$ leaves that score unchanged. The machine never rounds the true phases. It chooses one label uniformly at the start. The rounding merely identifies a favourable term in the average. Thus
+\[
+          P_n(M)\ge J^{-1}\cos^{2n}(\pi/K)\qquad(J\le M).
+\]
+At $d=2$ and $K=2M$ these are exactly the meridians above.
+
+\bpage{The size of a useful memory}
+\begin{theorem}[Memory and the length of the record]\label{thm:phase}
+For every fixed $d\ge2$ there are positive $a_d,b_d,A_d,B_d$ such that for all integers $M,n\ge1$,
+\[
+ a_d s_n\exp\!\left(-A_d\frac{n}{M^{2/\nu}}\right)
+ \le P_n(M)\le
+ b_d s_n\exp\!\left(-B_d\frac{n}{M^{2/\nu}}\right).
+\]
+Consequently $\gamma_M$ has order $M^{-2/\nu}$. Already the fixed phase catalogue gives
+\[
+ \limsup_{M\to\infty} M^{2/\nu}\gamma_M
+      \le \pi^2 d^{-2/\nu}.
+\]
+\end{theorem}
+\begin{proof}[Proof of the upper bound]\renewcommand{\qedsymbol}{}
+The first part of a run starts with a register independent of the ray. Preserve that fact before giving the remaining blocks the benefit of a freely chosen incoming state. Put $m=\lceil n/2\rceil$ and choose
+\[
+ L=\lceil C M^{2/\nu}\rceil,
+ \qquad q=\lfloor(n-m)/L\rfloor ,
+\]
+with $C$ so large, depending only on $d$, that $M s_L\le1/2$. This is possible since $s_j$ is bounded above and below by positive multiples of $j^{-\nu/2}$ for $j\ge1$.
+
+The first $m$ dates have score $p_m(\psi)$ with integral at most $s_m$. For each subsequent complete block let $f_i(\psi)$ denote its best score allowing any incoming memory. Its integral is at most $M s_L$ by the effect bound. The full score is at most $p_m\prod_{i=1}^q f_i$ since only earlier successful branches contribute, and the remaining dates can be ignored. Integrate logarithms and apply Jensen separately to each factor, treating a zero worst score as immediate. Thus $P_n(M)\le s_m 2^{-q}$. Now $q\ge n/(2L)-2$, $L\le(C+1)M^{2/\nu}$ and $s_m/s_n$ is bounded. These estimates give the asserted upper bound.
+\end{proof}
+
+\bpage{How much of the ideal score can survive?}
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:phase}]
+To prove the lower bound put
+\[
+ R=\min\{(dM)^{1/\nu},\sqrt n\}.
+\]
+For $R\ge2d$, take $K=d\lfloor R/d\rfloor$. Then $K\ge R/2$, $K\ge4$ and $J\le M$. Also $J\le n^{\nu/2}/d$. The rounding construction and boundedness of $-2\log(\cos u)/u^2$ on $0<u\le\pi/4$ give, for a constant $C'$,
+\[
+ P_n(M)\ge d n^{-\nu/2}\exp(-C' n/R^2).
+\]
+Since $n/R^2\le1+n/M^{2/\nu}$, this suffices. If $R<2d$, either $n$ or $M$ is bounded by a constant depending only on $d$. Returning a maximally mixed state at each date gives $d^{-n}$, which covers both cases after decreasing $a_d$ and increasing $A_d$.
+
+For the explicit rate bound, instead take $K=d\lfloor (dM)^{1/\nu}/d\rfloor$ for all sufficiently large $M$. First send $n$ to infinity at fixed $M$, so the cost $\log J$ disappears after division by $n$. Then use $K/(dM)^{1/\nu}\to1$ and $-2\log\cos(\pi/K)\sim\pi^2/K^2$.
+\end{proof}
+
+\lead{Why the order matters}
+For a sequence of budgets $M_n$, the optimal fraction $P_n(M_n)/s_n$ stays bounded away from zero exactly when $M_n\ge c n^{\nu/2}$ eventually for some $c>0$. The forward implication uses the upper bound along any violating subsequence. The reverse implication uses the lower bound. Only dimensions are counted, so this is $(\nu/2)\log_2 n+O(1)$ bits at the threshold. The constructive side uses a classical label. No advantage in the power of $n$ remains available to coherent strategies.
+
+Here a different machine may be built for each horizon. A single machine with less memory at the early dates faces an additional requirement. The constant in the rate bound is also a first estimate. Even for qubits the fixed-list optimum need not settle the unrestricted constant.
+
+\bpage{Why a machine doing nothing wins on average}
+\begin{lemma}[A diagonal overlap]\label{lem:tailphase}
+Let $\psi$ be uniformly distributed on complex unit rays and put $Z=1-|\psi^{\mathsf T}\psi|^2$. Then
+\[
+ \prob\{Z\le z\}=z^{\nu/2}\quad(0\le z\le1),
+ \qquad \avg(1-Z)^n=s_n.
+\]
+\end{lemma}
+The moment formula is an established random matrix identity. If $\psi$ is a column of a Haar unitary $U$, the quantity $\psi^{\mathsf T}\psi$ is a diagonal entry of $U^{\mathsf T}U$. See Matsumoto \cite{phaseM}. A short proof also explains the appearance of the calendar product.
+
+\begin{proof}
+For a multi-index $k$ of sum $n$, independent phase rotations leave only equal indices from the two multinomial expansions. Integrating the monomials gives
+\[
+ \avg\left|\sum_j\psi_j^2\right|^{2n}
+ =\frac{(d-1)!(n!)^2}{(d+2n-1)!}
+         \sum_{\sum k_j=n}\prod_j\binom{2k_j}{k_j}.
+\]
+Indeed, for independent standard complex Gaussian coordinates the product of their $4k_j$th absolute moments is $\prod_j(2k_j)!$. Dividing by the $4n$th radial moment $(d+2n-1)!/(d-1)!$ separates the uniform angular factor. The sum is the coefficient of $u^n$ in $(1-4u)^{-d/2}$. Hence the displayed expression equals
+\[
+ \frac{4^n n!\prod_{j=0}^{n-1}(d/2+j)}
+      {\prod_{j=0}^{2n-1}(d+j)}
+  = \prod_{j=1}^n\frac{2j}{2j+d-1}=s_n .
+\]
+Integrating $(1-z)^n$ against the claimed distribution gives the same moments by the beta integral. Polynomial approximation on $[0,1]$ proves equality of distributions.
+\end{proof}
+
+Simply forwarding every input therefore attains the unrestricted Haar mean for every horizon with no persistent register. Its worst score is zero even on the first date, as $(1,i,0,\ldots,0)^{\mathsf T}/\sqrt2$ shows. A mean over rays can conceal the entire memory problem.

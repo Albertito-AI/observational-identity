@@ -1,0 +1,31 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>One guess or sixty?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152d42;background:#f5f4f0;font:17px/1.55 Georgia,serif}
+main{margin:0 auto;max-width:940px;padding:clamp(15px,4vw,48px)}header,small,label,strong,button,output,footer{font-family:system-ui,sans-serif}
+header,footer{color:var(--a);font-size:13px;font-weight:660;letter-spacing:.09em}header{border-bottom:1px solid #ccd3d3;padding-bottom:16px}h1{font-size:clamp(32px,5vw,48px);line-height:1.13;margin:24px 0 10px}p{margin:10px 0 18px}section{padding:clamp(14px,3vw,25px);background:white;border-radius:12px}
+.controls,.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}label,output{font-weight:640;font-size:14px}output{float:right;color:var(--a)}input{display:block;accent-color:var(--a);width:100%;margin:13px 0 8px}
+svg{display:block;margin:12px auto;width:100%;max-width:680px}svg text{font:16px system-ui;fill:#152d42}strong{font-size:24px;color:var(--a);display:block}
+button{background:var(--a);color:white;border:0;font-weight:620;padding:11px 16px;border-radius:5px;cursor:pointer}
+small{display:block;font-size:14px}footer{letter-spacing:0;margin-top:18px}a{color:inherit}button:focus-visible{outline:3px solid #d48c48;outline-offset:2px}
+@media(max-width:580px){.controls,.grid{grid-template-columns:1fr} body{font-size:16px}svg text{font-size:20px}}
+</style>
+<body style="--a:#49328a"><main><header>ATLAS OPEN MATHEMATICS &nbsp; / &nbsp; OBSERVATIONAL IDENTITY VIII</header><h1>One guess or sixty?</h1><p>One unknown qubit arrives repeatedly. Pick a gate uniformly. Is it better to remember that choice or to draw again each morning? Every test must pass.</p>
+<section><div class="controls"><label>Memory labels, M<output id="a0v"></output><input type="range" id="a0" min="2" max="24" step="1" value="6"></label><label>Deadlines, n<output id="a1v"></output><input type="range" id="a1" min="1" max="800" step="1" value="60"></label><label>Polar angle θ in degrees<output id="a2v"></output><input type="range" id="a2" min="0" max="180" step="1" value="90"></label><label>Longitude φ in degrees<output id="a3v"></output><input type="range" id="a3" min="0" max="180" step="1" value="2"></label></div><svg id="plot" viewBox="0 0 520 226" role="img" aria-label="Bars show the probability of passing every deadline for each fixed choice of gate, before averaging."></svg>
+<div class="grid" aria-live="polite"><div><small>Keep the label throughout</small><strong id="left"></strong></div><div><small>Redraw at every deadline</small><strong id="right"></strong></div></div><p id="note"></p>
+<button id="reset">Restore example</button></section><p>Each bar shows [1 − sin² θ sin²(φ − kπ/M)]ⁿ for one fixed meridian. The first strategy averages these bars. The second raises the mean one-day success to the nth power. Convexity favours keeping the label. Both scores refer to the chosen ray. The examiner gives no feedback. See Proposition 2 in the paper.</p>
+<footer>Albert Tan Sin Hon · 28 December 2026 · <a href="https://github.com/Albertito-AI/observational-identity/tree/main/v8">Source and paper</a> · CC BY 4.0 / MIT</footer></main>
+<script>
+const el=id=>document.getElementById(id), txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>', rect=(x,y,w,h,col)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+col+'"/>'
+const controls=[...document.querySelectorAll('input')];
+const run=()=>{let args=controls.map(a=>{el(a.id+'v').textContent=a.value;return Number(a.value)});update(...args)}
+controls.forEach(c=>c.oninput=run);el('reset').onclick=()=>{controls.forEach(c=>c.value=c.defaultValue);run()}
+function update(M,n,t,p){
+ const a=Math.PI/180, dx=455/M, q=Array.from({length:M},(_,k)=>Math.max(0,1-Math.sin(t*a)**2*Math.sin(p*a-k*Math.PI/M)**2))
+ const avg=v=>v.reduce((x,y)=>x+y,0)/M, s=q.map(x=>x**n), show=x=>x<.001?x.toExponential(3):x.toPrecision(5)
+ el('plot').innerHTML=txt(36,23,'All tests passed given each label')+txt(8,53,'1')+txt(8,182,'0')+rect(37,47,455,1,'#d4cedd')+rect(37,175,455,1,'#aaa4b7')+s.map((x,i)=>rect(37+i*dx+2,175-128*x,dx-4,128*x,'#49328a')).join('')+txt(37,207,'First gate')+txt(394,207,'Last gate')
+ el('left').textContent=show(avg(s));el('right').textContent=show(avg(q)**n)
+ el('note').textContent='One-day mean '+show(avg(q))+'. The first grid midpoint is at '+Number((90/M).toFixed(3))+'°. Try the equator at θ = 90°, then try a pole.'
+}
+run()
+</script></body></html>

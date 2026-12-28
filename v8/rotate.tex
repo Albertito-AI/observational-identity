@@ -1,0 +1,68 @@
+\bpage{When a calendar beats a fixed list}\label{sec:rotate}
+The constant in Proposition~\ref{prop:zone} is sharp in its class. It can be improved using only classical persistence and a public calendar.
+
+For a single-date channel write $F_\Phi(\psi)=\tr(P_{\bar\psi}\Phi(P_\psi))$. An \emph{exogenous list} means that on each date one deterministic list of at most $M$ channels is on offer, common to all branches. The law of the index sequence is independent of the specimens. Conditional on the sequence the entire channel is the product of the selected channels. We allow arbitrary correlations in the indices for the converse. In our constructions the only persistent variable is one index.
+
+For a nonempty class $\mathcal A$ of channels closed under rotations of the experiment, put
+\[
+ L_M(\mathcal A)=\inf_{\Phi_1,\ldots,\Phi_M\in\mathcal A}
+           \int -\log \max_k F_{\Phi_k}(\psi)\,d\mu(\psi).
+\]
+Let $L_M^+$ restrict this infimum to lists whose maximum is positive everywhere. The infimum of an empty family is $+\infty$.
+
+\begin{theorem}[A formula for changing lists]\label{thm:lists}
+Take the limit of minus the log of the horizon-wise optimal worst score divided by the horizon. This loss rate for exogenous lists in $\mathcal A$ is $L_M^+(\mathcal A)$. The rate is unchanged if the branch generator must use only $M$ classical states. For the full class of channels $L_M^+=L_M$. In particular $\gamma_M\le L_M(\mathcal A)$ for any subclass.
+\end{theorem}
+\begin{proof}[Converse]\renewcommand{\qedsymbol}{}
+On date $i$ put $f_i=\max_k F_{\Phi_{ik}}$. Any common zero of a day's list makes the worst score zero. Otherwise the score is at most $\prod_i f_i(\psi)$, however strongly correlated the choices. The logarithm of its minimum is at most $\sum_i\int\log f_i\,d\mu\le-n L_M^+(\mathcal A)$.
+\end{proof}
+
+If a list has only a single qubit unitary, its worst score vanishes. Yet for the identity its integral cost is finite by Lemma~\ref{lem:tailphase}. This explains why the restriction on zeros matters. An integral can miss a single direction which controls the minimum.
+
+\bpage{Moving the bad directions}
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:lists}]
+Fix a list with $f=\max_k F_{\Phi_k}$ positive on all rays. Use a block of $l$ dates with a single index drawn uniformly and retained until the end of that block. Its score is at least $f^l/M$. Restart independently at the next block. In that block rotate each input by $U$ and rotate the output back by $\bar U^*$. Its score at $\psi$ becomes the original score at $U\psi$.
+
+For every $\epsilon>0$ a finite deterministic list of rotations $U_1,\ldots,U_q$ satisfies, uniformly in the ray,
+\[
+ \left|q^{-1}\sum_j\log f(U_j\psi)-\int\log f\,d\mu\right|\le\epsilon .
+\]
+Partition the compact unitary group into finitely many measurable sets of sufficiently small diameter. Replace each by a representative and approximate the Haar weights by rationals, using uniform continuity on the product of group and ray space. Use a common denominator to repeat representatives. This is the derandomisation argument of VII, p.~15. Repeating the cycle of $q$ rotated blocks gives an asymptotic loss per date at most
+\[
+                  \int-\log f\,d\mu+\epsilon+\frac{\log M}{l}.
+\]
+An incomplete cycle is harmless at fixed $l,q$ by positivity and compactness. Send $l$ to infinity and $\epsilon$ to zero after taking the long-run bound. Taking the infimum over the original lists proves existence and the value of the limit.
+
+For the full channel class, mix each channel with a completely mixed release with probability $\epsilon$. The new maximum is positive and at least $(1-\epsilon)f$, so its integral cost increases by at most $-\log(1-\epsilon)$. Thus $L_M^+=L_M$ there. The unrestricted machine permits such a mixture and can use any subclass.
+\end{proof}
+
+\lead{Where the improvement is paid for}
+A public deterministic sequence of rotations may be extremely long. We have neither stored that sequence in the $M$ levels nor required a time-homogeneous rule. In the binary problem below an uncounted clock is expressly forbidden. Its cost can be large even when its display is tiny.
+
+\bpage{Constants on the two sides}\label{sec:constants}
+Let $\mathcal U$ denote the unitary channels. The qubit grid at $M\ge2$ has no blind direction. For a uniform ray, $\cos\theta$ is uniform on $[-1,1]$ and the signed angular displacement $u$ to the nearest meridian is independently uniform on $[-\pi/(2M),\pi/(2M)]$. The integrated log loss is
+\[
+ \avg[-\log(1-\sin^2\theta\sin^2 u)]
+  =\avg\sin^2\theta\,\avg u^2+O(M^{-4})
+  =\frac{\pi^2}{18M^2}+O(M^{-4}).
+\]
+The Taylor remainder is uniform since $|u|\le\pi/4$. Conversely each qubit unitary has loss at least $(x\cdot v)^2$ for a suitable unit vector by Proposition~\ref{prop:zone}. A uniform $x$ has $|x\cdot v|$ uniform on $[0,1]$. The union bound and $-\log(1-y)\ge y$ give
+\[
+ L_M^+(\mathcal U)\ge\int_0^{M^{-2}}(1-M\sqrt t)\,dt
+                         =\frac1{3M^2}.
+\]
+The last lower bound is for exogenous unitary lists only. For unrestricted qubit machines we have proved
+\[
+ \frac{2}{e\pi}\le\liminf M^2\gamma_M
+       \le\limsup M^2\gamma_M\le\frac{\pi^2}{18}.
+\]
+
+\lead{A random list in general dimension}
+Take $M$ independent Haar rotations of the identity experiment. At any ray the best loss $Y$ has tail $(1-y^{\nu/2})^M$ by Lemma~\ref{lem:tailphase}. Averaging over lists proves
+\[
+ \gamma_M\le L_M(\mathcal U)
+ \le\int_0^1\frac{(1-y^{\nu/2})^M}{1-y}\,dy
+ \sim \Gamma(1+2/\nu)M^{-2/\nu}.
+\]
+Indeed on $[0,1/2]$ scale $y=M^{-2/\nu}v$ and dominate by $2e^{-v^{\nu/2}}$. On the rest, one numerator factor cancels the singularity up to a bounded multiplier and the others decay exponentially. Using $L_M$ here is permitted by the perturbation in the preceding proof.
+

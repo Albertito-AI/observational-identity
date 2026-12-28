@@ -1,33 +1,33 @@
 # Observational Identity
 
-## Observational Identity VII
+## Observational Identity VIII
 
-## What Can an Infinite Record Reveal? Quantum copies on a schedule and the cost of choosing when to look
+## How Much of Reality Can a Finite Mind Remember? The cost of quantum deadlines and rare overruns in sequential decisions
 
-[Zenodo · 10.5281/zenodo.25708596](https://doi.org/10.5281/zenodo.25708596)
+**Version 8.0 · 28 December 2026 · Albert Tan Sin Hon · [ORCID](https://orcid.org/0009-0001-8996-7933)**
 
-**Version 7.0 · 28 December 2026 · Albert Tan Sin Hon · [ORCID](https://orcid.org/0009-0001-8996-7933)**
+[32-page paper](v8/Observational_Identity_VIII.pdf) · [Offline experiment](v8/Observational_Identity_VIII_Lab.html) · [Mathematical source](v8/Observational_Identity_VIII.tex) · [Numerical checks](v8/checks.txt)
 
-[30-page paper](v7/Observational_Identity_VII.pdf) · [Offline experiment](v7/Observational_Identity_VII_Lab.html) · [Mathematical source](v7/Observational_Identity_VII.tex) · [Numerical checks](v7/checks.txt)
+Every day a laboratory must return the conjugate of a fresh specimen of one unknown pure quantum state. Every test must pass. Theorem 4, page 10, determines the order of the worst-case exponential loss rate in dimension d with memory dimension M. It is M raised to the power −2/(d−1). Storing a classical label achieves this order. The converse includes coherent memory. The unrestricted coefficient remains open.
 
-Four identical qubits arrive, one per date. The machine owes four approximate conjugates. With one final deadline the optimal probability of passing every test is 5/9. With daily deadlines and sufficient memory it is 128/315. With no persistent memory and daily deadlines it is (2/3)⁴. Theorem 3 on page 7 treats a general schedule. The single-date benchmark and the underlying cloning isometry are credited to earlier work.
+Theorems 6 and 7, pages 13 and 16, give the rate for changing lists of channels and a summability test for growing lists. The law of the index sequence must be independent of the specimens for these results.
 
-In a separate binary experiment, a reading of strength a costs a tanh(a) in information units. For a fixed target variation strictly between zero and the Gaussian limit, the minimum number of states grows in proportion, up to factors, to the inverse strength cap under a mean allowance and its cube under an absolute ceiling. This comparison counts all persistent states of a time-homogeneous controller, including its clock. It makes no conversion into joules.
+In a separate binary experiment, Theorem 8, page 20, gives a sharp order for the number of states needed to meet a fixed decision target when exceeding an information budget is permitted only with a specified probability. The clock is charged. Any finite absolute ceiling restores the cubic cost.
 
-The offline experiment varies the schedule and the budget. Checks include 300 prefix density matrices, eight rank tests, 48 mean-budget chains and 160 acyclic controllers. A finite-step example in the paper shows why an asymptotic gain need not be visible in a particular trial.
+The offline experiment explores repeated guesses on a qubit. Checks include 648 grid pairs, 165 exact moments, 24 clock designs by two methods and 212 interval tests on 64 cyclic systems.
 
 ## Register of results and editions
 
-[Read the register](v7/Observational_Identity_VII_Register.pdf) · [Edition index with file digests](v7/Observational_Identity_VII_Register.csv)
+[Read the register](v8/Observational_Identity_VIII_Register.pdf) · [Edition index with file digests](v8/Observational_Identity_VIII_Register.csv)
 
-The register names selected results for reference, gives page numbers and assumptions, and identifies earlier editions by revision and digest. In the last row of the index, use the accompanying Zenodo edition for the version DOI. Cite the paper and theorem directly. Descriptive names are proposed for this series. The record documents publication and leaves questions of priority open.
+The register gives names, page numbers and assumptions for this edition. Use the accompanying Zenodo version identifier for the last row of the edition index. The names serve as references within the series.
 
 ## Reproduction
 
-Open the [version directory](v7/) for the full source. Open the HTML file locally. The numerical code runs separately and requires Python 3.12 and the versions in requirements.txt. The build also needs pdfLaTeX with the packages in style.tex. Run from the version directory in a fresh environment.
+Open the [version directory](v8/) for the full source. Open the HTML file locally. The numerical code runs separately and requires Python 3.12 and the versions in requirements.txt. The build also needs pdfLaTeX with the packages in style.tex. Run from the version directory in a fresh environment.
 
 ```sh
-cd v7
+cd v8
 sha256sum -c SHA256SUMS
 python3 -m pip install -r requirements.txt
 sh build.sh
@@ -37,8 +37,8 @@ Check the supplied files before rebuilding. Platform differences can affect PDF 
 
 ## Earlier edition
 
-[Observational Identity VI](https://doi.org/10.5281/zenodo.25707555) · [Source at the previous revision](https://github.com/Albertito-AI/observational-identity/tree/389b9ba02f9c477cbb786b072a6ad6ada655d91e)
+[Observational Identity VII](https://doi.org/10.5281/zenodo.25708596) · [Source at the previous revision](https://github.com/Albertito-AI/observational-identity/tree/ec48388f1346c56c49b216a7157478c731be3372)
 
 OpenAI Codex assisted with research, derivations, writing, computation, graphics and internal adversarial review. Some reviewers also helped develop the arguments. This working paper has not received independent journal review. Priority remains open.
 
-[CC BY 4.0 for original text and illustrations](v7/LICENSE-CONTENT.md) · [MIT for software](v7/LICENSE)
+[CC BY 4.0 for original text and illustrations](v8/LICENSE-CONTENT.md) · [MIT for software](v8/LICENSE)

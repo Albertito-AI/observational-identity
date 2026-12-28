@@ -1,0 +1,24 @@
+Meridian grid | 648 horizon and memory pairs, 801 equatorial samples apiece
+n/M^2, M times grid score at M=512, limiting sum
+0.0625 2.25674061 2.25675783
+0.2500 1.08704380 1.08704545
+1.0000 0.16960929 0.16960995
+2.0000 0.01438366 0.01438377
+Phase rounding | 2048 tests in dimensions 2 through 9, including ties
+Phase labels | 12 quotient sizes checked by enumeration
+Haar mean | 165 polynomial moments checked in exact rational arithmetic
+Clock h=.1 k=3 | variation, mean charge, tail, clock-only tail: 0.53401521 0.573471337 0.0911488679 0.119660362
+Clock h=.1 k=12 | variation, mean charge, tail, clock-only tail: 0.555781493 0.589838615 0.00997285311 0.0130923756
+Clock h=.1 k=32 | variation, mean charge, tail, clock-only tail: 0.56047654 0.593128362 4.76590123e-06 6.25668186e-06
+24 clock designs, each checked by both survival factorisation and state recursion.
+64 cyclic systems, 212 intervals checked for the weighted collision inequality.
+M, scaled integrated and fixed log losses 2 0.562436813 2.772588722
+M, scaled integrated and fixed log losses 3 0.55443885 2.589138652
+M, scaled integrated and fixed log losses 4 0.551729529 2.533554941
+M, scaled integrated and fixed log losses 6 0.549821629 2.496112711
+M, scaled integrated and fixed log losses 8 0.549159145 2.483420372
+M, scaled integrated and fixed log losses 16 0.548522886 2.471374903
+M, scaled integrated and fixed log losses 32 0.548364212 2.468392634
+M, scaled integrated and fixed log losses 64 0.548324568 2.467648864
+M, scaled integrated and fixed log losses 128 0.548314659 2.467463034
+Nested phase lists: 285 prefix probabilities by direct and recursive averaging

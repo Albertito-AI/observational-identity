@@ -1,0 +1,310 @@
+\bpage{How often may a measurement run over budget?}\label{risk:start}
+
+A laboratory is allowed to spend one unit. The director asks how much memory the instrument needs if it must finish within that allowance. She then changes one word. The instrument must \emph{usually} finish within it. How much does that word buy?
+
+We return to the binary experiment of \cite{riskvii}. The hidden sign is $\theta=\pm1$. At each step a controller chooses a strength $a\in[0,h]$, reads a sign $X$ and changes state. The conditional probabilities and charge are
+\[
+ \prob_\theta(X=x\mid a,\text{past})=\frac{e^{\theta ax}}{2\cosh a}
+ \quad (x=\pm1),\qquad b(a)=a\tanh a .
+\]
+The law holds even given the controller's independent random tape. Every reading uses a fresh draw. In the martingale arguments we reveal controller randomness only as it is used. At a state before departure the next setting has yet to be drawn. The charge is half the conditional relative entropy between the two reply laws, in either direction. Total charge $S$ is the sum up to absorption.
+
+There are $M$ states including a fixed start and two absorbing decisions. Each operation uses only the current state, fresh independent randomisation and at most one reading. It may depend on the setting it just chose. The rule is time-homogeneous and terminates almost surely under each sign. There is no free clock, stored random seed or visible balance. A step without a reading can ignore a reply at zero strength.
+
+Write $V$ for the absolute difference of the probabilities of a positive decision under the two signs, and $G(T)=2\Phi(\sqrt T)-1$ with $\Phi$ the standard normal distribution function. All logarithms below are natural.
+\begin{theorem}[Cost of a rare overrun]\label{risk:main}
+Fix $T>0$ and $0<\eta<G(T)$. For $0\le\delta\le1$, require $V\ge\eta$ and $\prob_\theta(S>T)\le\delta$ under each sign. Uniformly in $\delta$ as $h\downarrow0$, the minimum state count is
+\[
+ \boxed{\displaystyle
+ M_{\min}\ \asymp_{T,\eta}\ \frac{1}{h}
+       \min\left\{1+\log(1/\delta),\,h^{-2}\right\}.}
+\]
+At zero use $\log(1/0)=+\infty$. The lower bound needs the tail guarantee only under the positive sign. The upper bound also satisfies $\avg_\theta S\le T$ under both signs.
+\end{theorem}
+
+\feature{An overrun is a statement about expenditure, even when the eventual answer is correct. The target $\eta$ concerns the answer alone. The two errors are measured separately.}
+
+\bpage{A clock which only sometimes ticks}
+
+\begin{proof}[Proof of Theorem~\ref{risk:main}, construction]\renewcommand{\qedsymbol}{}
+Put $b=b(h)$ and $n=\lfloor T/b\rfloor$. Use strength $h$ throughout. At a fixed date $m$, majority with a fair tie break has decision variation $V_m$ equal to total variation of the $m$-reply laws, by the likelihood ratio. Thus $V_m$ is nondecreasing. For each $t>0$,
+\[
+                      V_{\lfloor t/b\rfloor}\longrightarrow G(t).
+\]
+Indeed the positive-sign mean of a reply is $\tanh h$, its variance tends to one, and $\sqrt{\lfloor t/b\rfloor}\tanh h\to\sqrt t$. The bounded triangular array satisfies the central limit theorem, with vanishing tie probability. Reflection gives the negative-sign law.
+
+Choose $0<t_0<t_1<T$ with $G(t_0)>\eta$. Suppose first $\delta>0$. Set $u=(t_1+T)/2$, $r=u/t_1$ and $c=r-1-\log r>0$. Use
+\[
+ k=\max\{k_0,\lceil c^{-1}\log(1/\delta)\rceil\},\qquad
+ p=kb/t_1 ,
+\]
+where $k_0$ is a sufficiently large fixed integer. If $p\le1$, tick independently with probability $p$ at each reading and stop at tick $k$. The date $N$ is a sum of $k$ independent geometric waiting times on $\{1,2,\ldots\}$. Hence
+\[
+             \avg[Nb]=t_1,\qquad \operatorname{Var}(Nb)\le t_1^2/k.
+\]
+As $nb\ge u$ for small $h$, the number $Y$ of ticks by date $n$ has mean $np\ge rk$. Applying Markov's inequality to $r^{-Y}$ gives
+\[
+ \prob(N>n)=\prob(Y<k)
+ \le r^k (1-p+p/r)^n\le e^{-ck}\le\delta.
+\]
+Independence from the replies makes the majority variation $\avg V_N$. By Chebyshev's inequality it is at least
+\[
+ \left(1-\frac{t_1^2}{k_0(t_1-t_0)^2}\right)V_{\lfloor t_0/b\rfloor}.
+\]
+If $p>1$ or $\delta=0$, use the deterministic date $N=n$ instead. In all cases we have a fixed margin above $\eta$ for large enough $k_0$ and small enough $h$.
+\end{proof}
+
+The tick process can be sampled even on dates after the actual decision for purposes of the tail bound. In operation one fresh coin per date suffices. The instrument never has to know how many ticks it missed.
+
+\bpage{The cost of keeping the score}
+
+\begin{proof}[Construction, conclusion]
+The running sum could still require unbounded storage. Stop also when its magnitude reaches $\lceil L/h\rceil$ and give the sign then. The chance of changing the answer is at most $\prob(N>n)$ plus the probability of hitting this boundary by date $n$. The maximum drift in units of $h$ up to $n$ is $nb\le T$ in absolute value. The centred sum in those units is a martingale with variance at most $nh^2$. For $L>T$ the second probability is at most $nh^2/(L-T)^2$ by the maximal inequality.
+
+The first probability is zero for the fixed date and at most $e^{-ck_0}$ for the random date, even if $\delta$ is close to one. This loss is counted once under each sign. Since $nh^2\to T$, first increasing $k_0$ and then $L$ leaves variation at least $\eta$. Stopping early can only reduce charge. We store the sum and either the number of ticks or the date. The counts of possible clock states are $k$ when $p\le1$ and $n$ otherwise. In the former case $k\le t_1/b$, and in the latter $k>t_1/b$ if $\delta>0$. As $b/h^2\to1$, this gives the asserted upper bound.
+\end{proof}
+
+\lead{A lower bound with no spending rule}
+Discard unreachable states. For every such machine one has
+\[
+                       V\le \tanh((M-2)h).
+\]
+Here is the forest argument of \cite[p.~27]{riskvii}. For the transient matrix $Q$ and column $q$ of probabilities of jumping to the positive terminal, solve $(I-Q)f=q$. In Cramer's rule expand both determinants by choosing one successor per transient state with its transition probability. A directed cycle makes the selected rows on the cycle sum to zero even after the column replacement. An acyclic choice contributes its weight to the denominator and that weight times the deterministic positive-hit indicator to the numerator. This is the harmonic tree formula \cite[eq.~(1.9)]{riskpitman}.
+
+Each edge probability changes between the two signs by a factor in $[e^{-2h},e^{2h}]$. The positive and negative forest sums therefore give log odds differing by at most $4(M-2)h$. The logistic function has maximum change over a fixed interval when the interval is centred at zero. This proves the bound, including the trivial case of an unreachable terminal. It suffices for bounded $\log(1/\delta)$.
+
+For example, the forest estimate requires at least $2+h^{-1}\operatorname{arctanh}\eta$ states even with no spending limit. It cannot alone show why a demand for rarer overruns makes some of these states unusable as a clock.
+
+\bpage{Removing states with an expensive future}
+
+\begin{proof}[Proof of Theorem~\ref{risk:main}, lower bound]\renewcommand{\qedsymbol}{}
+For the rest of the proof take $0<h\le1$, $b=b(h)$ and
+\[
+    l=\min\{\log(1/\delta),T/h^2\},\qquad
+    \alpha=\frac{l}{8(T+b)} .
+\]
+We need only treat $l$ larger than a constant depending on $T,\eta$, in particular $l\ge64(T+1)$. Notice $\alpha b\le1/8$. A state reached very rarely may have a very expensive future. The first task is to remove these states without losing the distinction between the signs.
+
+Interpolate by replacing $\theta$ with $z\in[-1,1]$. All transition graphs are the same. From any reachable state absorption has finite mean time since a finite graph with almost sure absorption has a positive chance of absorption in a bounded number of steps from every such state. This property persists throughout the interpolation.
+
+For an event $D$ determined at a finite stopping time with spent charge at most $T+b$, one has
+\[
+                   \prob_z(D)\le e^{4(T+1)}\sqrt{\prob_+(D)}.
+\]
+Indeed the likelihood ratio of one reply under $z$ relative to $+$ has second moment under $+$ equal to
+\[
+      \cosh((2z-1)a)\cosh(a)/\cosh^2(za)\le e^{4a^2}\le e^{8b(a)}.
+\]
+Use $(\log\cosh)''\le1$ and $\tanh a\ge a/2$. The squared likelihood ratio times $e^{-8\,\text{spent charge}}$ is a nonnegative supermartingale. Stop, use Fatou's lemma and apply Cauchy--Schwarz. The stopped likelihood identity follows by summing separately over finite stopping dates.
+
+Mark any state $i$ for which $\prob_{+,i}(S>T)>e^{-l/2}$ starting afresh. The chance under $+$ of ever reaching a mark is at most $e^{-l/2}$ by the Markov property and nonnegative charges. Stop instead at the first mark, overrun or absorption, whichever occurs first. A mark or overrun then has positive-sign probability at most $e^{-l/2}+e^{-l}$. Thus under either sign the chance of ever reaching a mark is at most $\sqrt{2}\,e^{4(T+1)-l/4}$. Redirect entry into a marked state to a negative decision. For large $l$ this fixed modification leaves variation at least $3\eta/4$.
+\end{proof}
+
+The mark test is a mathematical construction on the original chain. It is performed once, using the law at $+$. The modified rule is consequently independent of the sign being tested.
+
+\bpage{An exponential measure of the remaining work}
+
+\begin{proof}[Lower bound, continuation]\renewcommand{\qedsymbol}{}
+Use the modified chain throughout. Starting from \emph{any} retained state, the probability under $+$ of exceeding $T$ is at most $e^{-l/2}$. The likelihood estimate up to the first crossing or absorption therefore gives, for every $z$,
+\[
+           \sup_i\prob_{z,i}(S>T)
+           \le e^{4(T+1)-l/4}\le e^{-3l/16}.
+\]
+This is the point of redirecting rare entries. Each first crossing spends at most $T+b$. The strong Markov property at successive crossings, resetting the tally after each, now gives
+\[
+ \sup_i\prob_{z,i}(S>m(T+b))\le e^{-3ml/16},\qquad m=1,2,\ldots .
+\]
+For fixed $z$ put
+\[
+ F_i=\avg_{z,i}\exp(\alpha S),\qquad W_i=\log F_i,\qquad
+ Q=\lceil l/8+\log 2\rceil .
+\]
+The preceding tail, summed over intervals of length $T+b$, gives
+\[
+ 1\le F_i\le\frac{e^{l/8}}{1-e^{-l/16}}\le2e^{l/8},
+ \qquad 0\le W_i\le Q\le l/4 .
+\]
+Terminals have $W=0$. Denote the state at step $s$ by $I_s$, the charge of its next transition by $c_s$ and the accumulated charge before that transition by $S_s$. The process
+\[
+                       \exp(\alpha S_s+ W_{I_s})
+\]
+is a martingale, being the conditional expectation of $\exp(\alpha S)$.
+
+Divide each run into successive intervals indexed by $q=Q,Q-1,\ldots,1$. Starting in a state with $W\le q$, end interval $q$ on first reaching $W\le q-1$. Intervals can be empty. On first reaching $W=0$ no further positive charge is possible. Every remaining reply is then independent of $z$. In particular an initial jump from $W\le q$ to $W\le q-3$ skips two intervals with no additional cost. Overshoots in $W$ are permitted.
+
+This division uses the hypothetical parameter $z$. It is an instrument of proof, never a signal available to the controller.
+\end{proof}
+
+\bpage{How to count repeated visits}
+
+\begin{proof}[Lower bound, continuation]\renewcommand{\qedsymbol}{}
+Write $C_q$ for total charge in interval $q$. If $C_q>u+b$, some state before the interval ends has already seen charge at least $u$ within it. At that state $W>q-1$. The maximal inequality for the preceding martingale, started afresh at the beginning of the interval, gives
+\[
+ \prob_z(C_q>u+b)\le e^{1-\alpha u}\quad(u\ge0).
+\]
+Likewise the probability of seeing $W>q+R$ in that interval is at most $e^{-R}$. By integration, using $\alpha b\le1/8$ and $\alpha^2\avg_z C_q^2\le (\alpha b)^2+2e(1+\alpha b)$,
+\[
+               \avg_z C_q\le4/\alpha,\qquad
+               \avg_z C_q^2\le8/\alpha^2 .
+\]
+
+The charge of a particular departure can depend on a fresh random choice. Its mean $B_i=\avg_{z,i}c_0$ is known from the state before the draw. Put $A_q=\sum_{s\text{ in }q} B_{I_s}$. Since membership is known before each departure, $\avg_z A_q=\avg_z C_q$.
+
+Choose large fixed positive integers $L,R$. Keep a visit to $i$ in interval $q$ if $W_i\le q+R$ and the sum of the preceding $B$'s in that interval is less than $L/\alpha$. The expected charge lost to the latter cut is bounded by
+\[
+ \avg_z[C_q{\bf1}_{\{A_q\ge L/\alpha\}}]
+ \le\big(\avg_z C_q^2\cdot\alpha\avg_z A_q/L\big)^{1/2}
+ \le \frac{6}{\alpha\sqrt L}.
+\]
+Among these early visits the sum of the $B$'s is at most $L/\alpha+b$. Thus the first cut loses at most $(L+1)e^{-R}/\alpha$ in expectation, by conditioning before each visit. Since $Q/\alpha\le2(T+1)$, the total expected discarded charge is at most
+\[
+             D_*=2(T+1)\left(6/\sqrt L+(L+1)e^{-R}\right).
+\]
+This can be made as small as desired, uniformly in $z$. No modification of the chain is made at these cuts.
+\end{proof}
+
+\lead{Why the visits are selected this way}
+Counting only first visits would discard information from repeated trials. A limit on the number of repetitions would do the same when readings can be arbitrarily weak. Counting in units of predictable charge keeps the expense of the discarded part small, even if most dates themselves are thrown away.
+
+\bpage{The meeting of two independent runs}\label{risk:collision}
+
+\begin{proof}[Lower bound, continuation]\renewcommand{\qedsymbol}{}
+For this fixed $z$ let $f_i$ denote the probability of a positive decision starting at $i$. Then $Y_s=f_{I_s}$ is a bounded martingale. Put
+\[
+ d_i=\avg_{z,i}|Y_1-Y_0|,\qquad
+ w_i=\avg_{z,i}(Y_1-Y_0)^2.
+\]
+In these quantities the random setting and reply have both been integrated out. Whether a visit is kept is determined by earlier draws, so the conditional moments upon departure are unchanged. Write $p_{qi}$ for the expected \emph{number} of kept visits to $i$ in interval $q$, and $p_i=\sum_q p_{qi}$. By orthogonality of martingale differences,
+\[
+                  \sum_i p_i w_i\le 1/4 .
+\]
+We claim a second estimate, this time quadratic in the expected numbers of visits,
+\begin{equation}\label{risk:collisionbound}
+            \sum_i p_i^2 B_i d_i\le \frac{(R+1)(L+1)}{2\alpha}.
+\end{equation}
+
+Let $Y^{\rm in}$ and $Y^{\rm out}$ be the values at the beginning and end of interval $q$. For fixed $y$ put
+\[
+ U_q(y)=\avg_z|Y^{\rm out}-y|,\qquad
+ J_q(y)=\avg_z|Y^{\rm in}-y|,\qquad D_q(y)=U_q(y)-J_q(y).
+\]
+The expected increase in $|Y_s-y|$ at each departure conditional on its past is nonnegative by convexity. At $i$ with $y=f_i$ this expected increase is exactly $d_i$. Summing up to the end of the interval gives $D_q(f_i)\ge p_{qi}d_i$. This remains true if several states have the same $f_i$. Only one of them has been counted in each lower bound.
+
+Now run an independent copy of the chain, with values denoted by primes. If it could be stopped at a visit sampled in proportion to $B_i$, the first run's bound at $y=f_i$ would acquire one more factor $p_{qi}B_i$. It matters that the second run be stopped without seeing its future.
+\end{proof}
+
+\feature{The copies share the same value of $z$ and the same transition rule. Their randomisers, replies, entrance dates and paths are independent. A meeting here compares values at a common state. It requires no simultaneous arrival.}
+
+\bpage{A stopping time in the second run}
+
+\begin{proof}[Lower bound, continuation]\renewcommand{\qedsymbol}{}
+At the start of the second run draw an independent uniform number on $[0,H]$ with $H=(L+1)/\alpha$. In its interval $q$ lay off consecutive lengths $B_i$ in order of visits, including discarded ones. Stop at the first state whose length covers the number, before making that departure. If none does, stop at the interval end. Use half-open pieces and ignore ties of probability zero. The resulting time $\sigma$ is a stopping time because the lengths are predictable.
+
+Every kept visit receives its full length, since its piece ends no later than $L/\alpha+b\le H$. The difference $D_q$ is nonnegative. Conditioning on the complete second trajectory to integrate the uniform number gives
+\[
+ \sum_i p_{qi}^2 B_i d_i
+ \le\sum_i p_{qi} B_i D_q(f_i)
+ \le H\,\avg_z D_q(Y'_\sigma).
+\]
+For the reverse estimate on this last expression use the stopping property, now with the uniform number known from the outset. Both $U_q$ and $J_q$ are convex. Apply conditional Jensen to each separately,
+\begin{align*}
+ \avg_z D_q(Y'_\sigma)
+ &\le \avg_z U_q(Y'^{\rm out})-\avg_z J_q(Y'^{\rm in})\\
+ &=\avg_z|Y^{\rm out}-Y'^{\rm out}|
+   -\avg_z|Y^{\rm in}-Y'^{\rm in}|.
+\end{align*}
+No convexity is required of their difference.
+
+These bounds telescope over the successive intervals. The copies start together. The expected absolute difference at the last cut is bounded above by that at absorption, by convexity applied to each copy. For independent Bernoulli decisions of common parameter $p$ this is $2p(1-p)\le1/2$. Thus $\sum_{q,i}p_{qi}^2 B_i d_i\le H/2$.
+
+Each state can contribute in at most $R+1$ intervals because $q-1<W_i\le q+R$ at a kept visit. Cauchy--Schwarz over these intervals proves \eqref{risk:collisionbound}. Using realised charges in place of $B_i$ would have allowed the chosen setting to bias the stopped value.
+\end{proof}
+
+The estimate does not require either path to move monotonically in $W$. What matters is that the first crossing times order the intervals and that a kept visit places its state within a bounded number of interval labels.
+
+\bpage{How much can the decision probability move?}
+
+\begin{proof}[Lower bound, conclusion]
+Let $F(z)$ be the probability of a positive decision from the start of the modified chain. For a departure with setting $a$ and reply $X$ the derivative of log reply probability is $\xi=a(X-\tanh(za))$. Then
+\[
+               F'(z)=\avg_z\sum_{s<\mathrm{absorption}}
+                             \xi_s(Y_{s+1}-Y_s).
+\]
+Indeed the transient linear system for $f$ has smooth entries by bounded differentiation inside the one-step integrals. Its inverse exists for every $z$. Differentiating the system gives the one-step terms $\avg_{z,i}\xi Y_1=\avg_{z,i}\xi(Y_1-Y_0)$ multiplied by expected visit counts from the inverse transient operator. More explicitly, if $P$ is the full one-step matrix and $Q$ its transient block, then
+\[
+ f'_{\rm transient}=(I-Q)^{-1}(P'f)_{\rm transient},
+ \qquad (I-Q)^{-1}=\sum_{j\ge0} Q^j .
+\]
+No derivative of a cut or a label is taken.
+
+On discarded visits the sum in absolute expectation is at most $\sqrt{2D_*}$ by Cauchy--Schwarz, since $\xi^2\le4a^2\le8b(a)$ and total expected squared martingale increments are at most $1/4$. This includes the zero-charge remainder. For a kept visit the conditional absolute expectation is at most
+\[
+ 2\avg_{z,i}\big[a|Y_1-Y_0|\big]
+ \le 2\big(w_i d_i\avg_{z,i}a^3\big)^{1/3}
+ \le 2(2h w_i d_i B_i)^{1/3}.
+\]
+Here H\"older's three factors use powers $2/3$ and $1/3$ of the absolute increment and the first power of $a$. A second application, over states, bounds the kept contribution by
+\[
+  2\left(2h \sum_i p_i w_i\cdot\sum_i p_i^2 B_i d_i\cdot(M-2)\right)^{1/3}
+ \le 2\left(\frac{h(R+1)(L+1)(M-2)}{4\alpha}\right)^{1/3}.
+\]
+Choose $L$, then $R$, so $2\sqrt{2D_*}\le\eta/4$. Integrating over $[-1,1]$ must account for at least $3\eta/4$ variation. Thus the kept bound times two must be at least $\eta/2$, giving $M\ge c_{T,\eta}l/h$ for some positive constant. Together with the forest bound for bounded $l$ and sufficiently small $h$, this proves the theorem.
+\end{proof}
+
+\bpage{A small concession with a large consequence}
+
+For fixed $T,\eta$ the theorem gives the following orders as $h\downarrow0$. Counts are numbers of states. Storing their names in binary costs the logarithm of the count, rounded up.
+\[
+\begin{array}{ll}
+\toprule
+\text{Allowed overrun probability} & \text{Order of state count}\\
+\midrule
+\text{Fixed positive number} & h^{-1}\\
+h^p,\quad p>0\text{ fixed} & h^{-1}\log(1/h)\\
+\exp(-1/h) & h^{-2}\\
+\exp(-1/h^2)\text{ or zero} & h^{-3}\\
+\bottomrule
+\end{array}
+\]
+
+\lead{An additional promise that undoes the saving}
+Suppose the director adds that total expenditure can never exceed some finite number $B(h)\ge T$, however large. Even one reachable cycle carrying a positive charge with positive probability would contradict this. On one of its edges a charge bounded away from zero has positive probability. Any prescribed finite number of repetitions with that payment is then possible. The absolute-ceiling estimate of \cite[Theorem~11]{riskvii} gives
+\[
+                   V\le h(M-2)^{1/3}
+\]
+independently of $B(h)$. The deterministic clock attains the corresponding cubic order. The rare-overrun construction relies on the absence of this further promise. If the random clock has tick probability below one and the score boundary exceeds one, alternating signs and repeated missed ticks can keep it running for arbitrarily many steps.
+
+\lead{What has changed from earlier results?}
+Braverman, Garg and Zamir \cite[Section~II]{riskbgz} already obtain the cubic size for a related acyclic coin problem. Lalitha and Javidi \cite[Definition~13]{risklalitha} allow exponentially rare sample overruns and a larger absolute deadline in a study of error exponents. Here the error target stays fixed, the strengths can vary and no absolute deadline is imposed. The difficulty is the intermediate regime where the same state can be visited arbitrarily often and yet costly runs must be very rare.
+
+\lead{A finite check}\label{risk:example}
+Take $h=0.1$, $T=1$, $t_1=0.6$ and stop at score magnitude $20$ or tick $k$. The accompanying recursion gives
+\[
+\begin{array}{rlll}
+ k & V & \text{mean charge} & \prob(S>T)\\
+ \midrule
+ 3&0.534015&0.573471&0.091149\\
+ 12&0.555781&0.589839&0.009973\\
+ 32&0.560477&0.593128&0.00000477
+\end{array}
+\]
+Reflection makes the last two columns the same under either sign.
+
+\bpage{A clock is also a memory}\label{risk:clock}
+
+Suppose we give the instrument a clock and insist once more on the absolute ceiling $S\le T$. How should one count its assistance? A dial with two symbols might conceal an elaborate mechanism.
+
+\begin{corollary}[A modulo clock]\label{risk:mod}
+Let the controller see the step number modulo $K$, starting at zero and advancing by one per transition, with $1\le K\le n=\lfloor T/b(h)\rfloor$. Under the same fixed target $0<\eta<G(T)$, the minimum number of internal states, excluding the clock, is
+\[
+                     \asymp_{T,\eta} h^{-3}/K
+\]
+uniformly over these integers as $h\downarrow0$.
+\end{corollary}
+\begin{proof}
+Combine the controller and clock, merging the terminal copies. This is a homogeneous controller with at most $K(M-2)+2$ states. Use Theorem~\ref{risk:main} at $\delta=0$. In the other direction, use the deterministic date $n$ and the bounded running score of the construction. At step $s$ the instrument need store only $\lfloor s/K\rfloor$ and the score. It increments the quotient on wrap-around and recognises the last reading from quotient and phase. The state count is $O_{T,\eta}(h^{-1}\lceil n/K\rceil)$, as required.
+\end{proof}
+
+A clock which displays only \emph{continue} or \emph{last reading} can give the signal at the predetermined date $n$ and let the instrument keep only the bounded score. Two visible labels then suffice for this $O(h^{-1})$ construction. The hidden clock is no two-state oscillator. This distinction matters for comparison with the earlier quantum experiment, whose schedule is given.
+
+\feature{At the same fixed accuracy one can save memory either by accepting a small risk of overrun or by giving the instrument an external clock. These are distinct changes to the experiment. Counting neither the risk nor the clock makes the state requirement ambiguous.}

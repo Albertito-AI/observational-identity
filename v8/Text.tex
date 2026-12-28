@@ -1,0 +1,23 @@
+\noindent\includegraphics[width=\linewidth]{front.pdf}
+\par\smallskip\noindent{\small\color{slate}Each meridian represents a gate. The dot is a worst input for the six-label grid. The graph compares worst-case scores of uniform grids with the unrestricted benchmark.}\par
+\lead{Abstract}
+A laboratory must deliver the conjugate of an unknown pure state at each of a sequence of deadlines. All tests must pass. In dimension $d$ with memory dimension $M$, the optimal exponential decay rate has order $M^{-2/(d-1)}$. A classical label suffices for this order even against coherent competitors. We derive a rate formula for changing lists of gates and a summability criterion for growing lists independent of the specimens. In a separate binary experiment we determine the number of states needed to reach a fixed accuracy with a prescribed probability of exceeding an information budget. As the largest reading strength $h$ vanishes, that number ranges from order $h^{-1}$ to order $h^{-3}$. The transition depends on the logarithm of the reciprocal overrun probability. Any finite absolute ceiling restores the cubic cost.
+\lead{Guide to the results}
+See pages~\pageref{thm:phase}, \pageref{thm:lists} and~\pageref{thm:grow} for quantum records. The binary experiment starts on page~\pageref{risk:main}. Its controller must pay for a clock.
+\input{cover.inc}
+\input{record}
+\input{phase}
+\input{rotate}
+\input{grow}
+\bpage{Reading the rates}
+\fig{scaled.pdf}{Left, the worst score of a fixed meridian grid divided by the unrestricted score. The dashed curve uses the limiting sum in Proposition~\ref{prop:grid}. Right, decay rates multiplied by $M^2$. The two solid curves are achievable bounds. The horizontal line refers to a limit inferior over unrestricted machines.}
+
+\lead{One regime, two questions}
+At $M=8$ the scaled exponent for the fixed grid is about $2.4834$. The integrated loss of the same eight gates, multiplied by $64$, is about $0.5492$. The smaller number measures what one can approach by changing the orientation over long blocks. In each block a good guess helps for a long time. At the change of block the guess is forgotten and the price of a fresh guess has to be paid. This price disappears from the rate as the block length increases. It can be considerable over a short run.
+
+The other panel keeps the run length comparable to $M^2$. At this scale there is no reason to neglect the cost of selecting a label. The excess of one curve over another in the right panel gives no ranking of their scores on the left. The left panel shows only the fixed grid.
+
+\lead{A change of experiment}
+So far the machine has been told the date. What if the device has to decide for itself when enough evidence has arrived? To isolate the cost of that decision we turn to two classical laws. No quantum measurement is needed in the remainder of the paper. The link between the two parts is the accounting for what can cross from one reading to the next.
+\input{risk}
+\input{closing}

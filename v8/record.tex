@@ -1,0 +1,86 @@
+\bpage{A single mistake spoils the record}
+At dawn the laboratory receives one specimen of an unknown pure quantum state. At dusk it owes the conjugate state. Tomorrow it will receive another specimen of the same state. It cannot borrow tomorrow's specimen. A channel which does well on average each day may still be a very poor choice for a long sequence of promises. Here every promise has to be kept.
+
+Fix a basis of $\mathbb C^d$, $d\ge2$, and put $\nu=d-1$. Write $P_\psi=|\psi\rangle\langle\psi|$ for a unit vector's projector. The input on date $i$ is $P_\psi$. The output is tested with $P_{\bar\psi}$, with the bar denoting conjugation in this basis. Only the examiner knows $\psi$. No result is reported. The joint probability of passing the first $n$ tests is
+\[
+              p_n(\psi)=\tr\!\left[\rho_n(\psi)P_{\bar\psi}^{\otimes n}\right],
+\]
+where $\rho_n$ is the joint output. Earlier releases cannot be recalled. One can postpone all the tests to the end, since later operations have no access to the earlier outputs.
+
+A machine applies a completely positive trace preserving map at each date. The retained register across any cut has dimension at most $M$, counting classical alternatives and any entanglement kept for the future. Its initial state is independent of $\psi$. Fresh workspace is free if discarded that date. Time-dependent maps are permitted. A common private random variable carried from one date to another must be stored. A prescribed deterministic sequence of maps is free.
+
+Define
+\[
+ P_n(M)=\sup_{\rm machines}\inf_\psi p_n(\psi),
+ \qquad
+ \gamma_M=-\lim_{n\to\infty}n^{-1}\log P_n(M).
+\]
+The existence of the limit will follow shortly. A low rate means slow decay. We count dimension, not the number of qubits needed to encode it. The cost in binary digits of a classical register with $M$ possible values is $\lceil\log_2 M\rceil$.
+
+\feature{There are two freedoms to remember. At a fixed horizon the machine may be designed for that horizon. When a single machine must do well at every date, this freedom disappears. In both cases the ray itself stays fixed.}
+
+\bpage{What unlimited memory buys}\label{sec:ideal}
+We need the daily case of the calendar law of VII \cite[Theorem~3]{riskvii}. Write $\Pi_k$ for the symmetric projection on $k$ factors, $D_k=\binom{k+\nu}{\nu}$ and $\mu$ for invariant probability on unit rays. By integrating monomials, or the calculation below,
+\[
+                 \int P_z^{\otimes k}\,d\mu(z)=\Pi_k/D_k .
+\]
+In the occupation basis indexed by nonnegative counts $\alpha$ of sum $k$, phases kill off-diagonal entries. For the diagonal, the squared coefficient is $k!\prod |z_i|^{2\alpha_i}/\prod\alpha_i!$. Independent complex Gaussian coordinates of mean squared modulus one give moment $\prod\alpha_i!$ before normalisation, and the independent radius has moment $(k+d-1)!/(d-1)!$ of order $2k$. This gives $1/D_k$.
+
+\begin{proposition}[The daily benchmark]\label{prop:ideal}
+With any memory the mean of $p_n$ is at most
+\[
+ s_n=\prod_{i=1}^n\frac{2i}{2i+\nu}
+     =\frac{\Gamma(1+\nu/2)\Gamma(n+1)}{\Gamma(n+1+\nu/2)}.
+\]
+There is an unrestricted machine scoring $s_n$ at every ray for every $n$. Put $s_0=1$. In particular $s_n\sim\Gamma(1+\nu/2)n^{-\nu/2}$ by Stirling's formula.
+\end{proposition}
+\begin{proof}[Proof of the bound]\renewcommand{\qedsymbol}{}
+Let $R_i$ be the unnormalised Choi matrix for the map from the first $i$ inputs to the first $i$ outputs. Its input block $(a,b)$ is the image of $|a\rangle\langle b|$. The input in a trace pairing is thus transposed. With $u_i=\int p_i\,d\mu$, all $2i$ factors have the same orientation. Hence $D_{2i}u_i=\tr(R_i\Pi_{2i})$. Trace preservation of the last operation gives $\tr_{\rm last\,out} R_i=R_{i-1}\otimes I_d$ in chronological order \cite[Theorem~5, eq.~(40)]{comb}. Since $R_i$ is positive,
+\[
+ D_{2i}u_i\le\tr[R_i(\Pi_{2i-1}\otimes I_d)]
+  =\tr[(R_{i-1}\otimes I_d)\Pi_{2i-1}]=D_{2i-1}u_{i-1}.
+\]
+The last step integrates powers again. Iterate from $u_0=1$.
+\end{proof}
+
+\bpage{A block offered every possible advantage}
+\begin{proof}[Attainment in Proposition~\ref{prop:ideal}]
+On the branch of preceding passes keep $2i-2$ copies of $\psi$ in symmetric storage. This is a statement about conditional states only. Append the next arrival and project onto the symmetric power of degree $r=2i-1$. Replace a failure of this internal projection by any state in that power. For symmetric $v$ use the isometry
+\[
+ v\longmapsto\sqrt{D_r/D_{r+1}}\sum_{a=1}^d
+       \Pi_{r+1}(v\otimes e_a)\otimes e_a .
+\]
+The partial trace of $\Pi_{r+1}$ on one factor is $(D_{r+1}/D_r)\Pi_r$ by the moment identity. Hence norms are preserved. Release the last factor. Contracting it against $\bar\psi$ at $v=\psi^{\otimes r}$ leaves $\sqrt{D_r/D_{r+1}}\psi^{\otimes(r+1)}$. This proves the induction, with no access to the examiner's information. The underlying isometry is established work \cite[eq.~(11)]{clone}.
+\end{proof}
+
+\lead{The effect of incoming memory}
+For any specified $L$ consecutive operations, the probability of passing that block when the incoming register is in state $\rho$ is $\tr(E_\psi\rho)$ for an effect $0\le E_\psi\le I_M$. The effect is independent of the earlier history. In particular, if the best incoming state could be chosen with knowledge of the ray, its score would be $f(\psi)=\|E_\psi\|_{\rm op}$. Yet
+\begin{equation}\label{eq:effect}
+ \int f\,d\mu\le\int\tr E_\psi\,d\mu\le M s_L .
+\end{equation}
+Indeed the maximally mixed input is independent of the ray and yields the last bound by Proposition~\ref{prop:ideal}. A smaller register can be padded. Conditioning on all earlier passes leaves a legitimate incoming state whenever their probability is positive. It cannot improve on $f$. A zero-probability branch contributes zero.
+
+The essential point is that the effect bound holds even for a fully coherent memory. Measuring the incoming register or replacing it by a classical estimate in the upper bound would narrow the problem.
+
+\bpage{A rate without a stationary machine}\label{sec:bound}
+A restart after $n$ dates followed by a fresh strategy of length $m$ gives $P_{n+m}(M)\ge P_n(M)P_m(M)$. Since $P_n(M)\ge d^{-n}$ by mixed outputs, splitting a long run into blocks and a remainder gives
+\[
+ \gamma_M=\inf_{n\ge1}-n^{-1}\log P_n(M).
+\]
+For a sharper lower bound on this rate, split into blocks of length $L$. By the chain rule, joint success is bounded above by the product of the respective $f$'s. Take the integral of its logarithm, which dominates the logarithm of the minimum. Apply Jensen to each block and use \eqref{eq:effect}. A remainder has score at most one. Thus
+\[
+                      \gamma_M\ge-\frac{\log(Ms_L)}{L}
+\]
+for every $L$. This proves strict positivity at fixed finite $M$. If a score vanishes, the bound on its minimum is immediate.
+
+Set $a=\nu/2$ and $C=\Gamma(1+a)$. Take $L=\lceil u M^{1/a}\rceil$. Then $Ms_L\to C u^{-a}$, giving the best constant from this argument at $u=e C^{1/a}$,
+\begin{equation}\label{eq:lower}
+ \liminf_{M\to\infty} M^{2/\nu}\gamma_M
+ \ge \sup_{u>0}\frac{a\log u-\log C}{u}
+ =\frac{\nu}{2e\Gamma(1+\nu/2)^{2/\nu}} .
+\end{equation}
+For qubits the constant is $2/(e\pi)$. The difficulty left by VII, pp.~14--16, was that the constructive rate bound there was of order $M^{-1/\nu}$. Even the power of $M$ was unsettled.
+
+\lead{The idea that changes the power}
+Why store a specimen at all? On a large family of rays the required operation is just a change of phase. Guess that family once. A good guess helps every date together. One bad guess only spoils the branch of the experiment in which it was made. The probability of choosing a useful family must still be counted.
+

@@ -1,0 +1,3 @@
+\bibitem{phaseB} V. Bu\v zek, M. Hillery and R. F. Werner. Optimal manipulations with qubits. Universal NOT gate. \href{https://arxiv.org/abs/quant-ph/9901053}{arXiv:quant-ph/9901053}, pp.~1--2 and p.~4 on prior knowledge.
+\bibitem{phaseJ} Z. Jiang and A. Polyanskii. Proof of L\'aszl\'o Fejes T\'oth's zone conjecture. \href{https://arxiv.org/abs/1703.10550}{arXiv:1703.10550}, Theorem~1, p.~2.
+\bibitem{phaseM} S. Matsumoto. Moments of a single entry of circular orthogonal ensembles and Weingarten calculus. \href{https://arxiv.org/abs/1104.3614}{arXiv:1104.3614}, equation~(1.2) and Theorem~1.1, p.~2.

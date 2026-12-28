@@ -1,0 +1,3 @@
+\bibitem{riskbgz} M. Braverman, S. Garg and O. Zamir. \href{https://ieee-focs.org/FOCS-2021-Papers/pdfs/FOCS2021-5stbVHiOp5jRHWlSl41FkR/205500b068/205500b068.pdf}{Tight space complexity of the coin problem}. 62nd Annual Symposium on Foundations of Computer Science, FOCS 2021, Section~II and Definition~IV.5. Size of skip-forward programs.
+\bibitem{risklalitha} A. Lalitha and T. Javidi. On error exponents of almost-fixed-length channel codes and hypothesis tests. \href{https://arxiv.org/abs/2012.00077}{arXiv:2012.00077}, Definition~13 and Theorem~3, p.~9.
+\bibitem{riskpitman} J. Pitman and W. Tang. Tree formulas, mean first passage times and Kemeny's constant of a Markov chain. \href{https://arxiv.org/abs/1603.09017}{arXiv:1603.09017}, equation~(1.9), p.~4, and Section~2.
