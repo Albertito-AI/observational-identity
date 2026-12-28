@@ -1,0 +1,47 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Spend the next unit on a question?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152d42;background:#f5f4f0;font:17px/1.55 Georgia,serif}
+main{margin:0 auto;max-width:940px;padding:clamp(15px,4vw,48px)}header,small,label,strong,button,output,footer{font-family:system-ui,sans-serif}
+header,footer{color:var(--a);font-size:13px;font-weight:660;letter-spacing:.09em}header{border-bottom:1px solid #ccd3d3;padding-bottom:16px}h1{font-size:clamp(32px,5vw,48px);line-height:1.13;margin:24px 0 10px}p{margin:10px 0 18px}section{padding:clamp(14px,3vw,25px);background:white;border-radius:12px}
+.controls,.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}label,output{font-weight:640;font-size:14px}output{float:right;color:var(--a)}input{display:block;accent-color:var(--a);width:100%;margin:13px 0 8px}
+svg{display:block;margin:12px auto;width:100%;max-width:680px}svg text{font:16px system-ui;fill:#152d42}strong{font-size:24px;color:var(--a);display:block}
+button{background:var(--a);color:white;border:0;font-weight:620;padding:11px 16px;border-radius:5px;cursor:pointer}
+small{display:block;font-size:14px}footer{letter-spacing:0;margin-top:18px}a{color:inherit}button:focus-visible{outline:3px solid #d48c48;outline-offset:2px}
+@media(max-width:580px){.controls,.grid{grid-template-columns:1fr} body{font-size:16px}svg text{font-size:20px}}
+</style>
+<body style="--a:#5b4284"><main><header>ATLAS OPEN MATHEMATICS &nbsp; / &nbsp; OBSERVATIONAL IDENTITY III</header><h1>Spend the next unit on a question?</h1><p>One port is live. A preliminary signal helps decide how to divide the final exposure. Here E = 2 and g = 1. Move the pilot dose along the curve, or make the glass more vulnerable to damage.</p>
+<section><div class="controls"><label>Pilot gain a<output id="a0v"></output><input type="range" id="a0" min="0" max="2.4" step="0.01" value="1.5"></label><label>Pilot dose b<output id="a1v"></output><input type="range" id="a1" min="0" max="2" step="0.01" value="0.37"></label><label>Initial loss ν<output id="a2v"></output><input type="range" id="a2" min="1" max="3" step="0.01" value="1"></label><label>Quadratic loss κ<output id="a3v"></output><input type="range" id="a3" min="0" max="1" step="0.05" value="0"></label></div><svg id="plot" viewBox="0 0 520 220" role="img" aria-label="One-pilot error against dose, with the chosen point and the no-pilot line."></svg>
+<div class="grid" aria-live="polite"><div><small>Error at this dose</small><strong id="left"></strong></div><div><small>No-pilot error</small><strong id="right"></strong></div></div><p id="note"></p>
+<button id="reset">Restore example</button></section><p>One pilot return is available. The curve shows optimal allocation after that reading, evaluated by normal quadrature. The exact threshold tests whether any positive dose helps. Small numerical differences close to the boundary are not reliable. Doses at or beyond terminal exhaustion leave a fair guess.</p>
+<footer>Albert Tan Sin Hon · 28 December 2026 · <a href="https://github.com/Albertito-AI/observational-identity">Source and paper</a> · CC BY 4.0 / MIT</footer></main>
+<script>
+const el=id=>document.getElementById(id), txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>', rect=(x,y,w,h,col)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+col+'"/>'
+const controls=[...document.querySelectorAll('input')];
+const run=()=>{let args=controls.map(a=>{el(a.id+'v').textContent=a.value;return Number(a.value)});update(...args)}
+controls.forEach(c=>c.oninput=run);el('reset').onclick=()=>{controls.forEach(c=>c.value=c.defaultValue);run()}
+
+function Phi(x){
+let t=1/(1+.2316419*Math.abs(x)),p=.3989422804014327*Math.exp(-x*x/2)*t*(.319381530+t*(-.356563782+t*(1.781477937+t*(-1.821255978+1.330274429*t))))
+return x>=0?1-p:p
+}
+function risk(a,b,v,k){
+let c=2-v*b-k*b*b;if(c<=0)return .5
+let total=0,w=0
+for(let j=-72;j<=72;j++){
+let z=j/10,p=Math.exp(-z*z/2),x=4*a*(a*b+Math.sqrt(b)*z),lo=Math.min(0,x),hi=Math.max(0,x)
+for(let i=0;i<29;i++){let u=(lo+hi)/2;if(u+c*Math.tanh(u/2)<x)lo=u;else hi=u}
+total+=p*Phi(-Math.sqrt(c/(1+Math.exp(-(lo+hi)/2))));w+=p
+}return total/w
+}
+function update(a,b,v,k){
+const r=risk(a,b,v,k),zero=Phi(-1),x=t=>64+209*t,y=t=>182-305*t
+el('left').textContent=(100*r).toFixed(3)+'%'
+el('right').textContent=(100*zero).toFixed(3)+'%'
+el('note').textContent=(a*a>v+1e-12?'Some positive dose improves the risk.':'No pilot can improve the risk.')+' Critical gain '+Math.sqrt(v).toFixed(4)+'. Effective capacity at your dose '+Math.max(0,2-b*v-k*b*b).toFixed(3)+'.'
+let pts=Array.from({length:101},(_,j)=>x(j/50)+','+y(risk(a,j/50,v,k))).join(' ')
+el('plot').innerHTML=rect(64,y(zero),418,2,'#006b69')+rect(64,182,418,1,'#697585')+txt(6,38,'50%')+txt(6,140,'16%')+txt(60,205,'0')+txt(238,205,'Dose')+txt(474,205,'2')+'<polyline fill="none" stroke="#5b4284" stroke-width="3" points="'+pts+'"/><circle cx="'+x(b)+'" cy="'+y(r)+'" r="6" fill="#b44b2f"/>'
+}
+
+run()
+</script></body></html>

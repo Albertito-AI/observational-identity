@@ -1,0 +1,129 @@
+\bpage{If the replies could come without delay}
+\label{sec:limit}
+Let $R_\infty$ be the infimum of $\avg F(C(\tau),q_\tau)$ over all stopping times of the continuous observation, with independent randomisation, in $[0,B]$. The observer still pays for every unit of dose. A fair choice between a policy and its port reflection equalises port errors, and the positive terminal rule equalises the signs. Thus this infimum is also minimax. No fixed positive round trip admits infinitely many serial replies in bounded time.
+
+\begin{theorem}[A quantitative comparison]\label{thm:comparison}
+For $m\ge1$, with $L_C=\nu+2\kappa B$,
+\[
+ 0\le R_m-R_\infty\le
+ \frac{g}{\sqrt{2\pi}}\sqrt{L_C B/m}.
+\]
+Furthermore, writing $d=f(E/2)-f(E)>0$,
+\[
+ R_\infty\ \ge\ f(E)+2d\,\Phi(-a\sqrt B)>f(E).
+\]
+\end{theorem}
+\begin{proof}
+Any finite pilot policy embeds as before. Conversely partition $[0,B]$ into $m$ equal pieces. After obtaining the increment of $X$ over a piece, draw the intervening Brownian bridge conditionally on the endpoints. Subtracting the linear interpolation cancels the constant drift. The remaining centred Gaussian bridge is independent of the increment and its law is the same for either port. Iterating with independent bridges gives exactly the joint law with $J$. Round the simulated stopping time up to the next grid point. Whether to stop there is known from the simulated history so far.
+
+Use the earlier strategy based on that history up to $\tau$, retaining allocation proportions but shrinking effective amplitudes (both zero at exhaustion). The change in either absolute mean is at most $g\sqrt{L_C B/m}$ by the square-root inequality. The normal density is at most $1/\sqrt{2\pi}$. This bounds the increase of average error. The finite minimax equality converts the comparison into a bound for $R_m$.
+
+Finally put $p=\min(q,1-q)$. Each allocation has error at least $f(E)$ in each port under an oracle revealing the port at decoding. The equal-weight part of mass $2p$ has error at least $f(E/2)$ by convexity. Thus $F(C,q)\ge f(E)+2pd$. By concavity of the minimum, $\avg p_\tau\ge\avg p_B=\Phi(-a\sqrt B)$. The last equality is the binary normal test on $X_B$ with the equal prior.
+\end{proof}
+
+\bpage{Magnifying the moment of indifference}
+\label{sec:critical}
+How much is feedback worth just as it becomes useful? The threshold alone leaves this question open. A derivative at zero cannot value the option to change one's mind in the middle of an enquiry.
+
+Hold $E,g,\nu,\kappa$ fixed. Approach the threshold from above, putting
+\[
+ D_0=g^2+2/E,\quad a_0^2=\nu D_0/2,\quad
+ \eps=2a^2/D_0-\nu,\quad L=1+g^2E/2.
+\]
+Set
+\[
+ \lambda_0=H(E/2)/2,\quad
+ \alpha=2\kappa+\frac{2\nu^2}{E^2 D_0},\qquad
+ \gamma=\frac{8\nu a_0^2}{E D_0 L^2}.
+\]
+Both coefficients are strictly positive. Let $p_*$ be the positive root of
+\[
+ \gamma p_*(\alpha p_*+1)=\alpha p_*+3 .
+\]
+\begin{theorem}[Two prices of information]\label{thm:critical}
+As $\eps\downarrow0$,
+\begin{align*}
+ R_0-R_1 &=\lambda_0\eps^2
+       \left(\frac1{2(\alpha+\gamma)}+o(1)\right),\\
+ R_0-R_\infty &=\lambda_0\eps^2
+       \left(\frac{p_*}{2(\alpha p_*+1)}+o(1)\right).
+\end{align*}
+The second coefficient is strictly larger. The first permits one pilot and a response to its result. The second permits the observer to decide continually whether to continue asking.
+\end{theorem}
+
+\lead{Why two powers appear}
+The advantage per unit dose starts at order $\eps$. Depleting capacity erases that advantage after order $\eps$ units. Over this short interval the log odds fluctuate by order $\sqrt\eps$. Squaring this fluctuation puts the uncertainty about the port on the same scale as the wear of the instrument. Retaining just the mean trajectory of the log odds would lose the leading effect of the stopping decision.
+
+\bpage{A local expansion uniform over stopping rules}
+\label{sec:expansion}
+\begin{proof}[Proof of Theorem~\ref{thm:critical}, first part]
+The drift of the gain from waiting is
+\[
+ G(b,x)=\lambda\{2a^2/D-\nu-2\kappa b\},\qquad x=2aX_b.
+\]
+The bracket is largest at $x=0$, where it is strictly decreasing in $b$. Its first zero $b_*$ satisfies $b_*=\eps/\alpha+O(\eps^2)$ by ordinary differentiation. Once past this dose all further waiting has nonpositive conditional expected gain, by the bounded stopping argument in Theorem~\ref{thm:pilotthreshold}. We may truncate at $b_*$, for deterministic times as well. Equivalently, optimise up to $M\eps$ for fixed $M>1/\alpha$ and small $\eps$.
+
+Write $u=2e/C-1$. The balance equation becomes
+\[
+ x=\operatorname{arctanh}u+g^2Cu/2,\qquad
+ D=g^2+\frac{2}{C(1-u^2)} .
+\]
+Uniformly near $b=x=0$, $u=x/L+O(b|x|+|x|^3)$, and $\lambda=\lambda_0+O(b+x^2)$ by smoothness and reflection. Hence
+\[
+ G(b,x)=\lambda_0\left\{\eps-\alpha b-
+    \frac{2\nu x^2}{ED_0 L^2}\right\}
+   +O\big((\eps+b+x^2)^2\big).
+\]
+Here and below the parameters other than $\eps$ are fixed.
+
+To compare different stopping rules on a single space use the innovation Brownian motion. The observation and innovation filtrations agree. Indeed $X$ solves $\dd X_b=a\tanh(aX_b)\dd b+\dd\widetilde W_b$ with Lipschitz drift. With $W_t^*=\widetilde W_{\eps t}/\sqrt\eps$, we have uniformly on $[0,M]$
+\[
+ \big|x_{\eps t}-2a\sqrt\eps\,W_t^*\big|\le 2a^2 M\eps .
+\]
+The rescaling preserves the class of stopping times on the corresponding horizons. In particular the controller does not observe the true value of $J$ in this coupling.
+\end{proof}
+
+\bpage{The limiting stopping problem}
+\begin{proof}[Proof of Theorem~\ref{thm:critical}, continued]
+Brownian maximal moments on $[0,M]$ are finite at every positive integer order. The expansion therefore gives
+\[
+ \avg\sup_{0\le t\le M}
+ \left|\frac{G(\eps t,x_{\eps t})}{\lambda_0\eps}
+          -1+\alpha t+\gamma(W_t^*)^2\right|\longrightarrow0 .
+\]
+Indeed on a fixed neighbourhood the Taylor remainder after division is $O(\eps)$ in this maximal norm, and replacing $x^2/\eps$ by $4a_0^2(W^*)^2$ costs $O(\sqrt\eps)$. Outside the neighbourhood the drift stays uniformly bounded for these doses by $\lambda\le H(C/2)$ and $D\ge D_0$. The probability of exiting is $O(\eps^n)$ for any fixed $n$ by higher moments. This justifies passage through the supremum over stopping times, since any stopped integral has error bounded in expectation by $M$ times the displayed norm.
+
+We must thus maximise the following expression for standard Brownian motion $W$ starting at zero,
+\[
+ \avg\int_0^\sigma (1-\alpha t-\gamma W_t^2)\dd t,
+       \qquad 0\le\sigma\le 1/\alpha .
+\]
+Beyond $1/\alpha$ the integrand is nonpositive on every path. A single pilot commits to a deterministic duration, up to independent randomisation. Its objective is $s-(\alpha+\gamma)s^2/2$, giving the first coefficient.
+
+For the freely stopped problem put
+\[
+ U(t,x)=K[p_*(1-\alpha t)-x^2]_+^2,\qquad
+ K=\{2p_*(\alpha p_*+1)\}^{-1}.
+\]
+Inside the positive set, direct differentiation gives
+\[
+ (\partial_t+\tfrac12\partial_{xx})U
+ =-2Kp_*(\alpha p_*+1)(1-\alpha t)
+       +2K(\alpha p_*+3)x^2
+ =-(1-\alpha t-\gamma x^2).
+\]
+Outside, $\gamma p_*>1$ implies the running reward is nonpositive. The proposed value and its first derivatives fit continuously to zero.
+\end{proof}
+
+\bpage{Why a changing mind has value}
+\begin{proof}[Conclusion of the proof]
+The second spatial derivative of $U$ is locally bounded off its joining curves and has no singular measure there, because the first derivative is continuous. It\^o's formula applies by smoothing on compact strips. The curves have zero expected occupation time, by the Brownian density at positive times and Fubini's theorem. Bounded derivatives on the required strip justify taking expectations and passing to the limit.
+
+Consequently the expected stopped reward is at most $U(0,0)$. Equality holds on first reaching $W_t^2\ge p_*(1-\alpha t)$, with stopping forced by $1/\alpha$. This yields $Kp_*^2$ as claimed. The comparison with a deterministic duration is strict precisely because $\gamma p_*>1$.
+\end{proof}
+
+\fig{boundary.pdf}{The limiting decision for $E=2$, $g=\nu=1$ and $\kappa=0$. At a point between the inner and outer curves the immediate return is negative, yet the option of a later favourable reading still warrants continuation. The curves belong to the rescaled limit.}
+
+\lead{What convergence gives}
+Applying the indicated first exit to the rescaled innovation is asymptotically optimal in value by the uniform estimate. No convergence of the exact stopping boundaries has been assumed. A controller who sees only finitely many replies cannot simply observe that continuous exit. It must approximate the rule or solve the finite recursion.
+

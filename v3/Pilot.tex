@@ -1,0 +1,425 @@
+\bpage{A question which gives no hint of the answer}
+\label{sec:pilotgame}
+Two ports lead into the same instrument. Only one is live. A preliminary
+signal, the \emph{pilot}, may tell us something about the live port.
+For a fixed port its law is the same for both signs. There is
+one occasion on which to send the decisive signal. Each enquiry made before
+it reduces the strength we can then command.
+
+Write $J\in\{+1,-1\}$ for the live port and $S\in\{+1,-1\}$ for its sign.
+Both are fixed at the outset. We seek $S$ alone. Let $E>0$ be the energy
+available at the transmitter. A pilot of energy $h>0$ returns
+\[
+             Y=Ja\sqrt h+\xi,\qquad a\ge 0.
+\]
+It increases a persistent dose register from $b$ to $b+h$, initially from
+zero. Upon terminating the enquiries the observer launches two real
+amplitudes $u_+,u_-$ simultaneously. The device returns the single number
+\[
+             Z=Sg A(b)u_J+\zeta,\qquad
+             g>0,\qquad u_+^2+u_-^2\le E-b .
+\]
+It then passes into a spent state, with no further output. The noises are
+fresh independent standard normals, independent also of any private
+randomisation. These are calibrated outputs of a receiver. The squares of
+the chosen amplitudes measure transmitted energies. The unbounded tails of
+a receiver reading do not count as energy sent by the observer.
+
+The gain factor $A(b)\in[0,1]$ describes a change in the device induced by
+earlier enquiries. The dose adds even when a reply proves misleading. Its
+law and the parameters $a,g$ are known. There is no access to the register
+other than the observer's knowledge of the inputs. The model allows
+measurable choices based on returned readings and an independent private seed. Every
+history must respect the energy bound.
+
+\lead{What must be optimised}
+The risk is the largest of the four probabilities of deciding the sign
+wrongly. Each probability includes the seed. Our object is the infimum of
+that risk when at most $m$ pilot replies can be used, denoted by $R_m$.
+If the terminal signal is omitted the observer must still decide, a
+possibility already covered by setting both amplitudes to zero. No
+decision can change the past state to which the question refers.
+
+\feature{The live port is a nuisance parameter. It is entirely possible
+to estimate its identity well and yet have almost no chance of improving
+on a coin toss about the sign. The difficulty lies in deciding how much
+of the common supply to spend on the first question.}
+
+The apparatus will exhibit a transition between exact indifference to
+every extra reply and a strict decrease of risk at every finite step.
+
+\bpage{What the observer changes}
+\label{sec:pilotdamage}
+The energy spent and the damage done need separate accounts. I use the
+following family, in which the second account admits an exact calculation.
+For $\nu\ge1$ and $\kappa\ge0$ set
+\[
+ C(b)=E-\nu b-\kappa b^2,\qquad
+ C(B)=0,\quad B>0,\qquad
+ A(b)=\sqrt{\frac{C(b)}{E-b}}\quad(0\le b<B).
+\]
+Thus $B\le E$. If $B<E$ put $A(b)=0$ from $B$ onwards. In the undamaged
+case $B=E$ put $A(E)=1$. Indeed
+\[
+  1-A(b)^2=\frac{(\nu-1)b+\kappa b^2}{E-b}
+\]
+for $b<B$. The loss increases with dose whenever there is damage.
+This is a specified response curve for the given initial capacity $E$.
+Each unit of pilot energy costs the battery one unit. The further loss
+is a diminution of the terminal response at the same transmitted
+amplitude. For $0\le b\le B$ the effective amplitudes $v_\pm=A(b)u_\pm$
+fill exactly the disc $v_+^2+v_-^2\le C(b)$. Once $b$ reaches $B$, no
+reading can carry information about the sign. It suffices to stop by $B$.
+
+\lead{The causal restriction}
+A concrete arrangement has the transmitter, receiver and controller together,
+with a remote instrument at distance $r>0$ in a common inertial frame.
+A pilot occupies a round trip $\Delta=2r/c+t_p$ and the final signal a round
+trip $\Delta_0=2r/c+t_d$. Here $c$ is the propagation speed and the
+nonnegative times include all further delays. The interface accepts one
+transaction at a time and requires its completion before the next launch.
+The deadline $T$ includes a return exactly on time. Accordingly
+\[
+                m=\left\lfloor (T-\Delta_0)/\Delta\right\rfloor
+                  \qquad (T\ge\Delta_0).
+\]
+For $T<\Delta_0$ a fair coin attains the minimax risk $1/2$. No pilot
+depends on $S$. We allow any legal pulse energy in one transaction.
+The serial interface, fixed latency, isolation from side channels and
+absence of an independent controller at the device are substantive
+assumptions. A light cone alone imposes no such transaction rule.
+
+\lead{A possible failure of the model}
+An instrument that permits one weak sign reading followed by a second,
+directed reading is a different experiment. The first reading can then change
+the posterior on $S$. Moreover, if the pilot irreversibly disabled one
+port at random, a single known attenuation factor would no longer describe
+its effect. The calculation uses both the absence of early sign readings
+and the deterministic character of the damage.
+
+\bpage{Dividing the last signal}
+\label{sec:pilotterminal}
+For a lower bound give the four states equal weight. Until the terminal
+return, $S$ remains a fair sign independent of the pilot history and of
+$J$. Write $q$ for the conditional probability of $J=+1$. Let $\phi,\Phi$
+be the standard normal density and distribution function. Put
+\[
+ f(e)=\Phi(-g\sqrt e),\qquad
+ F(C,q)=\min_{0\le e\le C}\{q f(e)+(1-q) f(C-e)\}.
+\]
+
+\begin{lemma}[The terminal decision]\label{lem:pilotterminal}
+For effective capacity $C$ the least conditional average error is $F(C,q)$.
+This value is unchanged if the observer is told the live port immediately
+\emph{after} fixing both amplitudes.
+\end{lemma}
+
+\begin{proof}
+With that extra information, the two conditional normal means are opposite
+and known, and the better half-line has error $f(v_J^2)$. Even the informed
+observer must therefore incur at least $F(C,q)$, since $f$ decreases.
+Conversely choose $v_+=\sqrt e$ and $v_-=\sqrt{C-e}$ at a minimiser.
+Whichever port is live, $\sgn Z$ attains the corresponding error. Ties
+may be settled fairly. A zero amplitude gives error $1/2$.
+\end{proof}
+
+For $e>0$ the marginal return on expenditure is
+\[
+ H(e)=-f'(e)=\frac{g\phi(g\sqrt e)}{2\sqrt e},\qquad
+ -H'(e)=H(e)\left(\frac{g^2}{2}+\frac1{2e}\right).
+\]
+Thus $f$ is strictly convex, with infinite right slope in magnitude at zero.
+For $C>0$ and $0<q<1$ the unique optimum lies in the interior and satisfies
+\[
+                 qH(e)=(1-q)H(C-e)=:\lambda.
+\]
+When $q\ge1/2$ it has $e\ge C/2$. At $q=0,1$ give everything to the certain
+port. The value is continuous on the closed rectangle of admissible
+capacities and probabilities, by writing $e=Cx$ and minimising a continuous
+function over $0\le x\le1$. In particular $F(0,q)=1/2$.
+With no pilot, equal positive amplitudes attain $R_0=f(E/2)$ in all four
+states. Even a predetermined survey followed by arbitrary decoding cannot
+improve this, since revealing $J$ after a fixed allocation still gives the
+same Jensen lower bound, separately for each design seed.
+
+\lead{A convenient equation for computation}
+Let $\ell=\log(q/(1-q))$ and $x=\log(e/(C-e))$ for interior arguments.
+Taking logarithms in the marginal equation gives
+\[
+           x+g^2 C\tanh(x/2)=2\ell .
+\]
+The left side is strictly increasing and odd. The solution lies between
+zero and $2\ell$, in either order. Bisection therefore finds it without
+dividing small normal densities near a certain posterior.
+
+\bpage{A finite number of replies}
+\label{sec:pilotbellman}
+After a pilot of energy $h$ and reading $y$ the updated probability is
+\[
+ Q_h(q,y)=\frac{q\exp(2a\sqrt h\,y)}
+                 {1-q+q\exp(2a\sqrt h\,y)}.
+\]
+The odds multiplier follows by dividing the two normal densities. The rule
+includes certain priors. Write $\mathbb E_q$ for the mixture of the two
+pilot laws with weights $q,1-q$, using the indicated energy $h$. At $h=0$
+the update does nothing. This choice merely discards an available reply.
+
+\begin{theorem}[Finite recursion]\label{thm:pilotmin}
+For $0\le b\le B$, $0\le q\le1$, set
+\begin{align*}
+ V_0(b,q)&=F(C(b),q),\\
+ V_{m+1}(b,q)&=\min_{0\le h\le B-b}
+                 \mathbb E_q V_m(b+h,Q_h(q,Y)).
+\end{align*}
+Then $R_m=V_m(0,1/2)$, and a policy attains the infimum.
+\end{theorem}
+
+\begin{proof}
+Given the pilot history, the predictive law and future capacity require
+only $q$ and $b$. Future noises are independent. Lemma~\ref{lem:pilotterminal}
+begins the backward induction. The option $h=0$ allows stopping by
+discarding all unused replies. Conditioning on the next choice gives the
+displayed minimum as the optimal average risk. Randomising a choice
+cannot reduce this minimum.
+
+For existence write $h=x(B-b)$ with $x\in[0,1]$. In each mixture component
+substitute $Y=\pm a\sqrt h+\xi$. Bounded convergence gives a continuous
+objective from a continuous $V_m$, hence a continuous minimum. The least
+minimising $x$ is measurable, since its being at most $t\in[0,1]$ means
+that the minima over $[0,t]$ and $[0,1]$ agree.
+
+Finally $V_m(b,1-q)=V_m(b,q)$ by reflecting each pilot reading.
+The least minimising fraction is likewise invariant. Reflecting the readings
+and interchanging ports therefore interchanges the two allocations and
+leaves error unchanged. Reflecting the terminal noise handles the two
+signs. The resulting policy has equal errors in all four states. Its average
+is at once a lower bound on the minimax risk and the attained maximum
+error.
+\end{proof}
+
+For example, when there is time for one pilot only, symmetry and one
+standard normal variable $\xi$ give the scalar formula
+\[
+ R_1=\min_{0\le h\le B}\mathbb E\,
+ F\big(C(h),Q_h(1/2,a\sqrt h+\xi)\big).
+\]
+A numerical search over $h$ at this stage would suggest a critical gain.
+The following argument decides whether any gain is possible, even one too
+small for the numerical search to recognise.
+
+\bpage{The information bought by one increment}
+\label{sec:pilotcurvature}
+The curvature of the terminal cost governs how far one should
+move the last signal in response to a change of opinion. Put $w=C-e$ at
+the interior optimum and let
+\[
+                  D=g^2+\frac1{2e}+\frac1{2w}.
+\]
+Logarithmic differentiation of $qH(e)=(1-q)H(w)$ at fixed $C$ gives
+$e_q=1/[q(1-q)D]$. Smoothness follows from the strictly positive second
+derivative of the objective in $e$. By stationarity of the optimum,
+\[
+ F_C=-\lambda,\qquad F_q=f(e)-f(w),\qquad
+ F_{qq}=-\frac{\lambda}{q^2(1-q)^2D}.
+\]
+Indeed $H(e)+H(w)=\lambda/[q(1-q)]$. Two bounds will be important,
+\[
+           D\ge g^2+\frac2C,\qquad 0<\lambda\le H(C/2).
+\]
+The first becomes an equality for equal allocations. For the second take
+the larger allocation in the defining equation for $\lambda$.
+
+\lead{An auxiliary clock}
+Use cumulative pilot energy as a continuous parameter. Under the equal
+prior take a standard Brownian motion $W$ independent of the state and
+seed. Define
+\[
+ X_b=Ja b+W_b,\qquad
+ q_b=\Pr(J=+1\mid X_s,\ 0\le s\le b)
+       =\frac{1}{1+\exp(-2aX_b)}.
+\]
+On a finite partition the likelihood ratios of the increments telescope
+to $\exp(2aX_b)$. Refining along a countable dense set and using continuity
+of the paths gives the full observation formula. In the observation
+filtration, enlarged by the independent seed, set
+\[
+ \widetilde W_b=X_b-\int_0^b a(2q_s-1)\dd s .
+\]
+This is a continuous martingale by conditional expectation of the drift
+and independence of future noise. Its quadratic variation is $b$, so it
+is a Brownian motion by L\'evy's characterisation. It\^o's formula now gives
+\[
+                    \dd q_b=2a q_b(1-q_b)\dd\widetilde W_b .
+\]
+This clock will compare policies. It confers no instantaneous pilot
+replies on the physical controller.
+
+\bpage{When looking first is worth its price}
+\label{sec:pilotthreshold}
+\begin{lemma}[Drift of the cost of stopping]\label{lem:pilotdrift}
+For $b<B$ the drift per unit of pilot energy of $F(C(b),q_b)$ is
+\[
+           \lambda\left(\nu+2\kappa b-\frac{2a^2}{D}\right),
+\]
+with all allocation quantities evaluated at $(C(b),q_b)$.
+\end{lemma}
+
+\begin{proof}
+Substitute the two derivatives $F_C,F_{qq}$ and the quadratic variation
+of $q$ in It\^o's formula. The stochastic integrand
+$2a q_b(1-q_b)F_q$ is bounded. On each closed subinterval ending before
+$B$ the drift is bounded by the preceding estimates. Localisation in
+$0<q<1$ may therefore be removed, since the continuous path $X$ is
+bounded on that interval almost surely.
+\end{proof}
+
+\begin{theorem}[Exact pilot threshold]\label{thm:pilotthreshold}
+For every integer $m\ge1$,
+\[
+             R_m<R_0\quad\Longleftrightarrow\quad
+             a^2>\nu\left(\frac{g^2}{2}+\frac1E\right).
+\]
+\end{theorem}
+
+\begin{proof}
+If the strict inequality fails, $D\ge g^2+2/E$ makes the drift
+nonnegative everywhere. For every observation stopping time $\tau\le B$,
+apply optional sampling first at $\tau\wedge(B-\epsilon)$ and then use
+bounded convergence and continuity at exhaustion. The average cost of
+stopping is at least $F(E,1/2)$.
+
+Every finite policy can be represented on this clock. At cumulative dose
+$b$ an already chosen $h>0$ gives the reply $(X_{b+h}-X_b)/\sqrt h$.
+Successive sample times are stopping times, since the next increment is
+known at the preceding time. Conditional on $J$, the strong Markov
+property supplies the correct fresh noise. The logistic update at these
+times agrees with the discrete posterior. Thus even granting the whole
+path until stopping cannot lower risk below $R_0$ in this case.
+
+Conversely, at $b=0$ one has $e=w=E/2$. Under the strict inequality the
+initial drift is negative. Its expectation is continuous there by the
+local bounds. Hence some small deterministic positive pilot energy
+strictly lowers the average cost, achievable with one reply by using the
+terminal rule. Its symmetry gives the same strict gain in maximum risk.
+\end{proof}
+
+The parameters $a,g$ have units of inverse square root energy and $\kappa$
+of inverse energy. Multiplying the threshold by $E$ yields a comparison
+between dimensionless quantities. The absence of $\kappa$ from the test
+is significant. Its first marginal damage vanishes at zero, and the
+subsequent increase in damage can only strengthen the obstruction below
+threshold. It may still greatly affect the size of the advantage above it.
+
+\bpage{Why there is always a better stopping opportunity}
+\label{sec:pilothierarchy}
+\begin{theorem}[Strict hierarchy]\label{thm:pilothierarchy}
+Above the threshold in Theorem~\ref{thm:pilotthreshold} we have
+$R_{m+1}<R_m$ for every finite $m\ge0$.
+\end{theorem}
+
+\begin{proof}
+The first step has been proved. Suppose $R_m<R_{m-1}$ for some $m\ge1$.
+Use the optimal deterministic rule of Theorem~\ref{thm:pilotmin} beginning
+at the equal prior. Its first pilot has a definite energy $h>0$. A zero
+choice would have given $R_{m-1}$. Nor can $h=B$, since exhaustion gives
+an error of $1/2$.
+
+Split this first pilot into two equal parts and examine the first half.
+If we continue, the sum of the two readings divided by $\sqrt2$ has the
+original law of the first pilot. The dose too is the original dose after
+both halves. We can therefore copy the entire old policy by discarding the
+difference of the readings.
+
+Before modifying this copy, condition on the first half alone. Whichever
+second reading follows, all terminal allocations of the copy have effective
+capacity at most $C(h)$. The sign remains fair given the pilots and port.
+Even revealing the port before allocating the terminal signal would leave
+conditional error at least $f(C(h))$, averaged over future pilot noise.
+
+Instead, let $p=\max(q_{h/2},1-q_{h/2})$. Stop after the first half and
+use all the available effective capacity on the likelier port whenever
+\[
+             p f(C(h/2))+(1-p)/2 < f(C(h)).
+\]
+The left side is exactly the conditional error of this replacement.
+Since $C(h/2)>C(h)$ the event contains a neighbourhood of $p=1$.
+It has positive probability because $a>0$ and a normal reading has
+unbounded support. Elsewhere complete the copy. This gives strictly
+smaller average error with at most $m+1$ replies. Reflection of the
+ports and of the sign preserves the risks, so the gain holds in the
+worst case too.
+\end{proof}
+
+A quantitative bound follows. Put $t=h/2$, $d=f(C(h))-f(C(t))>0$
+and $p_0=1-d/[2(1/2-f(C(t)))]$. On $p\ge p_0$ the gain is at least
+$d/2$. Under either port the probability of this event is the same.
+Writing $x=\log(p_0/(1-p_0))/(2a)$ and using $|X_t|\ge x$ gives
+\[
+ R_m-R_{m+1}\ \ge\ \frac d2
+ \left[\Phi\left(\frac{at-x}{\sqrt t}\right)
+       +\Phi\left(\frac{-at-x}{\sqrt t}\right)\right].
+\]
+This bound uses the first pilot of an optimal $m$-reply policy.
+
+The decision to stop need not constitute certainty about the port. A
+sufficiently strong first reading makes the cost of spending the second
+half greater than the most that even perfect subsequent guidance can save.
+The argument gives no uniform size for the gain. It may depend on readings
+very far into a normal tail.
+
+\bpage{What if every exchange carries a fixed charge?}
+\label{sec:pilottoll}
+In the last proof an extra exchange cost time but no fixed energy. Suppose
+now that each actual pilot uses $\delta>0$ of the battery for switching,
+in addition to its variable energy. This charge does not reach the remote
+device. After $n$ pilots of total variable energy $b$ the effective
+capacity on a feasible path becomes
+\[
+                C_n(b,\delta)=A(b)^2(E-b-n\delta)_+ ,
+\]
+where $x_+=\max(x,0)$. Let $R_m(\delta)$ be the altered risk, with
+$R_m(0)=R_m$.
+
+\begin{proposition}[Stability and truncation]\label{prop:pilottoll}
+Each $R_m(\delta)$ is continuous and nondecreasing in the charge.
+Above the pilot threshold any fixed finite initial chain of strict
+inequalities persists for sufficiently small positive charges. For each
+fixed $\delta>0$, however, the risks are constant from
+$m=\lfloor E/\delta\rfloor$ onwards. For $\delta\ge E/2$ they all equal
+$f(E/2)$.
+\end{proposition}
+
+\begin{proof}
+Write a recursion with $n$ pilots already paid for and $k$ still permitted.
+The stopping cost is $F(C_n(b,\delta),q)$. If $k>0$ take its minimum
+with the expected continuation cost, minimised over $0\le h\le B-b$,
+using the same posterior update, replacing $(n,k,b)$ by
+$(n+1,k-1,b+h)$. An unaffordable choice, formally included in this
+fixed interval, leaves every subsequent capacity zero. Its error is
+$1/2$, and stopping dominates it. A zero pilot can be omitted since it
+buys no information and its noise can be privately simulated.
+
+The continuous minimum and symmetry arguments of
+Theorem~\ref{thm:pilotmin} apply again, now including $\delta$ as a
+parameter. Larger charges only restrict the feasible strategies. Continuity
+and the finitely many positive differences at zero prove persistence.
+At most $\lfloor E/\delta\rfloor$ pilots can be paid for. Finally, once a
+charge of at least $E/2$ has been incurred, even a known live port can
+receive effective energy at most $E/2$. No first pilot can improve upon
+immediate equal allocation.
+\end{proof}
+
+\lead{The end of a strict chain}
+When the uncharged threshold is crossed, for each $m\ge1$ there exists
+a number $\delta_m\in(0,E/2]$ such that
+\[
+    R_m(\delta)<f(E/2)\quad\Longleftrightarrow\quad 0\le\delta<\delta_m .
+\]
+Indeed the strict set is relatively open by continuity, contains zero
+and is downward closed. The cut-offs are nondecreasing in $m$ because a
+reply may be forgone. This compares each policy class with immediate
+terminal measurement. It does not assert that the last available reply
+itself earns its charge.
+
+A count of possible replies and a bill for sending them impose distinct
+restrictions. The strict hierarchy should be read with both in view.

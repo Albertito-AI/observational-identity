@@ -1,0 +1,45 @@
+\bpage{Any finite number of replies near the threshold}
+The preceding proof can be made uniform in the number of permitted replies. This matters if the deadline and the pilot gain change together. For $0\le t\le 1/\alpha$ put $U_0=0$ and define
+\begin{align*}
+ U_{j+1}(t,x)=\max_{0\le h\le1/\alpha-t}\Big\{&
+ h(1-\alpha t-\gamma x^2)-(\alpha+\gamma)h^2/2\\
+ &+\avg U_j(t+h,x+\sqrt h\,Z)\Big\},
+\end{align*}
+where $Z$ is a standard normal. Write $c_j=U_j(0,0)$ and $c_\infty=U(0,0)$.
+
+\begin{theorem}[Uniform expansion]\label{thm:uniform}
+Uniformly for $m=0,1,\ldots,\infty$,
+\[
+             (R_0-R_m)/(\lambda_0\eps^2)=c_m+O(\eps).
+\]
+Moreover $0=c_0<c_1<c_2<\cdots$ and $c_\infty-c_m=O(1/m)$.
+\end{theorem}
+
+\begin{proof}
+Use the raw coordinate $Y_t=X_{\eps t}/\sqrt\eps$ up to $M>1/\alpha$ as in the earlier proof. A policy choosing successive positive durations from past increments sees precisely the same coordinate samples after this deterministic rescaling. It can choose zero to stop. A proposed jump across $M\eps$ can be shortened to end there and the pilot phase terminated. The prior-average gain cannot decrease since subsequent drift of gain is nonpositive even conditionally on the path then known. This truncation uses no extra reply.
+
+Under a reference law in which $Y$ is standard Brownian motion the mixture likelihood on this interval is
+\[
+ L_M=e^{-a^2\eps M/2}\cosh(a\sqrt\eps\,Y_M),
+ \qquad \avg_{\rm ref}(L_M-1)^2=\cosh(a^2\eps M)-1 .
+\]
+This follows by summing the two drift likelihoods on finite partitions, then using path continuity. The class of measurable decisions is unchanged. The reference trajectory supplies only the returned samples to such a policy.
+\end{proof}
+
+\bpage{Strict improvement even in the leading coefficient}
+\begin{proof}[Conclusion of the proof]
+Now $x_{\eps t}=2a\sqrt\eps\,Y_t$ exactly. The Taylor and maximal moment estimates in Section~\ref{sec:expansion}, using twice the moment orders if needed, yield an $O(\eps)$ error in the reference $L^2$ norm of the supremum of the normalised drift difference. The limiting stopped integral is bounded in $L^2$ uniformly by the integral of the absolute reward up to $M$. Cauchy--Schwarz and the likelihood estimate therefore give $O(\eps)$ uniformly for every sampled policy, and also for fully observed stopping.
+
+The limiting experiment can again be capped at $1/\alpha$ because the reward thereafter is nonpositive. From $(t,x)$ the expected integral until the next sample of duration $h$ is the polynomial in the recursion, since $\avg(x+W_v)^2=x^2+v$. Conditioning gives the stated recursion. Its values lie between zero and $1/\alpha$. Continuity, attainment and measurable choices follow by bounded convergence and compact rescaling as in Theorem~\ref{thm:pilotmin}.
+
+We know $c_1>0$. Whenever $c_m>c_{m-1}$ the first optimal duration $h$ is positive. Split it in half. At the midpoint, condition on $Y_{h/2}=x$. Continuing the copy of the old rule obliges one to spend another $h/2$ before looking again. The expected reward of that interval tends to $-\infty$ as $|x|\to\infty$, whereas the total possible later gain is at most $1/\alpha$. Stop at the midpoint for such extreme readings. They have positive probability, so $c_{m+1}>c_m$.
+
+Finally simulate Brownian bridges on a regular grid of $m$ intervals as in Theorem~\ref{thm:comparison}. Rounding the optimal exit up costs at most
+\[
+  \frac{1}{\alpha m}\avg\left[1+\gamma\sup_{t\le1/\alpha}W_t^2\right].
+\]
+This proves the rate and finishes the argument.
+\end{proof}
+
+In particular every diverging reply allowance attains the limiting coefficient as the threshold is approached. No specified rate of divergence is needed.
+

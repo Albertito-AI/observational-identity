@@ -1,0 +1,171 @@
+\bpage{Which opinions warrant another enquiry?}
+\label{sec:interval}
+Return to the exact continuous experiment, with no fixed charge. At dose
+$b$ start from any port probability $0<q<1$, retaining a fair independent
+sign. Write $y=\tfrac12\log(q/(1-q))$, half the log odds used in the
+expansion. Denote by $J_*(b,y)$ the difference between $F(C(b),q)$ and
+the infimum of the expected terminal cost over all further stopping rules
+ending by $B$.
+Immediate stopping is allowed.
+
+\begin{theorem}[The exact continuation interval]\label{thm:interval}
+If $a^2\le\nu(g^2/2+1/E)$ then $J_*=0$ everywhere. Otherwise let $b_*$
+be the unique dose in $(0,B)$ at which
+\[
+             2a^2/(g^2+2/C(b_*))=\nu+2\kappa b_* .
+\]
+From $b_*$ onwards $J_*=0$. At each $0\le b<b_*$ there is a number
+$0<d(b)<\infty$ such that $J_*(b,y)>0$ precisely for $|y|<d(b)$.
+For some positive constants $d_1,d_2$ and all $b$ sufficiently close to
+$b_*$ from below,
+\[
+                  d_1\sqrt{b_*-b}\le d(b)\le d_2\sqrt{b_*-b}.
+\]
+\end{theorem}
+
+\begin{proof}[Proof, first part]
+The zero assertions and the right to truncate at $b_*$ follow from
+Lemma~\ref{lem:pilotdrift} for every starting probability. The left side
+of the dose equation decreases strictly to zero. Consider the case above
+threshold and put $G(b,2y)=\lambda(P-K)$ as before, now abbreviating
+$P=2a^2/D$ and $K=\nu+2\kappa b$. This gain rate is bounded up to $b_*$
+since $C(b_*)>0$.
+
+On a reference space take $Y_s=y+aW_s$ for standard Brownian motion $W$.
+Under either port the true half log odds have additional drift $\pm a^2$.
+The mixture likelihood through elapsed dose $s$ relative to the reference
+law is
+\[
+ e^{-a^2s/2}\{q e^{Y_s-y}+(1-q)e^{y-Y_s}\}
+       =e^{-a^2s/2}\cosh(Y_s)/\cosh y .
+\]
+This follows by multiplying the increment likelihoods. Paths are continuous
+and the likelihood is positive. Stopping rules may thus use the same
+observation filtration, including a private seed. Put
+$r_b(y)=\cosh(y)G(b,2y)$. Applying the likelihood at each $s$ to the gain
+on $\{\sigma>s\}$ and integrating gives
+\[
+ \cosh(y)J_*(b,y)=
+ \sup_{\sigma\le b_*-b}\avg\int_0^\sigma e^{-a^2s/2}r_{b+s}(Y_s)\,\dd s .
+\]
+The expectation on the right uses the reference law. The left side is
+the gain from acting on the option to wait, multiplied by a positive
+number. This distinction matters. A negative immediate rate need not
+imply a zero value for the option, since a future reading could reverse
+the present judgement. It is therefore insufficient to prove that the
+rate has just one change of sign on either side of the origin.
+\end{proof}
+
+\bpage{A weight for the gain from waiting}
+\label{sec:intervalweight}
+\begin{proof}[Proof of Theorem~\ref{thm:interval}, continued]
+For $0\le b\le b_*$ put
+\[
+ n=n(b)=(1-Kg^2/(2a^2))^{-1},\qquad h_b(y)=\cosh(y/(2n)).
+\]
+The dose equation ensures that $n$ is finite, nondecreasing and at least
+one. We shall prove $r_b/h_b$ is even and nonincreasing for $y\ge0$.
+Only the monotonicity needs proof.
+
+For the optimal effective allocations $e,w$ put $u=(e-w)/C$
+and $t=1+g^2C(1-u^2)/2$. Here $0\le u<1$ for $y\ge0$.
+The balance equation and the product of the two expressions for
+$\lambda$ give
+\[
+ 2y=\operatorname{arctanh}u+\frac{(t-1)u}{1-u^2},
+ \qquad \lambda\cosh y=\frac{g\exp(-g^2C/4)}
+                                 {4\sqrt{2\pi}(ew)^{1/4}} .
+\]
+Since $\partial_y u=2(1-u^2)/t$ and $P=(2a^2/g^2)(1-1/t)$, the
+logarithmic derivatives of $\lambda\cosh y$ and $P$ are respectively
+$u/t$ and $-4u/t^2$. Thus the derivative of $r_b/h_b$ has the sign of
+\[
+ (u/t-\eta)(P-K)-4uP/t^2,\qquad
+          \eta=\tanh(y/(2n))/(2n).
+\]
+If $t\le n$ then $P\le K$. We have $\eta\le u/t$ immediately for
+$u\ge1/2$. For $u<1/2$ use $\operatorname{arctanh}u\le u/(1-u^2)$
+to obtain $\eta\le tu/[8n^2(1-u^2)]\le u/t$.
+
+If $t>n$ the required inequality is
+\[
+ \eta\ \ge\ \frac{u}{t}
+ \left(1-\frac{4n(t-1)}{t(t-n)}\right).
+\]
+The right side is at most $u(1-4n/t)/t$, nonpositive for $t\le4n$
+and at most $u/(16n)$ otherwise. In the latter case $y\ge tu/2\ge2nu$,
+so $\eta\ge\tanh(u)/(2n)\ge u\tanh(1)/(2n)$. This proves the claim.
+
+\lead{A useful Gaussian average}
+For future use, if $\psi$ is bounded, even and nonincreasing on the
+positive half-line, then $\avg[h_b(Y_s)\psi(Y_s)]/h_b(y)$ has the same
+properties. For $s>0$ fold the weighted measure at zero. The Gaussian
+moment formula gives mass $e^{a^2s/(8n^2)}$, independent of $y$.
+The density on $v=|Y_s|$ is proportional to
+\[
+ h_b(v)e^{-v^2/(2a^2s)}\cosh(yv/(a^2s)).
+\]
+The density ratio for larger versus smaller $y\ge0$ increases in $v$,
+since $y\tanh(yv/(a^2s))$ increases in $y$. Equal masses give a single
+crossing. Subtract the value of $\psi$ at the crossing before integrating
+against the difference of the two measures. The contribution from either
+side is nonpositive.
+\end{proof}
+
+\bpage{Why the interval ends}
+\label{sec:intervalend}
+\begin{proof}[Conclusion of the proof]
+Approximate the reference integral on a uniform grid ending at $b_*$
+by left endpoint sums, allowing stopping at every grid point. With step
+$s$ let $\mathcal U_b(y)$ denote the resulting reference value, zero at $b_*$. Then
+\[
+ \mathcal U_b(y)=\max\{0,\ s r_b(y)+e^{-a^2s/2}\avg \mathcal U_{b+s}(Y_s)\}.
+\]
+Backwards induction gives $\mathcal U_b/h_b$ bounded, even and nonincreasing on
+the positive half-line. Indeed $\mathcal U_{b+s}/h_b$ is the product of the
+nonnegative next quotient and $h_{b+s}/h_b$, itself decreasing in the
+weak sense since $n$ is nondecreasing. Apply the folded integral argument
+and the result for $r_b/h_b$. The maximum with zero removes the unbounded negative tail. Using the left endpoint is useful precisely
+because the running reward can change sign.
+
+Continuous paths ensure convergence of the sums uniformly over grid
+stopping times. Rounding any stopping time up costs at most a step times
+the supremum of the absolute discounted integrand. Both errors converge
+in expectation by domination by a constant times
+$\exp(\sup_{s\le b_*-b}|Y_s|)$, integrable by the Brownian reflection
+principle. Thus $\cosh(y)J_*(b,y)/h_b(y)$ inherits the monotonicity.
+Its positivity set is open, since every fixed reference rule on the
+increments has continuous expected reward in $y$ by the same domination
+locally. It contains zero for $b<b_*$ by the strictly positive initial
+gain there.
+
+We must exclude an infinite interval. Uniformly through $b_*$ one has
+$G(b,2y)\le M$ everywhere and $G(b,2y)\le-d_0$ for $|y|\ge r$,
+for some $M,d_0,r>0$. Indeed as $y\to\infty$, $u\to1$ uniformly by
+the balance equation, so $P\to0$ and $\lambda-H(C)\to0$ uniformly.
+Use reflection for the opposite tail.
+
+Take an even function $A_0$, zero beyond radius $r+2Mr/d_0$, with
+derivative $-2My/a^2$ on $[0,r]$ and $(-2Mr+d_0(y-r))/a^2$ from
+$r$ to that radius. It is nonnegative with continuous first derivative.
+Under the actual mixture law the half log odds have innovation generator
+$\mathcal L=(a^2/2)\partial_{yy}+a^2\tanh(y)\partial_y$. Hence
+$\mathcal L A_0+G(b,2y)\le0$ away from the joins. Smoothing as in the
+preceding stopping calculation is valid since positive-time laws have
+densities and the piecewise second derivative is bounded. Taking stopped
+expectations gives $J_*(b,y)\le A_0(y)$. This proves boundedness.
+
+Finally put $s=b_*-b$. The Taylor calculation of \S\ref{sec:expansion}
+at the new centre $(b_*,0)$ gives
+\[
+ G(b_*-\tau,2y)=c\tau-k y^2+O((\tau+y^2)^2),\qquad c,k>0 .
+\]
+Indeed the central bracket has strictly negative dose derivative and
+$D$ has strictly positive second derivative in $y$ there. At $\tau=s$
+the drift is positive for $|y|\le d_1\sqrt s$ with $d_1$ small, giving
+the lower bound. For $0\le\tau\le s$ the expansion gives $G\le2cs$
+and $G\le-cs$ for $|y|\ge r=L'\sqrt s$ locally, with $L'$ large.
+Away from zero the latter inequality follows by strict negativity at
+$b_*$, compactness and the uniform tail estimate. The same barrier on
+this shorter interval with $M=2cs$, $d_0=cs$ gives $d(b)\le5L'\sqrt s$.
+\end{proof}
