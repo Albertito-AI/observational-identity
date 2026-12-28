@@ -1,0 +1,21 @@
+d=2 p=1 q=4 beta=0.00 routed error=0.25000000
+d=2 p=1 q=4 beta=0.25 routed error=0.18750000
+d=2 p=1 q=4 beta=1.00 routed error=0.00000000
+d=2 rays=5 design, Choi, tangent checks passed
+d=3 rays=12 design, Choi, tangent checks passed
+d=4 rays=31 design, Choi, tangent checks passed
+d=5 rays=86 design, Choi, tangent checks passed
+d=6 rays=249 design, Choi, tangent checks passed
+36/36 pairs have identical row signatures up to a common permutation.
+N=3 m=2 gamma=0.25 optimal error 0.2500000000
+N=3 m=2 gamma=0.25 optimal error 0.2500000000
+N=3 m=2 gamma=0.00 optimal error 0.3333333333
+N=3 m=2 gamma=0.00 optimal error 0.3333333333
+N=5 m=2 gamma=0.10 optimal error 0.5400000000
+N=5 m=2 gamma=0.10 optimal error 0.5400000000
+Routed, p=1 q=4 full input addresses, reported graph only: 0.1875
+D= 1 max sampled weight outside nearest 0.549316537 bound 1
+D= 2 max sampled weight outside nearest 0.168998889 bound 0.405284735
+D= 4 max sampled weight outside nearest 0.0269883127 bound 0.0665703343
+D= 8 max sampled weight outside nearest 0.00072791721 bound 0.00179606364
+D=12 max sampled weight outside nearest 1.96391619e-05 bound 4.84576898e-05

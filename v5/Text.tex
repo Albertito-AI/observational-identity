@@ -1,0 +1,57 @@
+\par\smallskip{\footnotesize\color{sea}Four possible quantum preparations. Reflection changes the sign of one coordinate. The same classical answers remain available. The cost of delivering the reflected system depends on how many routes the observer can keep open.}
+\lead{Abstract}
+How large a collection of possible worlds must an examiner compare before two instruments are interchangeable? For every fixed list size, strictly positive smooth experiments on one real interval can be equivalent on every such list yet have global simulation error arbitrarily close to one. With finite alphabets, exact pairwise equivalence forces global equivalence for analytic experiments. Arbitrarily small errors defeat that inference even at fixed alphabet size. I give a finite decision test for controlled classical records. When a quantum system must be delivered, agreement on every classical decision still permits a sharp positive error. I compute its maximum at fixed dimension and feedback width. In a family of conjugate preparations the largest error occurs exactly when a weighted second moment is isotropic, with quantitative stability.
+\lead{Guide to the results}
+The two catalogues appear on page~\pageref{thm:curves}, the analytic exception on page~\pageref{thm:analytic} and the quantum bound on page~\pageref{thm:qwidth}. The four-state example on page~\pageref{ex:qubit} needs only a single qubit.
+\input{cover.inc}
+\input{classical}
+\input{analytic}
+\input{quantum}
+
+\bpage{Two experiments a reader can check}
+\lead{Curves over three residues}
+Take $N=3,m=2,\gamma=1/4$. Each catalogue has nine members. Each point lies on three. The conditional row has three entries of $5/18$ and six of $1/36$. Every two worlds admit a permutation. On the full grid each directed error is $1/4$. With one of four command words the routed error is $3/16$.
+
+The supplied calculation enumerates every pair of points, generates the permitted bijections and solves a linear programme in each direction. For a candidate matrix $K$ it introduces nonnegative slack variables $z_{xj}$ with
+\[
+ z_{xj}\ge (P_x K)_j-Q_x(j),\qquad
+          \sum_j z_{xj}\le e.
+\]
+The sum of the positive parts equals total variation because the two row masses are equal. The programme minimises $e$ subject to these conditions and stochastic rows. The reverse calculation exchanges the catalogues. For the routed check fix one command. The four choices differ only by permuting addresses, so a readable random choice supplies no advantage. The programme may output any graph and need not honour the supplied address. Matching the address is possible for the constructive upper bound. Dropping it checks the harder direction of the proof.
+
+\lead{Conjugate states in two dimensions}
+The four rays in the preceding section form a tetrahedron on the sphere of pure qubit states. In the chosen coordinates a transpose reverses the imaginary part of the off-diagonal entry. The sign reversal is a reflection. At $\beta=1/4$ the same number $3/16$ occurs, but this time every classical terminal decision on the whole list is available. It would be a mistake to attribute the two errors to the same obstruction.
+
+\fig{bounds.pdf}{Two exact comparisons at $q=4$, $\gamma=\beta=1/4$. The left varies the prime with $m=2$. The right varies the dimension of a quantum output. Curves connect the permissible values only as a visual guide.}
+
+\bpage{What is complete, and for whom?}
+\begin{center}\small
+\begin{tabular}{@{}p{.31\linewidth}p{.60\linewidth}@{}}
+\toprule
+Required delivery & A sufficient and necessary test here\\\midrule
+A fixed positive classical record, both ways & Equality of the weighted laws of the whole likelihood functions.\\[5pt]
+A specified report under deadlines & Membership in the attainable convex set, equivalently all reward inequalities with a bounded number of worlds in each test.\\[5pt]
+A specified quantum output & All the effect inequalities in Proposition~\ref{prop:qtest}, with the output space and control restriction fixed.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Classical comparison and the quantum randomisation criterion have extensive histories. The contributions proposed here are more specific. They are the exact curve and routing gaps under simultaneous local equivalence, the change of conclusion between smooth and analytic records, and the fixed-dimension feedback bound with a stability converse for the conjugate family. Neither polynomial interpolation nor the channel for approximate transposition is claimed as new.
+
+The conclusions have natural limits. A fixed shortlist size is a restriction on the states tested. It does not rule out a finite encoding of a particular experiment. In the quantum example the verifier who knows the true state may condition a test on it. Someone handed only a classical question before the experiment has a different privilege. No correlated reference system, coherent interaction between rounds or supply of fresh copies has been allowed.
+
+The most immediate open problem is quantitative. Under explicit bounds on analytic continuation, what is the sharp conversion from a pairwise tolerance to a global one? A second problem is whether near equality in the quantum theorem forces a device outside the conjugate family to contain an approximate version of its design. The stability estimate proved here uses its particular two branches.
+
+\lead{Provenance}
+Albert Tan Sin Hon, 28 December 2026. OpenAI Codex assisted with research, mathematical arguments, drafting, computation, diagrams and adversarial review. Some reviewers helped construct the proofs. Independent review and historical priority remain open.
+
+\clearpage\begingroup\small
+\begin{thebibliography}{10}
+\bibitem{IV} A. Tan Sin Hon. \emph{The Geometry of the Unknowable}. Observational Identity IV (2026). \href{https://doi.org/10.5281/zenodo.25706215}{Zenodo 25706215}. Simulation with an erasure and width-restricted comparison.
+\bibitem{Blackwell} D. Blackwell. Equivalent comparisons of experiments. \emph{Annals of Mathematical Statistics} 24 (1953), 265--272. \href{https://doi.org/10.1214/aoms/1177729032}{doi:10.1214/aoms/1177729032}.
+\bibitem{LC} E. Mariucci. Le Cam theory on the comparison of statistical models. \pre{1605.03301}, Definitions 2.5 and 2.6.
+\bibitem{Ol} H. de Oliveira. Blackwell's informativeness theorem using diagrams. \emph{Games and Economic Behavior} 109 (2018), 126--131. \href{https://doi.org/10.1016/j.geb.2017.12.008}{doi:10.1016/j.geb.2017.12.008}. Theorem 5 in the \href{https://henriquedeoliveira.com/wp-content/uploads/2020/12/blackwells-informativeness-theorem-using-diagrams.pdf#page=8}{author's manuscript}.
+\bibitem{Bush} K. A. Bush. Orthogonal arrays of index unity. \emph{Annals of Mathematical Statistics} 23 (1952), 426--434. \href{https://doi.org/10.1214/aoms/1177729387}{doi:10.1214/aoms/1177729387}.
+\bibitem{trade} E. Ghorbani, S. Kamali, G. B. Khosrovshahi and D. S. Krotov. On the volumes and affine types of trades. \pre{1810.02296}, Lemma 4.
+\input{references.inc}
+\end{thebibliography}\endgroup

@@ -1,0 +1,112 @@
+\bpage{The examiner who changes the list}
+Put two instruments on a table. Before they are used I allow an examiner to name any two possible states of the world, inspect both instruction books and say what question she wishes to settle. Suppose that either instrument can then be made to reproduce the other, down to the probabilities of its individual replies. The examiner comes back with a third state, and then a fourth. How long may this agreement last before it binds us on the whole list?
+
+There are two orders in which the list and the rule for reading an instrument may be chosen. Interchanging them can make the cost of imitation almost as large as the scale on which it is measured. The phenomenon persists for any prescribed number of states, even if the only unknown is a single smooth real parameter. If the dependence is analytic an exact conclusion reverses. A small tolerance reverses it again.
+
+\feature{The distinction is between choosing one translation that works for the whole family and choosing a translation after learning which small part of the family will be examined. Each translation must still work without the true state being disclosed.}
+
+A different obstruction appears when the instrument must deliver a quantum system. Here we can allow the examiner every classical decision problem on the whole parameter space. What she misses is the right to postpone the choice of her measurement until the specimen has changed hands.
+
+\lead{What is being counted}
+There are three different integers in this study. The number $m$ counts possible worlds on the examiner's shortlist. The number $p$ counts complete command sequences the controller can use after its random choices are fixed. The number $d$ is the dimension of a quantum system. None of them counts the number of times we may repeat the experiment. There is one run. A measurement may consume its object and no reset is presumed.
+
+\bpage{What constitutes a complete comparison?}
+An experiment $P$ on a finite alphabet assigns to each state $x\in\Theta$ a probability row $P_x$. A stochastic matrix $K$ is chosen once, without knowledge of $x$. Write
+\[
+ \delta(P,Q)=\min_K\sup_x\|P_xK-Q_x\|_{\rm TV},\qquad
+ \|u-v\|_{\rm TV}=\tfrac12\sum_i|u_i-v_i|.
+\]
+The minimum exists by compactness and lower semicontinuity. Equivalence means that both directed errors vanish. For a shortlist restrict the two families to its members before minimising. A prior on a shortlist may be arbitrary.
+
+This is the classical comparison of experiments \cite{Blackwell,LC}. For an observer who controls the experiment, fix a finite number of rounds, finite command and reply sets and a family of legal deterministic rules. A rule chooses each command from past replies. The law of a reply may depend on the entire history and on $x$. The same rules apply in every world. Width is the number of distinct complete command words on the rule's tree, counting possible histories on the stipulated tree. Impose a bound separately for each private seed. Arbitrary finite mixtures are allowed. The seed is independent of $x$ and retained. A final decision may be randomised.
+
+Fix a target record $T$ on $L$ letters. The achievable simulated laws form a set $\mathcal A_L$ of arrays of rows, one per state. This is the convex hull of finitely many arrays, since one may preselect a deterministic rule and a deterministic output for each terminal history. The same construction works for a sequence of reports due at prescribed times if each report is chosen from the information available by its deadline. In this case $L$ counts complete reports. Reports do not change the physical kernels except through the specified commands.
+
+\lead{Relation to earlier comparisons}
+Adapted stochastic mappings already occur in sequential comparison, as in the account of Greenshtein's theorem in \cite[Theorem 5]{Ol}. We include the finite argument to specify precisely which information can be used in the presence of a width restriction. An observer seeing a delayed complete file may be able to answer a question that was impossible at its deadline.
+
+\bpage{The size of a certificate of failure}
+Let $D$ be the affine dimension of $\mathcal A_L$, even when $\Theta$ is infinite. For a prior $\pi$ of finite support and rewards $0\le f(x,j)\le1$, write $V(U)=\sum_{x,j}\pi_x f(x,j)U_x(j)$.
+
+\begin{proposition}[A finite witness]\label{prop:witness}
+For the stated target and deadline convention,
+\[
+ \min_{U\in\mathcal A_L}\sup_x\|U_x-T_x\|_{\rm TV}
+  =\sup_{\pi,f}\left[V(T)-\max_{U\in\mathcal A_L} V(U)\right].
+\]
+At most $D+1$ worlds are needed in the prior to approach the supremum. It is attained if the joint row data form a compact set. For a single source with $s$ outcomes one can take $D\le s(L-1)$.
+\end{proposition}
+\begin{proof}
+Any reward difference is bounded by the largest row distance. Conversely, the zero case follows by taking zero rewards. For positive minimum take any nonnegative tolerance strictly below the minimum. The closed constraints in $\mathcal A_L$ that row distances stay below or equal to this tolerance have empty intersection. Compactness gives a finite subfamily and Helly's theorem in the affine hull reduces it to $D+1$ members. For clarity, in a minimal empty family take a point belonging to every set except the one indexed by it. If there were at least $D+2$ such points, an affine dependence, separated into positive and negative coefficients and normalised, would give two disjoint groups with intersecting convex hulls. The common point belongs to each constraint, a contradiction.
+
+On this finite set the maximum over row events is the maximum over the vertices of a finite game. The observer mixes the finitely many deterministic arrays. Minimax gives the claimed reward expression, since a mixture of row events gives a prior and a conditional reward in $[0,1]$. Compactness of the joint row data suffices for attainment. For finite $\Theta$ take a constant subsequence of shortlists as the tolerance increases to the minimum. For general $\Theta$ use the closure of the vectors of the target and all deterministic rows in the finite product of simplexes. The supremum of every continuous row loss is unchanged. The dimension is unchanged by continuity of affine relations. The same reduction then gives limiting worlds in that closure. Finally a stochastic matrix from $s$ to $L$ has $s(L-1)$ free entries.
+\end{proof}
+
+
+\bpage{A day too late}
+With an uninformative source and target $\operatorname{Bernoulli}(x)$, $0<x<1$, the error is $1/2$. On every finite shortlist the midpoint of the extreme parameters gives error strictly below $1/2$. This explains the supremum in Proposition~\ref{prop:witness}.
+
+If the observer must imitate every deterministic target policy, take the largest of the errors over those policies. This suffices for mixtures by first drawing the target seed, then imitating that component. Equivalently compare the two optimal reward functions. Optimise over targets on both sides of the proposition and interchange two suprema. For the full record one can encode each reply and command in a common report alphabet at its date. Simulating that report allows any later admissible reading of it by composition. The target policy is specified to the simulator. There is no new external interlocutor who chooses future inputs in secret.
+
+\begin{proposition}[The cost of a deadline]
+Let an unknown bit $x$ be read through a binary symmetric channel of error $u<1/2$. In one experiment the noisy bit arrives at the first date and an empty symbol at the second. In the other the order is reversed. The records are terminally equivalent. At the two original deadlines the late experiment has directed error $1/2-u$ in simulating the early one. The reverse error is zero.
+\end{proposition}
+\begin{proof}
+With an early reading one may store it. In the opposite direction the first report has one law at both states. Its larger distance from the two required Bernoulli laws is at least half their distance, hence $1/2-u$. A fair coin at the first date, followed by the empty symbol, attains it.
+\end{proof}
+
+\lead{An apparent paradox}
+We have a finite complete test for a given apparatus on a compact family. How can any proposed number of worlds still fail? The dimension of the attainable set can increase with the apparatus. We next compute both errors in an example where the information missing from a small comparison has an elementary geometric description.
+
+\bpage{Two catalogues of curves}
+Fix $m\ge2$ and a prime $N>m$. All arithmetic in the next construction is modulo $N$. A world is a point $(x,y)$ of the $N$ by $N$ grid. Put
+\[
+ \mathcal A=\{a_0+a_1X+\cdots+a_{m-1}X^{m-1}\},\qquad
+ \mathcal B=X^m+\mathcal A .
+\]
+In each catalogue there are $N^m$ graphs. The instrument $P$ draws uniformly from $\mathcal A$ subject to passing through the unknown point. Instrument $Q$ uses $\mathcal B$. With probability $\gamma\in[0,1)$ each ignores the point and draws uniformly from its entire catalogue. Denote these laws by $P^\gamma,Q^\gamma$. They are strictly positive when $\gamma>0$ and identify the point. For two distinct points the respective sets of incident curves are either disjoint or intersect in $N^{m-2}$ out of $N^{m-1}$ curves.
+
+\begin{theorem}[An exact gap after every short comparison]\label{thm:curves}
+Every list of at most $m$ worlds admits one permutation of the readings taking $P^\gamma$ to $Q^\gamma$ simultaneously on that list. On the whole grid
+\[
+ \boxed{\delta(P^\gamma,Q^\gamma)=\delta(Q^\gamma,P^\gamma)
+                   =(1-\gamma)(1-m/N).}
+\]
+\end{theorem}
+
+\begin{proof}[Proof on a shortlist]
+Choose a set $S$ of exactly $m$ distinct abscissae including those on the list. The map
+\[
+                     f\longmapsto f+\prod_{s\in S}(X-s)
+\]
+is a bijection of the catalogues preserving all evaluations on $S$. It respects the uniform contaminating law as well. Its inverse handles the opposite direction.
+\end{proof}
+The polynomial evaluation construction is classical in the theory of orthogonal arrays \cite{Bush}. The issue here is the exact cost of replacing this list-dependent bijection by a single random rule, even when relabelling is unrestricted.
+
+\bpage{How much one translation must lose}
+\begin{proof}[Proof of Theorem~\ref{thm:curves} on the whole grid]
+Choose $S$ uniformly from all $m$-subsets, independently of the reading. The rule succeeds on the informative component whenever $x\in S$, an event of probability $m/N$. More precisely its conditional output law on this event is exactly the informative target law. Outside this event the new graph misses the point. The uniform component is reproduced exactly. This proves the upper bound.
+
+For the converse take the uniform prior on grid points. Given a graph $f$, the posterior is the mixture of uniform mass on its $N$ points with weight $1-\gamma$, and uniform mass on the whole grid with weight $\gamma$. Indeed every graph has the same marginal probability under both components. Award one if the reported graph contains the point, zero otherwise. The target earns $1-\gamma+\gamma/N$. An imitator earns at most $(1-\gamma)m/N+\gamma/N$ since a graph of the other kind meets $f$ at most $m$ times, by the root bound on a nonzero polynomial of degree $m$. Random choice cannot improve the conditional upper bound. Subtraction proves equality. The argument is symmetric.
+\end{proof}
+
+\fig{curves.pdf}{For $m=2$ over seven residues a line and a quadratic can be made to agree at the two prescribed abscissae. Their other five values must differ. Each column represents a possible first coordinate, with no interpolation between residues.}
+
+The lower bound permits a different answer on each reading and requires no particular pairing of the two catalogues. Even complete equivalence on every fixed shortlist therefore gives no uniform global error smaller than one when alphabet sizes are unrestricted.
+
+\bpage{The cost of a restricted controller}
+Now a compulsory first command returns an independent uniform address $i\in\{1,\ldots,q\}$. A second command $j$ obtains $Q^\gamma$ if $j=i$, and $P^\gamma$ otherwise. The target always matches. The imitator has width at most $p\le q$ per seed, and must deliver the completed classical record.
+
+\begin{theorem}[All shortlists and all policies]\label{thm:routing}
+On every list of at most $m$ worlds all policies are equivalent as terminal experiments. Yet the minimum worst-case error for the target is exactly
+\[
+                     (1-p/q)(1-\gamma)(1-m/N).
+\]
+\end{theorem}
+\begin{proof}
+On the list translate the reading, if necessary, to the first catalogue. The address and private seed are independent of the point. Draw fresh ones and reverse the translation whenever the desired policy calls for the second catalogue. This simulates even the labels.
+
+For a fixed seed at most $p$ addresses can match. Under the uniform prior, conditional on the input address, command and seed, the best expected incidence reward on a miss is bounded as before. On a match it is at most $1-\gamma+\gamma/N$, since any reported graph contains at most all $N$ points of the input graph. Score only the reported curve. Changing the address cannot help. Conversely, match a fixed $p$ addresses, reuse a selected command elsewhere, convert the misses by the random set rule and report the original address as both label and command. Conditioning on the address gives the upper bound.
+\end{proof}
+
+For a general width-$q$ target with a fixed menu of legal words, the universal upper bound $1-p/q$ follows by drawing $p$ of its $q$ words uniformly, following the target until the first departure and treating that departure as a failure \cite{IV}. The quantum section below spells out the procedure for fewer than $q$ words as well. Thus the full supremum survives agreement on every shortlist of a prescribed size. This is stronger than agreement of all pairwise Hellinger distances. It requires a translation of the laws themselves.

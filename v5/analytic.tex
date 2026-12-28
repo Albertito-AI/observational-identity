@@ -1,0 +1,106 @@
+\bpage{What a single pair can decide}
+A permutation is more than one usually asks of a simulator. To decide equivalence for two fixed classical instruments one can discard the names of their outcomes entirely. In this section the alphabets are finite, all probabilities positive and comparison terminal.
+
+Fix a base point $x_0$. Each letter $i$ determines a function on the parameter set,
+\[
+       L_i(x)=P_x(i)/P_{x_0}(i).
+\]
+Give this function weight $P_{x_0}(i)$ and merge identical functions by adding their weights. Write $\nu_P$ for the resulting probability measure on functions.
+
+\begin{lemma}[A complete invariant for fixed records]\label{lem:complete}
+Two such instruments are equivalent exactly when $\nu_P=\nu_Q$.
+\end{lemma}
+\begin{proof}
+Under a simulation from $P$ to $Q$ use the joint law of input and translated output at $x_0$. At each $x$ the output likelihood ratio equals the conditional mean of the input ratio given the output. Its second moment therefore cannot increase. A simulation in the other direction forces equality. The squared residual about the conditional mean vanishes. Hence every edge of the first kernel of positive joint mass joins identical ratios at that $x$. The edge set is fixed and finite. This is true on each edge for every $x$, even for an uncountable family. The joint law thus couples identical functions.
+
+Conversely, given a letter, find its function and draw an output among the letters with that function in proportion to their base masses. The total base masses agree, and at any other point they are multiplied by the same likelihood function. This simulates the required row. Reverse the roles for the converse.
+\end{proof}
+
+In a finite family the invariant is the distribution of the vector of likelihood ratios. In a comparison restricted to a few states, several functions may coincide on the restricted list and cease to be distinguishable.
+
+\bpage{Two routes to a complete test}
+\begin{theorem}[Analytic rigidity]\label{thm:analytic}
+Suppose the strictly positive probabilities of two fixed finite instruments are real analytic on a connected open interval. Equivalence on every pair $\{x_0,x\}$ with $x$ in a set having an accumulation point inside the interval forces global equivalence.
+\end{theorem}
+\begin{proof}
+Consider the union of the two finite lists of likelihood functions. For every two distinct functions the coincidence set has no accumulation point inside the interval. The finite union of these exceptional sets still has none. Choose a tested $x$ outside that union. The law of evaluation at $x$ is the same by Lemma~\ref{lem:complete} on the pair. Evaluation at this $x$ is injective on the union, so each likelihood function in the list has its correct weight. Apply the lemma globally.
+\end{proof}
+In particular a single generic pair chosen with knowledge of both instruments suffices. A preassigned pair may be exceptional.
+
+\begin{proposition}[A bound from alphabet size]\label{prop:count}
+With no regularity in the parameter, suppose every list of at most $m$ worlds including the base point gives equivalence. If either invariant has fewer than $2^{m-1}$ atoms, equivalence holds globally.
+\end{proposition}
+\begin{proof}
+If the signed difference of invariants is nonzero it vanishes on projection to any collection of at most $m-1$ evaluations. In general such a nonzero finitely supported signed measure with all projections on at most $t$ coordinates zero has at least $2^t$ atoms of each sign. For $t=0$ use zero total mass. Otherwise split on a coordinate distinguishing two atoms. Each nonempty slice still has zero projections on at most $t-1$ other coordinates by fixing the splitting value. Induct in two slices. All arguments involve finite support.
+\end{proof}
+Compare the minimum volume of a combinatorial trade in \cite[Lemma 4]{trade}. The argument here counts distinct likelihood functions with arbitrary real weights.
+
+\bpage{The limit of the counting argument}
+For tests required to contain a fixed base the exponent in Proposition~\ref{prop:count} cannot be improved when $m\ge2$. Take a base and $m$ other worlds. Use all sign strings of length $m$ with product $+1$ for the first instrument, and product $-1$ for the second. Give each string equal base weight $2^{1-m}$. In world $j$ multiply its weight by $1+\alpha s_j$ where $s_j$ is its $j$th sign and $0<\alpha<1$. Each sign is balanced, so these are positive probability rows. Any $m-1$ signs have the same uniform joint distribution in both lists, while the full distributions are disjoint. Apply Lemma~\ref{lem:complete}. This example concerns the anchored tests only.
+
+\lead{An important distinction from the earlier paper}
+The analytic instruments of \cite{IV} share a distance for every pair. They need not be equivalent on that pair. A single distance is one number. The likelihood law on a pair gives a weight for every possible likelihood ratio. If every deterministic policy in a finite analytic model is terminally equivalent on each anchored pair, the theorem applies to any two fixed policies with positive probabilities on their own alphabets. It does not interchange the optimisation over policies with the choice of pair.
+
+\lead{Why an error bar changes the answer}
+It might seem that analytic rigidity supplies some universal continuity estimate. Even if a bound can deteriorate with the alphabet, it might still hold for fixed alphabet size. We shall disprove this stronger expectation. The examples have one scalar parameter on a compact interval. Only the speed with which their likelihood functions change needs to escape control.
+
+\feature{A single evaluation can separate finitely many analytic functions exactly. Separation need not be uniform over a sequence of instruments. The distinction survives a strictly positive lower bound on all output probabilities for the sequence.}
+
+\bpage{One parameter with a clock and a catalogue}
+Enumerate the $M=N^2$ points of the grid as $1,\ldots,M$. Use a real parameter $t$ on $[1,M]$, and fix $0<\gamma,\lambda<1$. With probability $\lambda$ the apparatus issues a separately labelled clock bit whose probability of one is
+\[
+                  1/4+(t-1)/(2(M-1)).
+\]
+With the remaining probability it issues a catalogue entry. At $t=i$ its conditional law is exactly the earlier noisy row $P^\gamma_i$ or $Q^\gamma_i$. Between these anchors let its law be
+\[
+          \sum_{i=1}^{M} w_i(t) P^\gamma_i+
+          \left(1-\sum_{i=1}^{M}w_i(t)\right)U_{\mathcal A}
+\]
+or the corresponding expression in the other catalogue. Here $U$ is uniform, the weights are nonnegative, their sum is at most one and $w_i(j)$ is the Kronecker delta. The clock alone makes the parameter identifiable. Every probability stays above a positive constant independent of the choice of weights on this interval.
+
+\begin{theorem}[Exact smooth and approximate analytic agreement]\label{thm:one}
+For every integer $m\ge2$ and $\zeta>0$ there are two strictly positive, identifiable, smooth one-parameter experiments equivalent on every shortlist of at most $m$ states with each global directed error greater than $1-\zeta$. There are also analytic examples on a neighbourhood of the interval for which both errors on every such shortlist in the interval are at most any prescribed $\xi>0$ and both global errors remain greater than $1-\zeta$. As $\xi$ decreases, the interval, alphabets and positive probability floor can be held fixed.
+\end{theorem}
+\begin{proof}[Proof, global lower bound]
+Use the uniform prior on the anchors. The target earns at least $(1-\lambda)(1-\gamma+\gamma/N)$ for reporting an incident graph, counting a clock bit as a miss. The imitator can earn at most $(1-\lambda)((1-\gamma)m/N+\gamma/N)+\lambda$, even if every clock answer is converted successfully. Thus the gap is at least
+\[
+                 (1-\lambda)(1-\gamma)(1-m/N)-\lambda .
+\]
+This exceeds $1-\zeta$ for a sufficiently large prime and small enough fixed positive $\gamma,\lambda$. The same argument works in reverse.
+\end{proof}
+
+\bpage{A sequence of increasingly narrow windows}
+\begin{proof}[Conclusion of Theorem~\ref{thm:one}]
+For the smooth construction take translates of a smooth bump supported in $(-1/2,1/2)$, valued in $[0,1]$ and equal to one at the centre. A shortlist activates at most $m$ anchors in total. The permutation from Theorem~\ref{thm:curves} works on all their rows. It also preserves the uniform law and leaves the clock unchanged.
+
+For the analytic construction put
+\[
+ w_i(t)=\left(\frac{\sin\pi(t-i)}{\pi(t-i)}\right)^{2D},
+                          \qquad D=1,2,\ldots ,
+\]
+using the removable value. For $D=1$ the sum is at most one by Bessel's inequality for $e^{2\pi i t u}$ against the orthonormal exponentials of integer frequencies in $L^2[-1/2,1/2]$. Higher powers preserve the inequality. Except at one nearest anchor, chosen arbitrarily in a tie, the distance is at least $1/2$. The sum of the remaining weights is therefore bounded by
+\[
+                         (2/\pi)^{2D-2}.
+\]
+For a shortlist use the one permutation for its nearest anchors. In each row only the remaining weights can contribute error. The bound times $1-\lambda$ tends to zero uniformly, as does the reverse bound. All formulas are analytic and probabilities remain positive on an open interval containing $[1,M]$.
+\end{proof}
+
+\fig{windows.pdf}{Two neighbouring anchors. The estimate bounds the total weight away from a nearest anchor on the entire interval. Narrowing the windows leaves all grid rows intact.}
+
+\bpage{What an extra regularity assumption can buy}
+The analytic counterexamples have no uniform bound in a common complex neighbourhood. Something as simple as a real modulus of continuity together with a growing shortlist also has force.
+
+\begin{proposition}[A covering estimate]
+Let two experiments on a compact metric space have row moduli $\omega_P,\omega_Q$ in total variation. If some $m$-point $h$-net admits a common translation with error $\xi$, the global directed error is at most $\xi+\omega_P(h)+\omega_Q(h)$.
+\end{proposition}
+\begin{proof}
+Use that same kernel at every state. Compare with a nearest net point and apply contraction of total variation by a stochastic matrix at the input and the row bound at the output.
+\end{proof}
+
+There is also a qualitative stability statement for a fixed finite alphabet and a fixed compact interval of positive length. Suppose the probabilities have a common positive floor on the interval and extend holomorphically to a fixed complex neighbourhood on which they are uniformly bounded. Then vanishing worst pairwise equivalence errors force vanishing global errors.
+
+\begin{proof}
+Otherwise take a sequence with one global direction bounded away from zero. Cauchy's estimates give uniform derivative bounds on compact subsets of the neighbourhood. Compact exhaustion and the compactness theorem for equicontinuous bounded families give a common locally uniform subsequence for all entries. Its limits are holomorphic by the Cauchy integral formula. On the real interval the limiting experiments are positive. Each directed error, on any list or globally, changes by at most the sum of the two uniform row changes by contraction and the triangle inequality. Thus the limit is equivalent on every pair and hence globally by Theorem~\ref{thm:analytic} on the interior and continuity at the endpoints. This contradicts persistence of the gap.
+\end{proof}
+
+The argument gives no effective modulus for this last assertion. Such a modulus would have to account both for nearly coincident likelihood functions and for analytic continuation. Neither difficulty is measured by the clock's ability to identify $t$ alone.

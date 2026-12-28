@@ -1,0 +1,4 @@
+\bibitem{QJ} A. Jen\v{c}ov\'a. Comparison of quantum channels and statistical experiments. \href{https://arxiv.org/abs/1512.07016}{arXiv:1512.07016v2}, pp.~18--19, Theorem~4.
+\bibitem{QBDPS} F. Buscemi, G. M. D'Ariano, P. Perinotti and M. F. Sacchi. Optimal realization of the transposition maps. \emph{Physics Letters A} 314 (2003), 374--379. \href{https://arxiv.org/abs/quant-ph/0304175}{Preprint}, equations (14)--(16).
+\bibitem{QKB} A. Kalev and J. Bae. Optimal approximate transpose map via quantum designs and its applications to entanglement detection. \emph{Physical Review A} 87 (2013), 062314. \href{https://arxiv.org/abs/1303.3096}{Preprint}, equations (1), (2), (5) and (6).
+\bibitem{QKim} I. H. Kim. Quantumness, generalized 2-design and symmetric informationally complete POVM. \href{https://arxiv.org/abs/quant-ph/0608024}{arXiv:quant-ph/0608024v4}, Theorem~2 and pp.~7--8.

@@ -1,0 +1,37 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>When does a translation fail?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152d42;background:#f5f4f0;font:17px/1.55 Georgia,serif}
+main{margin:0 auto;max-width:940px;padding:clamp(15px,4vw,48px)}header,small,label,strong,button,output,footer{font-family:system-ui,sans-serif}
+header,footer{color:var(--a);font-size:13px;font-weight:660;letter-spacing:.09em}header{border-bottom:1px solid #ccd3d3;padding-bottom:16px}h1{font-size:clamp(32px,5vw,48px);line-height:1.13;margin:24px 0 10px}p{margin:10px 0 18px}section{padding:clamp(14px,3vw,25px);background:white;border-radius:12px}
+.controls,.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}label,output{font-weight:640;font-size:14px}output{float:right;color:var(--a)}input{display:block;accent-color:var(--a);width:100%;margin:13px 0 8px}
+svg{display:block;margin:12px auto;width:100%;max-width:680px}svg text{font:16px system-ui;fill:#152d42}strong{font-size:24px;color:var(--a);display:block}
+button{background:var(--a);color:white;border:0;font-weight:620;padding:11px 16px;border-radius:5px;cursor:pointer}
+small{display:block;font-size:14px}footer{letter-spacing:0;margin-top:18px}a{color:inherit}button:focus-visible{outline:3px solid #d48c48;outline-offset:2px}
+@media(max-width:580px){.controls,.grid{grid-template-columns:1fr} body{font-size:16px}svg text{font-size:20px}}
+</style>
+<body style="--a:#49328a"><main><header>ATLAS OPEN MATHEMATICS &nbsp; / &nbsp; OBSERVATIONAL IDENTITY V</header><h1>When does a translation fail?</h1><p>Compare two experiments with eight possible command words. In the first, every shortlist has an exact translation. In the second, every classical terminal decision is available but the observer must hand over the quantum system.</p>
+<section><div class="controls"><label>Shortlist size, m<output id="a0v"></output><input type="range" id="a0" min="2" max="10" step="1" value="2"></label><label>Prime index in the list below<output id="a1v"></output><input type="range" id="a1" min="1" max="9" step="1" value="4"></label><label>Available routes, p of 8<output id="a2v"></output><input type="range" id="a2" min="1" max="8" step="1" value="2"></label><label>Noise in both examples (%)<output id="a3v"></output><input type="range" id="a3" min="0" max="100" step="1" value="25"></label><label>Quantum dimension, d<output id="a4v"></output><input type="range" id="a4" min="2" max="30" step="1" value="2"></label></div><svg id="plot" viewBox="0 0 520 220" role="img" aria-label="Two routed errors with their common upper bound and the proportion of the grid that two graphs can share."></svg>
+<div class="grid" aria-live="polite"><div><small>Classical record error</small><strong id="left"></strong></div><div><small>Quantum specimen error</small><strong id="right"></strong></div></div><p id="note"></p>
+<button id="reset">Restore example</button></section><p>Prime choices are 11, 13, 17, 19, 23, 29, 31, 53 and 101. The grid contains N² possible worlds. The first value is (1 − p/8)(1 − γ)(1 − m/N). The second is (1 − p/8)(1 − β)(d − 1)/(d + 1) for a list supporting a weighted projective 2-design. The shared slider sets γ = β. At 100% the catalogue is independent of the point. The errors measure simulation in total variation and trace distance respectively.</p>
+<footer>Albert Tan Sin Hon · 28 December 2026 · <a href="https://github.com/Albertito-AI/observational-identity/tree/main/v5">Source and paper</a> · CC BY 4.0 / MIT</footer></main>
+<script>
+const el=id=>document.getElementById(id), txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>', rect=(x,y,w,h,col)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+col+'"/>'
+const controls=[...document.querySelectorAll('input')];
+const run=()=>{let args=controls.map(a=>{el(a.id+'v').textContent=a.value;return Number(a.value)});update(...args)}
+controls.forEach(c=>c.oninput=run);el('reset').onclick=()=>{controls.forEach(c=>c.value=c.defaultValue);run()}
+
+function update(m,j,p,x,d){
+ let n=[11,13,17,19,23,29,31,53,101][j-1],r=1-x/100,cap=1-p/8,c=cap*r*(1-m/n),q=cap*r*(d-1)/(d+1),fmt=y=>(y*100).toFixed(3)+'%';
+ el('left').textContent=fmt(c);el('right').textContent=fmt(q);
+ let a=txt(12,23,'Classical record'),b=txt(12,96,'Quantum specimen')
+ for(let y of [36,109])a+=rect(12,y,488,22,'#e8e6ec');
+ a+=rect(12,36,488*c,22,'#49328a')+rect(12,109,488*q,22,'#00635c')+rect(12+488*cap,28,2,111,'#a44225')
+ a+=txt(12,171,'Curve intersections, at most '+m+' of '+n);
+ for(let i=0;i<n;i++)a+=rect(12+488*i/n,187,488/n-1,18,i<m?'#49328a':'#dedce2')
+ el('plot').innerHTML=a+b;
+ el('note').textContent='N = '+n+' gives '+n*n+' worlds. Each shortlist of '+m+' has zero conversion error. The red line gives the general limit '+fmt(cap)+' for these route capacities. No quantum system is needed for the grid example.'
+}
+
+run()
+</script></body></html>

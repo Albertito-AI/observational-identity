@@ -1,0 +1,231 @@
+\bpage{What must the last observer be handed?}
+\label{sec:qterminal}
+Suppose that whenever I name an experiment you can give me a number with exactly the distribution I requested. Can you instead hand me a specimen, leave the room and allow me to choose the experiment tomorrow? The name of the experiment used to be part of your instructions. It is now withheld.
+
+Here the earlier exchanges are classical. The last delivery consists of a readable transcript and one quantum system. All sets of parameters, histories, commands and private seeds are finite, with no fixed upper bound on seed alphabet size. A deterministic policy chooses commands from the past classical replies. Its width counts the distinct complete command sequences on the decision tree. A randomised policy is a mixture, the seed independent of the parameter, with the width restriction imposed for each seed. Its seed is readable. A fixed list of legal sequences is executable whatever the replies. The response up to any stage depends only on commands already given and the past, never on the policy at unvisited branches. In particular identical complete histories give identical conditional states.
+
+Write the output of a fixed policy at parameter $x$ as a block diagonal matrix
+\[
+ R_x=\bigoplus_h R_{xh},\qquad R_{xh}=u_x(h)\rho_{xh},
+ \qquad \sum_h u_x(h)=1.
+\]
+Here $u_x(h)$ is the probability of transcript $h$ and each $\rho_{xh}$ is a positive semidefinite $d$ by $d$ matrix of trace one. The label set is fixed across parameters. Only blocks null for every parameter can be dropped. A classical decision with alphabet $A$ uses, in each block, positive effects $E_{hj}$ summing over $j\in A$ to the identity $I$. Its probabilities are
+\[
+        P_x(j)=\sum_h\operatorname{tr}(R_{xh}E_{hj}).
+\]
+There is no external quantum system correlated with the parameter or with the preparation. Independent apparatus is allowed. The effects can be chosen afresh for each task, but never as a function of the unknown $x$.
+
+\feature{The question is whether equality of all these attainable classical laws, for every policy, forces the specimen itself to be reproducible. At fixed dimension we can compute the largest possible error exactly.}
+
+\bpage{A complete test when the output must remain quantum}
+Write $D(U,V)=\frac12\|U-V\|_1$ for trace distance, using the sum of singular values. For equal traces it is $\max_{0\le F\le I}\operatorname{tr}F(U-V)$ by diagonalising the difference. A physical channel is linear, trace preserving and completely positive, meaning that it preserves positivity after adjoining an identity on any finite auxiliary space. It may use the observed transcript and issue a different one. Dephasing the output labels loses nothing since the target is block diagonal and trace distance contracts under channels. Indeed the adjoint sends effects to effects.
+
+For a target $T=(T_x)$ let $\mathcal U_p$ be the families of outputs obtainable with width at most $p$ and a channel into the target space. Put
+\[
+ e_p(T)=\min_{U\in\mathcal U_p}\max_x D(T_x,U_x).
+\]
+The set is compact and convex. For each of finitely many deterministic policies the channel set is compact by the matrix representation below. The readable random seed permits their convex hull. One can merge all channels attached to the same policy by averaging.
+
+\begin{proposition}[A test of the delivered system]\label{prop:qtest}
+The error equals
+\[
+ \max_{\pi,F}\left\{\sum_x\pi_x\operatorname{tr}(F_x T_x)
+   -\max_{U\in\mathcal U_p}\sum_x\pi_x\operatorname{tr}(F_x U_x)\right\},
+\]
+where $\pi$ ranges over priors and $0\le F_x\le I$ over block effects.
+\end{proposition}
+\begin{proof}
+For fixed $U$ optimise the effects and concentrate on a worst parameter. Interchange maximum and minimum by finite dimensional minimax, taking the testing variables to be $(\pi,G_x)$ with $0\le G_x\le\pi_x I$. These form a compact convex set and the payoff is bilinear. Recover $F_x=G_x/\pi_x$ on the support.
+\end{proof}
+
+The verifier knows $x$ and tests a delivered state. The simulator knows the testing rule alone. This is the decision-space form of a quantum comparison, applied here to a convex choice of policies. See Jen\v{c}ov\'a's account of Matsumoto's criterion and the distinct characterisation using auxiliary ensembles \cite[Theorem~4]{QJ}.
+
+\bpage{The maximum cost of withholding the question}
+For a fixed policy $R$, prior $\pi$ and rewards $0\le f(x,j)\le1$, let $h_R(\pi,f)$ denote the largest expected classical reward, optimised only over the final measurement. Use the same formula on a selection of transcript blocks without dividing by its mass. Write
+\[
+ a=1-p/q,\qquad r=1-\beta,\qquad C=r\frac{d-1}{d+1},
+ \qquad 1\le p\le q,\quad 0\le\beta\le1,\quad d\ge2.
+\]
+
+\begin{theorem}[A sharp bound at fixed dimension]\label{thm:qwidth}
+Suppose every pair of deterministic policies of width at most $q$ has the same set of attainable classical decision laws $(P_x)_{x}$ for each finite answer alphabet. Suppose the target has width at most $q$ and every positive-mass conditional target state satisfies $\rho\ge\beta I/d$. Then
+\[
+                       \boxed{e_p(T)\le aC.}
+\]
+Equality occurs with a finite parameter set and two rounds. More generally the bound is $\min\{a,aC+\varepsilon\}$ if, for each deterministic target component and each of its prunings below, the target's optimal classical reward exceeds the pruning's by at most $\varepsilon$ for every prior and task.
+\end{theorem}
+
+\lead{Which histories are common?}
+Fix a target component with $s>p$ words. Select $p$ of them uniformly without replacement before observing the first reply. Follow the target until its proposed command would leave no selected continuation. At that point complete any selected word consistent with the preceding commands. Mark the departure in the record. This is the pruning of \cite{IV}. For a fixed selection, every history of the original rule ending in a selected word survives with exactly its original probability and state. Every other original history departs. The event of survival is readable in both records, since the selection is fixed for the comparison.
+
+Thus the two experiments are $S\oplus M$ and $S\oplus B$, with the same surviving blocks $S$. For every $x$, the residual masses of $B$ and $M$ coincide. Write this mass as $b_x$. Its average over selections is $1-p/s\le a$. For $s\le p$ simply keep every history.
+
+\bpage{Why the surviving histories can be cancelled}
+A tempting shortcut is to take a measurement which simulates the desired law on the whole experiment and restrict it to the failed branches. Its errors on the two parts may cancel. Instead optimise \emph{before} cancelling. The flags permit independent choices of effects on both parts, hence
+\[
+ h_S+h_M\le h_S+h_B+\varepsilon,
+ \qquad h_M\le h_B+\varepsilon .
+\]
+For any chosen measurement on $M$ with output laws $P_x$, there is one measurement on $B$ producing $Q_x$ with
+\[
+                 \max_x\tfrac12\sum_j|P_x(j)-Q_x(j)|\le\varepsilon.
+\]
+Indeed the minimum of this left hand side over attainable $Q$ equals
+\[
+ \max_{\pi,f}
+ \left\{\sum_{x,j}\pi_x f(x,j)P_x(j)-h_B(\pi,f)\right\}.
+\]
+For fixed $Q$ use the positive part of each row difference, valid because the row sums coincide. Then apply minimax with variables $0\le g_{xj}\le\pi_x$ and compact convex measurement sets, as in Proposition~\ref{prop:qtest}. This proves the assertion even if the flags depend strongly on the parameter.
+
+\lead{A finite measurement that works for every input}
+Let $W$ interchange two copies of $\mathbb C^d$, $\Pi=(I+W)/2$ and
+\[
+      M_0=\frac{2\Pi}{d(d+1)}.
+\]
+A weighted projective 2-design consists of rank-one orthogonal projectors $P_j$ with probability weights $w_j$ and $\sum_j w_j P_j\otimes P_j=M_0$. The individual projectors need not be mutually orthogonal.
+
+For a concrete choice take a uniform coordinate ray with probability $1/(d+1)$. Otherwise take a unit vector with all coordinates of modulus $1/\sqrt d$ and independent uniform cube-root phases. In the second moment of the phase part, a matrix entry indexed by $(i,j),(k,l)$ survives precisely when the two index multisets agree. Its value is then $1/d^2$. The coordinate part adds just the extra diagonal term for $i=j=k=l$. Together these are the entries of $M_0$. Removing the common phase leaves $d+3^{d-1}$ rays.
+
+\bpage{How to return a specimen on a failed branch}
+Taking a partial trace gives $\sum_j w_j P_j=I/d$. Measure the effects $d w_jP_j$ on each block of $M$, reporting the block label as well. Prepare $P_j$ at that label. The resulting operation on a single block $X$ is
+\[
+ \mathcal D(X)=d\sum_j w_j\operatorname{tr}(X P_j)P_j
+       =\frac{X+(\operatorname{tr}X)I}{d+1}.
+\]
+For the second equality take the partial trace of $d(X\otimes I)M_0$ over its first factor. On a state $\rho=r\tau+\beta I/d$ the error is
+\[
+ D(\rho,\mathcal D(\rho))
+      =\frac{dr}{d+1}D(\tau,I/d)\le r\frac{d-1}{d+1}=C .
+\]
+The bound follows by convexity from a pure $\tau$. At $r=0$ the state is already maximally mixed.
+
+Use the preceding cancellation argument to reproduce the joint measurement law from $B$. Preparation of the labelled states from the approximate law adds at most $\varepsilon$ to trace distance by the triangle inequality. Summing the ideal preparation errors over blocks costs at most $b_x C$. On $S$ retain the actual specimen without measuring it. Thus the total error at $x$ is at most $b_x C+\varepsilon$. Averaging the prunings and then the target seed gives $aC+\varepsilon$ by convexity. Filling every failed branch with an arbitrary output instead costs at most $a$. This proves the upper estimates in Theorem~\ref{thm:qwidth}.
+
+\lead{A finite bound on the size of the classical task}
+If each deterministic target has at most $L$ transcripts, it suffices to test the reward inequalities with at most $L(d+3^{d-1})$ possible answers. Only the joint label and design measurement was required. The priors and reward entries still range continuously. Comparing the \emph{best} policy for each reward with another best policy would not justify cancellation for the selected pair.
+
+\feature{The common part can be returned intact. It is only on the remainder that ignorance of the future question exacts a price.}
+
+\bpage{The conjugate preparations}
+\label{sec:qdevice}
+Let $P_x$ be a finite list of rank-one projectors. Fix the orthonormal basis for transposition and write $Q_x=P_x^{\mathsf T}$. A compulsory first command produces an independent uniform label $i\in\{1,\ldots,q\}$. The second command chooses $j$ from the same list. The device delivers
+\[
+ \begin{cases}
+  \sigma_x=rQ_x+\beta I/d,&j=i,\\
+  \rho_x=rP_x+\beta I/d,&j\ne i.
+ \end{cases}
+\]
+The device is a family of preparations indexed by $x$. It never has to transpose an unknown physical input. All ports concern the same $x$.
+
+Any measurement on $\sigma_x$ has exactly the same laws on $\rho_x$ after transposing each effect, and conversely. Transposition preserves positivity and sums. The classical labels and seeds, being independent of $x$ here, can be drawn afresh to mimic another rule, then its measurement executed with the appropriate choice of transpose. Thus all policies agree on every classical terminal decision. The target chooses $j=i$. A width-$p$ imitator matches at most $p$ labels for each seed.
+
+\lead{Conventions for the physical channel}
+For a channel $\Lambda$ on the specimen put
+\[
+ J=\sum_{k,l}|k\rangle\langle l|\otimes\Lambda(|k\rangle\langle l|),
+ \qquad \operatorname{tr}(F\Lambda(X))
+       =\operatorname{tr}\big[J(X^{\mathsf T}\otimes F)\big].
+\]
+The admissible matrices are exactly $J\ge0$ with $\operatorname{tr}_2J=I$, so $\operatorname{tr}J=d$. Positivity follows by applying the extended channel to the projector, without normalisation, of $\sum_k|kk\rangle$. Conversely write a positive $J$ as a sum of outer products of vectors $\sum_k |k\rangle\otimes V|k\rangle$. Each gives the operation $X\mapsto VXV^*$, and the partial trace constraint gives trace preservation of the sum. The same argument applies for unequal input and output dimensions.
+
+Exact transposition has matrix $W$, negative on antisymmetric vectors. The approximate transpose $\Lambda_0(X)=(X^{\mathsf T}+\operatorname{tr}(X)I)/(d+1)$ has $J_0=2\Pi/(d+1)$. The channel and its connection to designs are established facts \cite{QBDPS,QKB}.
+
+\bpage{When a finite list attains the largest error}
+For this device abbreviate the error by $e_p$. Use $\|\cdot\|_2$ for the Frobenius norm and put
+\[
+  \eta=\min_{\pi}\left\|\sum_x\pi_x Q_x\otimes Q_x-M_0\right\|_2.
+\]
+The weights may vanish. Conjugating the list leaves $\eta$ unchanged.
+
+\begin{theorem}[Stability of the extremal list]\label{thm:qrigid}
+Let $p<q$, $r>0$ and $K=2(d+1)+d/2+\sqrt{(d+1)/r}$. Then
+\[
+       \boxed{\frac{a r^2}{3 K^2}\,\eta^2
+                  \ \le\ aC-e_p\ \le\ d\eta .}
+\]
+In particular the bound of Theorem~\ref{thm:qwidth} is attained in the conjugate device exactly when its list supports a weighted projective 2-design. The stability constants are estimates.
+\end{theorem}
+
+\begin{proof}[Proof of the right inequality and attainment]
+Take a minimising prior. Put $M=\sum_x\pi_x Q_x\otimes Q_x$, $m=\operatorname{tr}_2 M$ and $\ell=m-I/d$. Then $\|\ell\|_2\le\sqrt d\,\eta$ by Cauchy--Schwarz. Ignore the returned label and score the system by $Q_x$. The target earns $r+\beta/d$. Conditional on a missed route and a seed and label, any processing, including relabelling, reduces to a channel. Its average score is
+\[
+ \operatorname{tr}J\big[r M+(\beta/d)I\otimes m\big]
+       \le 2r/(d+1)+\beta/d+d\eta.
+\]
+Indeed the bracket differs from $rM_0+\beta I\otimes I/d^2$ in Frobenius norm by at most $(r+\beta)\eta$, and $\|J\|_2\le d$. On a match the pure part scores at most $r$ and the remaining term is at most $\beta/d+\beta\|\ell\|_2$, by positivity and $\operatorname{tr}\Lambda(I)=d$. The label and seed do not change the prior. Averaging gives a score loss of at least $aC-d\eta$, which bounds $e_p$ from below. The explicit finite design has $\eta=0$, proving attainment.
+\end{proof}
+
+\bpage{An almost optimal channel restricts the prior}
+\begin{proof}[Proof of the left inequality, first step]
+Let $e$ be the least worst trace error of a channel taking $\rho_x$ to $\sigma_x$ when the port is missed. Then $e\le C$ by $\Lambda_0$, and $e_p\le a e$ by using a fixed set of $p$ labels, keeping the specimen on a match and using that channel otherwise. The first label is retained and the reported command is always reset to it. Write $g=C-e$.
+
+By Proposition~\ref{prop:qtest} for the single missed experiment there are a prior $\pi$ and effects $F_x$ for which every channel $\Lambda$ satisfies
+\[
+ \sum_x \pi_x\operatorname{tr}F_x(\sigma_x-\Lambda(\rho_x))\ge C-g .
+\]
+Use $M,m$ as before for \emph{this} prior, which need not minimise the moment defect. The target difference for $\Lambda_0$ is $r(d Q_x-I)/(d+1)$. At this channel $Q_x$ is an optimal effect with value $C$. The cost of using $F_x$ in its place, in units of $r/(d+1)$, is
+\begin{align*}
+ &(d-1)\big(1-\operatorname{tr}(Q_x F_x)\big)
+                  +\operatorname{tr}((I-Q_x)F_x)\\
+ &\hspace{18mm}\ge 1-2\operatorname{tr}(Q_x F_x)+\operatorname{tr} F_x
+ \ge \|F_x-Q_x\|_2^2 ,
+\end{align*}
+since $F_x^2\le F_x$. Define the score matrices
+\[
+ N=\sum_x\pi_x\rho_x^{\mathsf T}\otimes F_x,
+ \qquad S=r M+(\beta/d)I\otimes m .
+\]
+The mean cost is at most $g$. Consequently
+\[
+ \|N-S\|_2\le\sqrt{(d+1)g/r},
+ \qquad \operatorname{tr}[(J-J_0)N]\le g
+ \quad\text{for every admissible }J.
+\]
+The norm bound uses $\|\rho_x\|_2\le1$ and Cauchy--Schwarz. The second inequality follows by subtracting the two score losses, using that at $J_0$ the loss is at most $C$. We next turn this one-sided estimate at a singular matrix into a two-sided estimate on its perturbations.
+\end{proof}
+
+\bpage{Perturbing a channel on the boundary}
+\begin{proof}[Proof of the left inequality, conclusion]
+Put $A=I-\Pi$. Let $H$ be Hermitian with $\|H\|_2=1$, $AHA=0$ and $\operatorname{tr}_2 H=0$. For $0<t\le1/[2(d+1)]$ put $c=d(d+1)$ and
+\[
+ J_\pm=(1-ct^2)J_0+ct^2 I\otimes I/d\ \pm tH .
+\]
+These matrices obey the partial trace condition. On the symmetric subspace the diagonal block is at least $I/(d+1)$ since $ct^2\le1/4$ and the operator norm of $H$ is at most one. On the antisymmetric subspace it is $(d+1)t^2 I$. The off-diagonal block has norm at most $t$. The Schur complement is therefore positive semidefinite. Both perturbations are channels.
+
+Since any channel scores between zero and one against $N$, the two inequalities at $J_\pm$ give $|\operatorname{tr} HN|\le g/t+ct$. Set $t=\sqrt g/[2(d+1)]$, or let $t$ tend to zero if $g=0$. Using $\|N-S\|_2$ gives
+\[
+                       |\operatorname{tr} HS|\le K\sqrt g .
+\]
+To extract the moment defect put $L=M-M_0$, $\ell=\operatorname{tr}_2 L$ and
+\[
+        H_*=L-\frac{\ell\otimes I-I\otimes\ell}{d}.
+\]
+Both partial traces of $L$ equal $\ell$, and $\operatorname{tr}\ell=0$. Hence $\operatorname{tr}_2 H_*=0$. The correction changes sign under interchange, so it has only off-diagonal blocks between the two symmetry subspaces. Since $L=\Pi L\Pi$, we have $AH_*A=0$ and
+\[
+ \|H_*\|_2^2=\|L\|_2^2+2\|\ell\|_2^2/d\le3\|L\|_2^2 .
+\]
+Now $\operatorname{tr}(H_* M)=\|L\|_2^2$ and $\operatorname{tr}_1 H_*=2\ell$. Thus
+\[
+ r\|L\|_2^2\le\operatorname{tr}(H_*S)
+   =r\|L\|_2^2+(2\beta/d)\|\ell\|_2^2
+   \le\sqrt3\,\|L\|_2 K\sqrt g.
+\]
+Here we normalised $H_*$ when nonzero. Since $\eta\le\|L\|_2$ and $aC-e_p\ge ag$, the claimed inequality follows.
+\end{proof}
+
+\bpage{Four possible worlds suffice for a qubit}\label{ex:qubit}
+A design must span the real space of Hermitian matrices. Indeed the identity for $\mathcal D$ shows that any Hermitian matrix orthogonal to the design vanishes. At least $d^2$ distinct rays are needed. If there are exactly $d^2$, they are a basis. Apply the identity to $P_k$ and substitute $I=d\sum_j w_jP_j$ to obtain
+\[
+ \sum_j d w_j\big((d+1)\operatorname{tr}(P_j P_k)-1\big)P_j=P_k.
+\]
+Matching coefficients gives $w_k=1/d^2$ and pairwise overlaps $1/(d+1)$ for distinct rays. Conversely, for $d^2$ rays with these overlaps the Gram matrix is positive definite, hence the rays span. The uniform mean has the same overlaps with every ray as $I/d$. The displayed identity then holds for each basis element, giving the design identity by linearity and the nondegenerate trace pairing. These are precisely the symmetric informationally complete sets. This argument asserts no general existence at the minimum size.
+
+For $d=2$ take the projectors onto
+\[
+  (1,0),\qquad (1/\sqrt3,\sqrt{2/3}\,\omega^k)
+           \quad(k=0,1,2),\qquad \omega=\exp(2\pi i/3).
+\]
+Each distinct pair has squared overlap $1/3$. At $p=1,q=4$ the exact error is $1/4$ for pure states, or $3/16$ if $\beta=1/4$. In the latter case every state is of full rank. By contrast, any list real in the chosen basis has error zero. With no imaginary component to reverse, the identity channel already suffices.
+
+\lead{Where the distinction lies}
+Kim's Theorem~2 \cite{QKim} relates designs to the fidelity attainable after transmitting a pure-state ensemble through a classical channel. Buscemi and co-authors \cite{QBDPS} optimise universal transposition, and Kalev and Bae \cite{QKB} implement it with designs. Here a design plays two roles. It supplies a finite measurement after cancelling common histories. It also characterises the parameter lists attaining the width bound in the conjugate device, even for noisy preparations and unrestricted physical processing. The stability estimate concerns that device. It does not classify all possible extremisers among controlled instruments.
