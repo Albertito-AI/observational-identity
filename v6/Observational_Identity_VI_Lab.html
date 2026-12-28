@@ -1,0 +1,34 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>When can the mirror be detected?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152d42;background:#f5f4f0;font:17px/1.55 Georgia,serif}
+main{margin:0 auto;max-width:940px;padding:clamp(15px,4vw,48px)}header,small,label,strong,button,output,footer{font-family:system-ui,sans-serif}
+header,footer{color:var(--a);font-size:13px;font-weight:660;letter-spacing:.09em}header{border-bottom:1px solid #ccd3d3;padding-bottom:16px}h1{font-size:clamp(32px,5vw,48px);line-height:1.13;margin:24px 0 10px}p{margin:10px 0 18px}section{padding:clamp(14px,3vw,25px);background:white;border-radius:12px}
+.controls,.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}label,output{font-weight:640;font-size:14px}output{float:right;color:var(--a)}input{display:block;accent-color:var(--a);width:100%;margin:13px 0 8px}
+svg{display:block;margin:12px auto;width:100%;max-width:680px}svg text{font:16px system-ui;fill:#152d42}strong{font-size:24px;color:var(--a);display:block}
+button{background:var(--a);color:white;border:0;font-weight:620;padding:11px 16px;border-radius:5px;cursor:pointer}
+small{display:block;font-size:14px}footer{letter-spacing:0;margin-top:18px}a{color:inherit}button:focus-visible{outline:3px solid #d48c48;outline-offset:2px}
+@media(max-width:580px){.controls,.grid{grid-template-columns:1fr} body{font-size:16px}svg text{font-size:20px}}
+</style>
+<body style="--a:#49328a"><main><header>ATLAS OPEN MATHEMATICS &nbsp; / &nbsp; OBSERVATIONAL IDENTITY VI</header><h1>When can the mirror be detected?</h1><p>These are two distinct experiments. On the left, compare every pure preparation using a single specimen and a probe. On the right, repeat three preparations with all overlaps of modulus 2/5 in a space of dimension three.</p>
+<section><div class="controls"><label>Probe dimension, b<output id="a0v"></output><input type="range" id="a0" min="1" max="8" step="1" value="2"></label><label>Specimen dimension, d<output id="a1v"></output><input type="range" id="a1" min="2" max="8" step="1" value="4"></label><label>Available routes out of eight<output id="a2v"></output><input type="range" id="a2" min="1" max="8" step="1" value="2"></label><label>Copies on each side, n<output id="a3v"></output><input type="range" id="a3" min="1" max="16" step="1" value="4"></label><label>Cycle phase in degrees<output id="a4v"></output><input type="range" id="a4" min="0" max="180" step="5" value="60"></label></div><svg id="plot" viewBox="0 0 520 226" role="img" aria-label="Left, sharp joint error against probe size. Right, phase defect over the first sixteen repetitions."></svg>
+<div class="grid" aria-live="polite"><div><small>One specimen · sharp joint error</small><strong id="left"></strong></div><div><small>Three rays · cycle expression Lₙ</small><strong id="right"></strong></div></div><p id="note"></p>
+<button id="reset">Restore example</button></section><p>The highlighted bars select the current probe size and repetition count. The cycle expression is an error scale, not the exact trace error. A red dot marks exact conversion on the three rays. The phase may be varied freely because the Gram matrix is strictly diagonally dominant. In the first experiment the probe can be entangled with a remote reference. In the second the task is to deliver n conjugate specimens.</p>
+<footer>Albert Tan Sin Hon · 28 December 2026 · <a href="https://github.com/Albertito-AI/observational-identity/tree/main/v6">Source and paper</a> · CC BY 4.0 / MIT</footer></main>
+<script>
+const el=id=>document.getElementById(id), txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>', rect=(x,y,w,h,col)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+col+'"/>'
+const controls=[...document.querySelectorAll('input')];
+const run=()=>{let args=controls.map(a=>{el(a.id+'v').textContent=a.value;return Number(a.value)});update(...args)}
+controls.forEach(c=>c.oninput=run);el('reset').onclick=()=>{controls.forEach(c=>c.value=c.defaultValue);run()}
+
+function update(b,d,p,n,deg){
+ let a=1-p/8, risk=i=>a*(Math.min(i,d)-1)/(Math.min(i,d)+1), s=i=>i*deg%180===0?0:Math.abs(Math.sin(i*deg*Math.PI/180)), L=.4**(2*n)*s(n);
+ let h=txt(24,22,'Joint trace error')+txt(289,22,'Phase defect');
+ for(let i=1;i<=8;i++){let v=risk(i);h+=rect(6+27*i,174-145*v,19,145*v,i===b?'#49328a':'#c4b9df')+txt(11+27*i,194,i)}
+ for(let i=1;i<=16;i++){let v=s(i),x=265+14*i;h+=rect(x,174-138*v,10,138*v,i===n?'#49328a':'#c4b9df');if(!v)h+='<circle cx="'+(x+5)+'" cy="172" r="3.8" fill="#a44225"/>';if([1,4,8,12,16].includes(i))h+=txt(x-2,194,i)}
+ el('plot').innerHTML=h+txt(64,218,'Probe size')+txt(323,218,'Copies');
+ el('left').textContent=risk(b).toFixed(6);el('right').textContent=L?L.toExponential(4):'0 (exact)';
+ el('note').textContent=(a===0?'All routes are open. Delivery is exact even if the unscaled phase defect is nonzero.':!L?'The phase obstruction vanishes. Exact delivery is possible.':'The phase prevents exact delivery. The proved lower bound on delivery error is '+(a*L/153).toExponential(4)+'.')+(n>=5?' The small-overlap upper bound applies.':' The asymptotic upper estimate is not used at this copy count.');
+}
+run()
+</script></body></html>

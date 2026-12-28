@@ -1,0 +1,214 @@
+\bpage{Which finite lists are as hard as the whole sphere?}
+\label{sec:stability}
+Consider the pure conversion problem on a nonempty finite list of rays. A single
+uniform rule already works throughout the sphere. A finite list might permit a
+better rule. We can decide exactly when it does, even if the machine may change
+a successful answer in the hope of hiding a failure.
+
+Write $u=\bar x$, $t=n+m$, $P=\Pi_t$ on $H_n\otimes H_m$, $A=I-P$ and
+$r=D_n/D_t$, with $d\ge2$ and $n,m\ge1$. For a prior $\pi$ on the list put
+\[
+ M_\pi=\sum_x \pi_x U_t(u),\qquad M_0=P/D_t,\qquad
+ \eta=\min_\pi\|M_\pi-M_0\|_2 .
+\]
+Here $\|\cdot\|_2$ is the Hilbert--Schmidt norm. Weights may vanish. Equality
+$\eta=0$ means the list supports a weighted complex projective $t$-design.
+Conjugating the list leaves this condition and the distance unchanged.
+
+\begin{theorem}[Quantitative rigidity]\label{thm:t-rigidity}
+Let $e$ be the minimum worst trace distance on a miss alone and $e_p$ the
+corresponding error with access to $p$ of $q$ routes, $a=1-p/q$. Put
+\[
+ \lambda=\frac r{\binom tn},\quad c=\frac{2D_m}{r},\quad
+ h_0=\min\left\{\frac r4,\frac1{2\sqrt c}\right\},\quad
+ K=h_0^{-1}+ch_0+\lambda^{-1/2},
+ \quad
+ \delta=\frac{D_n^2}{2n\binom{2n}nD_{2n}} .
+\]
+Then
+\[
+ \boxed{\quad
+ \frac{a\delta}{(1+\delta)K^2}\,\eta^2
+ \le a(1-r)-e_p\le aD_n\eta .
+ \quad}
+\]
+The same estimates hold with $a=1$ and $e_p$ replaced by $e$.
+For $p<q$ the universal error is attained exactly on lists supporting a
+weighted $t$-design. No sharpness is asserted for the stability constants.
+\end{theorem}
+
+\begin{proof}[Proof of the upper bound on the gain]
+At a minimising prior, any channel on a miss scores at most
+$\operatorname{tr}(J M_\pi)\le r+D_n\eta$ against the pure target projector,
+since $\|J\|_2\le\operatorname{tr}J=D_n$. A hit scores at most one. The
+examiner ignores labels, so even relabelling cannot evade this bound.
+The miss probability is at least $a$ and independent of the prior draw.
+If $r+D_n\eta>1$ the asserted upper bound follows from $e_p\ge0$.
+\end{proof}
+
+\bpage{What a nearly optimal examiner must test}
+\label{sec:examiner}
+\begin{proof}[Proof of the lower bound on the gain, first step]
+Keeping the target on each hit and using a good channel on each miss gives
+$e_p\le ae$. Thus it suffices to control $g=1-r-e\ge0$. We work with
+output space $H_m$. A channel returning weight outside it can be followed by
+a projection measurement and replacement on the complement. This operation
+fixes all targets and contracts trace distance.
+
+Finite dimensional minimax gives a prior $\pi$ and effects $0\le F_x\le I$
+such that for every channel $\Lambda$,
+\[
+ \sum_x\pi_x\operatorname{tr}\big[F_x
+  \big(U_m(u)-\Lambda(U_n(x))\big)\big]\ge 1-r-g .
+\]
+Indeed the testing variables $(\pi,\pi_x F_x)$ form a compact convex set.
+Maximising first selects a worst ray and the positive spectral subspace of
+its difference. The Choi matrices also form a compact convex set, so the
+bilinear optimisation can be reversed.
+
+For $J_0=rP$, choose coordinates with $u$ the first basis vector.
+The output is diagonal in the normalised occupation basis of $H_m$. For a
+basis vector containing $j$ copies of the first coordinate the eigenvalue is
+\[
+              r\,\frac{\binom{n+j}n}{\binom tn}.
+\]
+Indeed the squared projection of the product of the input vector $u^{\otimes n}$
+and this output basis vector onto $H_t$ is the ratio of the number of
+strings with the prescribed first $n$ entries to the number with the given
+total occupations. Different occupations are orthogonal after projection.
+
+Consequently the difference from the target has positive eigenvalue $1-r$
+on $U=U_m(u)$ and negative eigenvalues of magnitude at least $\lambda$
+elsewhere. Also $1-r\ge\lambda$, since $r\le(n+1)/(n+2)$ and
+$\binom tn\ge n+1$. Replacing the best effect $U$ by $F_x$ costs at least
+\[
+ \lambda\big(1-2\operatorname{tr}(UF_x)+\operatorname{tr}F_x\big)
+ \ge \lambda\|F_x-U\|_2^2
+\]
+by $F_x^2\le F_x$. The average of these costs is at most $g$.
+\end{proof}
+
+\bpage{Perturbations that preserve the channel}
+\begin{proof}[Proof continued]
+Set $M=M_\pi$ for the examiner's prior, which need not minimise the
+moment distance, and $N=\sum_x\pi_x U_n(u)\otimes F_x$.
+By Cauchy--Schwarz and the previous estimate,
+\[
+ \|N-M\|_2\le\sqrt{g/\lambda},\qquad
+ \operatorname{tr}((J-J_0)N)\le g
+\]
+for every channel $J$. The second inequality subtracts the loss at $J$
+from that at $J_0$, which is at most $1-r$.
+
+Consider the real space of Hermitian perturbations
+\[
+ \mathcal T=\{H:AHA=0,\ \operatorname{tr}_{H_m}H=0\}.
+\]
+Fix $H\in\mathcal T$ of norm $\|H\|_2=1$.
+For $0<h\le h_0$ take
+\[
+ J_\pm=(1-ch^2)J_0+ch^2 I/D_m\ \pm hH .
+\]
+The partial traces are correct. On the range of $P$ the diagonal block is
+at least $(r/2)I$, since $ch^2\le1/4$ and the operator norm of $H$ is
+at most one. On the range of $A$ the diagonal block is $(2h^2/r)I$.
+The off-diagonal block has norm at most $h$, so the Schur complement
+is positive semidefinite. Both perturbations are physical channels.
+
+Every channel scores in $[0,1]$ against $N$. The two inequalities applied
+to $J_\pm$ imply
+\[
+ |\operatorname{tr}(HN)|\le g/h+ch .
+\]
+Take $h=h_0\sqrt g$ when $g>0$, and send $h$ to zero otherwise.
+Since $M_0=J_0/D_n$, we need also $\operatorname{tr}(HM_0)=0$.
+This follows from $\operatorname{tr}H=0$ and $AHA=0$.
+Thus, with $L=M-M_0$,
+\[
+           \|\operatorname{proj}_{\mathcal T}L\|_2\le K\sqrt g .
+\]
+We must still show that a nonzero $L$ cannot be nearly perpendicular to
+all these directions without paying a definite price.
+\end{proof}
+
+\bpage{The angle between moments and perturbations}
+\begin{proof}[Proof continued]
+Work inside the space of Hermitian matrices satisfying $AHA=0$.
+There the orthogonal complement of $\mathcal T$ consists of
+\[
+ B-ABA,\qquad B=Y\otimes I_{H_m},\qquad Y=Y^* \text{ on }H_n .
+\]
+This is the range of the adjoint of the restricted partial trace.
+The scalar part contributes a multiple of $P$, orthogonal to $L$ and
+to the contribution of every traceless $Y$, since
+$\operatorname{tr}_{H_m}P=(D_t/D_n)I_{H_n}$. Assume henceforth
+$\operatorname{tr}Y=0$. Then
+\[
+ \|B-ABA\|_2^2=\|BP\|_2^2+\|ABP\|_2^2,\quad
+ \|BP\|_2^2=(D_t/D_n)\|Y\|_2^2 .
+\]
+For a unit vector $u$ put $z=Y u^{\otimes n}$.
+Let $S$ swap the first and $(n+1)$st factors in the ambient tensor power. Since $P\le(I+S)/2$,
+\[
+ \|A(z\otimes u^{\otimes m})\|^2
+ \ge \tfrac12\langle z,[(I-U_1(u))\otimes I]z\rangle
+ \ge \frac{\|z\|^2-|\langle u^{\otimes n},z\rangle|^2}{2n}.
+\]
+The swap expectation inserts $U_1(u)$ at the first site. By symmetry each
+of the first $n$ sites contributes equally. The sum of their complementary
+projections dominates $I-U_n(u)$, as is seen in a product basis beginning
+with $u$.
+
+Write $v_i$ for an orthonormal eigenbasis of $Y$ with eigenvalues $y_i$,
+and $p_i=|\langle v_i,u^{\otimes n}\rangle|^2$. Integrating over the
+uniform rays gives
+\[
+ \|ABP\|_2^2
+ \ge \frac{D_t}{2n}\sum_{i<j}(y_i-y_j)^2
+                  \int p_i p_j\dd u .
+\]
+Here we used the moment identity for $P$ and the pairwise expression for
+the variance. The next argument controls every cross term simultaneously.
+\end{proof}
+
+\bpage{How many rays can force the universal error?}
+\begin{proof}[Conclusion of the proof]
+The integral of $p_i p_j$ is the expectation of $\Pi_{2n}/D_{2n}$ in
+$v_i\otimes v_j$. Average over permutations. Those preserving both blocks
+give one. A permutation exchanging $k$ sites reduces, up to permutations
+within the blocks on either side, to $k$ pairwise swaps. Its expectation is
+$\operatorname{tr}(\rho_i^{(k)}\rho_j^{(k)})\ge0$ for the respective
+$k$-site reduced states, by expansion in a product basis. Thus
+$\int p_i p_j\dd u\ge1/[\binom{2n}nD_{2n}]$.
+Since $\sum_{i<j}(y_i-y_j)^2=D_n\|Y\|_2^2$,
+$\|ABP\|_2^2\ge\delta\|BP\|_2^2$. Now $L=PLP$ gives
+\[
+ |\operatorname{tr}(L(B-ABA))|
+ \le\|L\|_2\|BP\|_2
+ \le\frac{\|L\|_2\|B-ABA\|_2}{\sqrt{1+\delta}} .
+\]
+By orthogonality,
+$K^2g\ge\|\operatorname{proj}_{\mathcal T} L\|_2^2
+\ge\delta\|L\|_2^2/(1+\delta)$. Finally $\|L\|_2\ge\eta$.
+\end{proof}
+
+\begin{corollary}[A deficit from counting alone]\label{cor:count}
+For $N$ distinct rays, $s=\lfloor t/2\rfloor$ and $b=t-s$,
+\[
+           \eta^2\ge
+           \frac{\max\{D_sD_b-N,0\}}{D_t^2\binom ts^2}.
+\]
+\end{corollary}
+\begin{proof}
+View the moments on $H_s\otimes H_b$. Transpose the first block in the
+real occupation basis. This preserves Hilbert--Schmidt distance and sends
+each product projector to a product projector, so the list moment has rank
+at most $N$. In the permutation average defining $\Pi_t$, compress first to
+$H_s\otimes H_b$. Each permutation reduces as above to disjoint swaps.
+After partial transpose each swap becomes the positive outer product of
+$\sum_i |ii\rangle$ with itself. Compression commutes with this step since
+the two symmetric projections are real. Permutations preserving the blocks
+contribute $I/\binom ts$ in total. Hence the transposed uniform moment is
+at least $I/[D_t\binom ts]$. Sum the squared norms of the difference on
+an orthonormal basis of the list moment's kernel.
+\end{proof}

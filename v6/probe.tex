@@ -1,0 +1,151 @@
+\bpage{What the examiner keeps}
+\label{sec:probe}
+A question can arrive with a physical object. The examiner hands over a probe $A$ of dimension $b$ and keeps a finite reference $R$. Their joint state $\omega_{AR}$ is prepared independently of the unknown world $x$ and the apparatus. Only $A$ is supplied, and only at the terminal measurement. The simulator receives no classical description of the joint state.
+
+For a terminal record $Z_x$, let $M=(M_j)$ be any measurement with finitely many answers on the record and $A$. The answer and the retained system have state
+\[
+ \mathcal B_M(Z_x,\omega)=
+ \bigoplus_j\tr_{ZA}\big[(M_j\otimes I_R)(Z_x\otimes\omega_{AR})\big].
+\]
+Partial trace makes this formula equal to the one with $\sqrt{M_j}$ on both sides. It depends only on the effects. Write $T$ for the target and $Z^\pi$ for the record of a competing policy. Define
+\[
+ \Delta_b=\sup_M\ \inf_{\pi,\,N}\ \sup_{x,\,R,\,\omega_{AR}}
+ D\big(\mathcal B_M(T_x,\omega),\mathcal B_N(Z^\pi_x,\omega)\big).
+\]
+Here $\pi$ has width at most $p$ and $N$ measures its record jointly with $A$, using the same answer alphabet as $M$. The simulator may know $M$, but must make one choice for all worlds and all probe states. Each candidate probe preparation can be used in any world.
+
+\begin{theorem}[The value of a probe]\label{thm:probe}
+Let $k=\min(b,d)$. Every target with conditional specimens of dimension at most $d$ satisfies
+\[
+ \Delta_b\le e_p,\qquad \Delta_b=e_p\quad(b\ge d).
+\]
+Under the stated equality of classical decision laws for every pair of deterministic policies of width at most $q$, and with target width at most $q$,
+\[
+                  \boxed{\Delta_b\le a\,\frac{k-1}{k+1}.}
+\]
+For each $d$ a single finite list of preparations in the two-round device below attains this bound simultaneously for every $b$.
+\end{theorem}
+
+\bpage{One measurement that recovers the whole record}
+\begin{proof}[Proof of Theorem~\ref{thm:probe}, completeness]
+First simulate the target record, then apply $M$ with the probe. This composite operation is a terminal measurement. Tensoring the two records with the same independent state preserves trace distance and the measurement channel contracts it. This proves $\Delta_b\le e_p$.
+
+For the reverse direction we use the teleportation argument of Buscemi \cite[eq.~(23)]{Bus}. For comparison with a criterion using auxiliary ensembles see Jen\v{c}ov\'a \cite[Theorem~4]{Jen}. Here the transcript is readable, so a sufficient dimension for the probe is the largest conditional dimension, regardless of how many transcripts there are.
+
+In dimension $l$ put $|\Phi_l\rangle=l^{-1/2}\sum_i|ii\rangle$. Use the $l^2$ unitaries
+\[
+        U_{r,s}|j\rangle=e^{2\pi i sj/l}|j+r\bmod l\rangle,
+        \qquad 0\le r,s,j<l .
+\]
+Their trace inner products give $l$ times the identity matrix by summing roots of unity. Thus $(U_{r,s}\otimes I)|\Phi_l\rangle$ form an orthonormal Bell basis. Contracting a vector $|y\rangle$ and the first half of $|\Phi_l\rangle$ with the bra for outcome $U$ leaves $U^*|y\rangle/l$ on the second half. Correction by $U$ and summation over outcomes return the input, also for mixed states by linearity.
+
+For $b\ge d$, take $l=d$. Report the transcript and the Bell outcome on the embedded specimen and the first $d$ probe coordinates. Complete the measurement arbitrarily on the unused coordinates. Use $|\Phi_d\rangle$ on the chosen subspace and $R$. Correction on $R$ recovers the target, including its transcript. In each block undo the embedding, replacing weight outside the embedded space by a fixed state in that block.
+
+Given any simulator for this measurement, prepare the same pair internally, use its measurement and perform the same decoding. This is a physical channel on its record. By contraction its error is no larger than that simulator's worst error, proving $e_p\le\Delta_b$.
+\end{proof}
+
+\bpage{Cancelling the histories that survive}
+\begin{proof}[Proof of Theorem~\ref{thm:probe}, the specimen bound]
+We recall the cancellation in \cite{V}. Fix one deterministic target component with $s>p$ complete command words. Choose $p$ of the words uniformly before the first reply. Follow the target until its proposed command would leave no selected continuation. Then finish any selected word consistent with the commands so far. With the selection fixed, the departure is readable from the record. Before departure, every history ending in a selected word survives with its original law and specimen. If $s\le p$, retain the whole policy.
+
+Write the target and the pruned records as $S\oplus H$ and $S\oplus F$ with common successful part $S$. The residual masses coincide at each $x$, say $\mu_x$. Averaged over selections, $\mu_x$ is $1-p/s$ for $s>p$ and zero otherwise, hence at most $a$.
+
+For any fixed finite answer alphabet write $\mathcal L(Z)$ for the set of classical answer laws from measurements on $Z$, without normalising its mass. The sets are compact convex and a readable sum of records gives a Minkowski sum of sets, since each block may be measured separately. Thus
+\[
+ \mathcal L(S)+\mathcal L(H)=\mathcal L(S)+\mathcal L(F)
+            \quad\Longrightarrow\quad \mathcal L(H)=\mathcal L(F).
+\]
+Indeed maxima of linear functionals add and determine compact convex sets on any finite list of worlds. For an infinite family this gives agreement on every finite list, hence simultaneous agreement by compactness of the measurement set and the finite intersection property.
+
+In any dimension $l$ choose finite weights and rays with
+$\sum_u w_u P_u^{\otimes2}=2\Pi_2/[l(l+1)]$ by the uniform moment identity and convexity of the hull of a compact set in finite dimension. Partial traces give effects $l w_uP_u$ summing to $I$. Measuring and preparing $P_u$ sends $X$ to
+\[
+              \mathcal D_l(X)=\frac{X+(\tr X)I}{l+1}.
+\]
+This follows by writing $2\Pi_2$ as identity plus swap. Its trace error on states is at most $(l-1)/(l+1)$ by convexity and evaluation at pure states.
+\end{proof}
+
+\bpage{Measure the smaller system}
+\begin{proof}[Proof continued]
+On $H$ apply the preceding measurement in each specimen block and include its transcript in the answer. Reproduce this classical law from $F$ by cancellation, then prepare the labelled states. Keeping $S$ unchanged costs in total at most $\mu_x(d-1)/(d+1)$. Averaging selections and the target seed, retaining the required labels, gives $e_p\le a(d-1)/(d+1)$.
+
+For a smaller probe change the object measured. On $S$ use the requested $M$. On $H$, the effective effects $E_j(x)$ on $A$ are defined by
+\[
+ \tr(E_j(x)X)=\tr[M_j(H_x\otimes X)],
+ \qquad E_j(x)\ge0,\quad \sum_j E_j(x)=\mu_x I .
+\]
+For each fixed ray $u$ the statistics on supplying $P_u$ can be reproduced by a measurement on $F$ alone. Measure the actual probe with effects $b w_u P_u$ and then use that measurement on $F$. The new effective effects are exactly $\mathcal D_b(E_j(x))$ by the second moment formula. No operation uses $x$.
+
+Take a pure probe and reference vector $(I\otimes V)\sum_i|ii\rangle$ with $\tr V^*V=1$. An effect $E$ leaves $VE^{\mathsf T}V^*$ on the reference. Decompose each $E_j$ into positive multiples $cP$ of rank-one projectors, summing over all terms and all answers below. The trace distance on this residual part is at most
+\begin{align*}
+ &\frac{1}{2(b+1)}\sum c\,\|V(bP^{\mathsf T}-I)V^*\|_1\\
+ &\quad\le\frac{1}{2(b+1)}\sum c\,[1+(b-2)\tr(V^*V P^{\mathsf T})]
+       =\mu_x\frac{b-1}{b+1}.
+\end{align*}
+Indeed split the Hermitian matrix into positive and negative parts and use $|bP^{\mathsf T}-I|=I+(b-2)P^{\mathsf T}$. Also $\sum cP=\mu_x I$. Convexity covers mixed inputs. Averaging as before and taking the better of the two bounds proves the inequality.
+\end{proof}
+
+\bpage{A single device for all probe sizes}
+\label{sec:probe-device}
+\begin{proof}[Proof of Theorem~\ref{thm:probe}, construction]
+A first compulsory command returns a uniform address $i$ in $\{1,\ldots,q\}$ independent of $x$, a unit vector in $\mathbb C^d$ taken up to phase. The next command selects $j$ from the same set. In a fixed basis the device supplies
+\[
+                  P_{\bar x}\quad(j=i),\qquad P_x\quad(j\ne i).
+\]
+The preparation is indexed by $x$. It need never transpose an unknown input. The target always matches. Every width-$p$ rule matches at most $p$ addresses for each seed. Yet all classical terminal decision laws agree. The labels of a desired policy can be drawn afresh since they are independent of $x$, and transposing all effects switches between the two preparations.
+
+Put $k=\min(b,d)$. An examiner with a probe of dimension $b$ can test a randomly selected part of the delivered vector. For each $k$-element coordinate set $S$ let $R_S$ be coordinate restriction in increasing order and $Q_S=R_S^*R_S$. Use the measurement operations
+\[
+        K_S=\binom{d-1}{k-1}^{-1/2}R_S,
+         \qquad \sum_{|S|=k} K_S^*K_S=I .
+\]
+Each coordinate occurs in the same number of sets. The weights in the operations are equal, but the probabilities of the answers need not be. Conditional on $S$, the remaining vector for $u=\bar x$ is
+$u_S=R_Su/\|R_Su\|$. We shall use only rays with all coordinates nonzero.
+
+The examiner ignores the old labels, reports $S$ and makes the Bell measurement on the reduced specimen and the first $k$ probe coordinates. Report its outcome as well, completing arbitrarily on the unused subspace. This sequential procedure is one allowed terminal measurement. For the particular probe pair $|\Phi_k\rangle$, correction on the retained half gives $P_{u_S}$ conditional on the reported $S$.
+\end{proof}
+
+\bpage{A test that permits the wrong address}
+\begin{proof}[Proof continued]
+After correction, score the reported block $S$ by $P_{u_S}$. The target scores one. The scoring effect may depend on the world because it witnesses trace distance at that world. Both terminal measurements are independent of the world.
+
+Condition on an address and seed for which the simulator misses. With the probe pair fixed, the measurement and correction define a channel from $P_x$ to a classical label $S$ and a system of dimension $k$. Its Choi blocks $J_S$ obey
+\[
+              J_S\ge0,\qquad \sum_S\tr J_S=d .
+\]
+There is no restriction here that the simulator report the right distribution of labels. Against a uniform prior on rays, the average score on this miss is
+\[
+ \sum_S\tr(J_S M_S),\qquad
+ M_S=\int P_u\otimes P_{u_S}\,\dd u ,
+\]
+since $P_x^{\mathsf T}=P_{\bar x}$ and conjugation preserves the uniform measure.
+
+Put $\Pi_{\mathrm{sym},S}=(R_S^*\otimes I_k)\Pi_2(R_S\otimes I_k)$ where $\Pi_2$ acts on two copies of $\mathbb C^k$. This embeds the symmetric projection into the chosen input coordinates and the corrected output. Then
+\[
+ M_S=\frac{2\Pi_{\mathrm{sym},S}}{d(k+1)}
+          +\frac{(I-Q_S)\otimes I_k}{dk}.
+\]
+Indeed the squared norm of the projection has mean $k/d$. Conditional on this norm the two component directions are independently uniform by unitary invariance, with cross terms vanishing by phase symmetry. The first term follows from the second moment in dimension $k$, the other from first moments on both factors. For $k=d$ only the first term occurs.
+
+The largest eigenvalue is $2/[d(k+1)]$. Consequently the score on a miss is at most $2/(k+1)$, while any hit scores at most one. The address and seed leave the prior unchanged. Hence the average loss is at least $a(k-1)/(k+1)$, and the worst trace distance is at least this large.
+\end{proof}
+
+\bpage{One finite list suffices}
+\begin{proof}[Conclusion of Theorem~\ref{thm:probe}]
+For a finite experiment the last integration needs a justification. For intermediate dimensions a second moment formula alone leaves the normalisation factors in $u_S$ to be justified. We choose the list simultaneously for every nonempty coordinate set.
+
+Let $\Omega$ consist of rays with no zero coordinate and define the bounded continuous map on this open set
+\[
+        F(u)=\big(P_u\otimes P_{u_S}\big)_
+                         {\varnothing\ne S\subseteq\{1,\ldots,d\}}
+\]
+into a finite dimensional real space of tuples of Hermitian matrices. The uniform measure gives $\Omega$ full mass. Its barycentre $m=\int F\,\dd u$ belongs to the closed convex hull of the image, by separation. In fact it lies in the relative interior of that closed hull.
+
+To see this work in its affine span. A proper supporting hyperplane through $m$ would give an affine functional nonnegative on the image, positive at some image point and zero at $m$. Continuity would make it positive on a nonempty open set of rays, hence on a set of positive uniform measure. This contradicts its zero mean.
+
+Take a small simplex in the closed hull with $m$ in its relative interior and of the full relative dimension. Approximate its vertices by finite convex combinations of image points. Strict positivity of the barycentric coordinates persists for sufficiently close approximations, by continuity of the inverse of a nonsingular matrix. Thus $m$ itself is a finite convex combination of image points. In dimension zero one point suffices.
+
+Take as worlds the conjugates of these finitely many rays, with the resulting weights as prior. All score matrices above are unchanged, for all $k$ at once. The same finite device therefore attains the upper bound for every probe size.
+\end{proof}
+
+\feature{A one-dimensional probe recovers the classical question. A probe as large as one conditional specimen already tests delivery of the entire record. Between these extremes each additional dimension can strictly increase the error exposed by the examiner, even on a fixed finite list when $p<q$.}

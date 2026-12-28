@@ -1,0 +1,34 @@
+\bpage{The rules of comparison}
+In a finite classical decision tree an apparatus follows a word of commands. The next command can use past replies. Only the last delivery contains a quantum specimen. Each allowed word remains executable whatever the earlier replies. Histories with the same commands and replies have the same probabilities up to that point, and an identical completed history has the same conditional quantum state under every rule that follows it. The unknown label $x$ may affect all these laws.
+
+Width counts the distinct completed command words a deterministic policy can use. A random policy chooses such a tree by an independent readable seed. Width is bounded for each seed. A record is a block matrix
+\[
+                R_x=\bigoplus_h r_x(h)\rho_{xh}
+\]
+with readable histories $h$, probabilities $r_x(h)$ totalling one and conditional density matrices of dimension at most $d$. Effects $0\le F_j\le I$ summing to $I$ specify a measurement by the probabilities $\tr(F_j R_x)$. They can be chosen separately per block. A channel is a completely positive trace preserving linear map. It can replace labels. Use
+\[
+            D(A,B)=\tfrac12\|A-B\|_1
+                   =\max_{0\le F\le I}\tr[F(A-B)]
+\]
+for equal-trace states, by the spectral decomposition. This is contractive under channels since their adjoints preserve the effect interval.
+
+Fix a target rule of width at most $q$. Write $e_p$ for the least worst-case trace distance from its record achievable by a width $p$ policy and a channel, both independent of $x$. Put $1\le p\le q$, $a=1-p/q$. In the reference problem assume that any two deterministic policies of width at most $q$ give identical sets of attainable classical laws for every finite answer alphabet. One measurement must work simultaneously for every $x$. This assumption compares each pair of policies. Comparing only the best policy on each task would be weaker.
+
+\bpage{Two matrix identities}
+Our convention for the Choi matrix of a channel $\Lambda$ puts the input first. Thus in a fixed orthonormal basis
+\[
+ J_\Lambda=\sum_{ij}|i\rangle\langle j|\otimes\Lambda(|i\rangle\langle j|),
+ \qquad \tr[F\Lambda(X)]=\tr[J_\Lambda(X^{\mathsf T}\otimes F)] .
+\]
+Applying the channel to one side of the unnormalised maximally entangled projector proves positivity. The partial trace on the output is $I$. Conversely decompose any such positive matrix into vector outer products, write the vectors as $\sum_i |i\rangle\otimes A_l|i\rangle$ and obtain the channel $\sum_l A_l X A_l^*$, with $\sum_l A_l^*A_l=I$. The corresponding isometry retains $l$ coherently. Optimisation over finitely many deterministic policies with readable random seed amounts to taking a convex hull of compact channel sets. Randomisation between two uses of the same tree can be included in its channel.
+
+For a unit ray $u$ in dimension $l$ put $P_u=|u\rangle\langle u|$, $U_j(u)=P_u^{\otimes j}$. Uniform ray measure of mass one satisfies
+\[
+             \int U_j(u)\dd u=\Pi_j/D_j(l),\qquad
+             D_j(l)=\binom{l+j-1}j ,
+\]
+where $\Pi_j$ projects onto the symmetric tensors. Independent coordinate phases kill distinct occupations. Squared moduli are uniform on the simplex by normalising independent exponential variables, obtained as squared moduli of complex Gaussian coordinates. Thus the diagonal expectation for occupation vector $r$ is
+\[
+        \frac{j!}{\prod r_i!}\frac{(l-1)!\prod r_i!}{(l+j-1)!}.
+\]
+This gives the identity. By compactness and finite dimensional convexity the same integral is realised by finitely many rays with probability weights. Such a list is called a weighted projective $j$-design. All lower moments agree as well, by partial trace. See \cite[eqs.~(2.2)--(2.6)]{RS}.

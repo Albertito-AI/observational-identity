@@ -1,0 +1,214 @@
+\bpage{When each incoming specimen is noisy}
+\label{sec:noisy}
+Consider a qubit. The address rule is unchanged, but a miss now returns $n$
+independent copies of
+\[
+ \rho_x=vI+wU_1(x),\qquad v=(1-w)/2,\qquad h=(1+w)/2 ,
+ \qquad 0\le w\le1 .
+\]
+The target and the successful port both supply $U_m(\bar x)$, a pure
+joint state. This is a conversion task. It need not preserve classical
+decisions between ports, even if $m=n$.
+
+For qubits conjugation followed by a fixed unitary takes a ray to the
+orthogonal ray. The universal spin reversal problem of
+\cite[Section IV, equations (40)--(46)]{super} scores a single output
+qubit. Our examiner can reject the entire delivery in one joint test.
+The one-site score alone does not determine this risk.
+
+\begin{theorem}[Noisy qubit inputs]\label{thm:noisy}
+For the full sphere, or any finite list supporting a weighted
+$(n+m)$-design, the minimum worst trace distance equals
+\[
+ \boxed{\ a\big(1-B_{n,m}(w)\big)\ },\qquad
+ B_{n,m}(w)=
+ \sum_{j=0}^{\lfloor n/2\rfloor}
+ c_j(hv)^j(L+1)\int_0^1 z^m(v+wz)^L\dd z ,
+\]
+where in each summand
+$L=n-2j$ and $c_j=\binom nj-\binom n{j-1}$, with $\binom n{-1}=0$.
+A zeroth power is one. On a miss alone replace $a$ by one.
+The same procedure is optimal for every $w$, even if the radius is
+withheld from the simulator.
+\end{theorem}
+
+\lead{Three checks}
+At $w=1$ only $j=0$ contributes, giving $(n+1)/(n+m+1)$.
+At $w=0$ the result is $1/(m+1)$, the score from returning the
+uniform state on $H_m$. Indeed $\sum_j c_j(L+1)=2^n$ as shown next.
+With one input the formula reads
+\[
+             B_{1,m}(w)=\frac{1-w}{m+1}+\frac{2w}{m+2}.
+\]
+The higher powers of $w$ entering with many inputs cannot in general be
+replaced by this linear interpolation.
+
+\bpage{How to separate the angular momenta}
+\begin{proof}[Proof of Theorem~\ref{thm:noisy}, first step]
+In the decomposition into total angular momenta $L/2$ the joint input has
+the following form, with $\operatorname{Sym}^L(T)$ denoting the restriction
+of $T^{\otimes L}$ to $H_L$ and $H_0=\mathbb C$,
+\[
+ \rho_x^{\otimes n}\simeq
+ \bigoplus_{j=0}^{\lfloor n/2\rfloor}
+      (hv)^j\operatorname{Sym}^L(\rho_x)\otimes I_{c_j}.
+\]
+The underlying unitary is independent of both $x$ and $w$.
+For the usual decomposition see \cite[Section II]{super}. Here is a
+derivation to make the normalisation explicit.
+
+Let $V=\mathbb C^2$. Within $H_L\otimes V$ lies $H_{L+1}$. For $L\ge1$
+the orthogonal complement is a copy of
+$H_{L-1}\otimes\bigwedge^2 V$. Insert the alternating tensor into the
+last two places and symmetrise the first $L$. This intertwines the
+tensor actions of every two by two matrix and full symmetrisation kills
+its image. It is injective. Indeed, in the polynomial description of
+symmetric tensors the map sends a polynomial $f$ to a common nonzero
+multiple of
+\[
+            (Xf)\otimes e_2-(Yf)\otimes e_1 .
+\]
+The two spaces have the same dimension $L$. The map can be made isometric
+by its polar decomposition, since its squared modulus commutes with the
+actions by the intertwining property for both a matrix and its adjoint.
+
+Tensoring by $V$ therefore raises $L$ by one or lowers it by one and adds
+a determinant factor. Only the first choice is allowed at $L=0$.
+Starting at $L=0$, Pascal's identity gives the stated multiplicities
+after $n$ steps, including the endpoints. The determinant of $\rho_x$ is
+$hv$. This proves the formula and the dimension check. Measuring the
+block and discarding its uniform multiplicity factor loses no information.
+Any channel on the original input can be reproduced by restoring that
+uniform factor and applying the channel block by block.
+\end{proof}
+
+\bpage{A single channel maximises every term}
+\begin{proof}[Conclusion of Theorem~\ref{thm:noisy}]
+On $H_L\otimes H_m$ the average score matrix for the pure target test,
+before the scalar factors from the block decomposition, is
+\[
+        \int \operatorname{Sym}^L(\rho_x)^{\mathsf T}
+                  \otimes U_m(\bar x)\,\dd x ,
+\]
+where the transpose is in the occupation basis and the rays are uniform.
+For the finite case take the design prior. Its moments of all orders up
+to $n+m$ are uniform by partial trace.
+
+Expand the $L$ factors $vI+wU_1(\bar x)$ before compression to $H_L$.
+A choice of $s$ projectors contributes the compression of
+$I^{\otimes(L-s)}\otimes\Pi_{s+m}/(s+m+1)$ up to a permutation of
+the input sites and the coefficient $v^{L-s}w^s$. Its largest eigenvalue,
+before that coefficient, is $1/(s+m+1)$. The whole subspace $H_{L+m}$
+attains this value for every choice. All coefficients are nonnegative.
+Thus the maximum eigenvalue of the score matrix is
+\[
+ \sum_{s=0}^L\binom Ls\frac{v^{L-s}w^s}{s+m+1}
+      =\int_0^1 z^m(v+wz)^L\dd z .
+\]
+The Choi matrix of a channel from this block has trace $L+1$.
+Equality in the resulting score bound is attained by
+$(L+1)\Pi_{L+m}/(L+m+1)$, including the constant preparation at $L=0$.
+This channel measures the ray with effects $(L+1)U_L(y)\dd y$ and
+prepares $U_m(\bar y)$. The block weights now give precisely $B_{n,m}(w)$.
+
+Covariance gives the same score at every ray. Rotations fixing the input
+ray force the output to commute with the target projector, since its
+line is a distinct weight space in $H_m$. Thus trace distance equals one
+minus the score. A hit scores at most one. Ignoring labels gives the
+lower bound even if the machine changes its answer on hits. Keeping those
+hits and using the block procedure on the remaining fraction $a$ attains
+the bound. No step requires the value of $w$.
+\end{proof}
+
+\bpage{How many specimens are effectively available?}
+\label{sec:effective}
+Let $n$ increase and allow the radius $w=w_n$ to change. Write
+$K_n=nw^2/h$. The loss below concerns the entire delivery.
+\begin{proposition}\label{prop:effective}
+If $K_n\to\infty$ and $m/K_n\to\theta\in[0,\infty]$, then
+\[
+ B_{n,m}(w)\longrightarrow\frac1{1+\theta}.
+ \quad\text{If }1\le m=o(K_n),\qquad
+ 1-B_{n,m}(w)\sim m/K_n .
+\]
+In particular for fixed $w>0$ and $m/n\to\lambda$ the limiting score is
+$1/(1+\lambda h/w^2)$. At $\theta=\infty$ the limit is zero, with the
+sharper equivalent $B_{n,m}\sim K_n/(m+1)$.
+\end{proposition}
+\begin{proof}
+Let $J$ be binomial with $n$ trials and probability $v$, and put $L=n-2J$.
+Use $c_j=\binom nj(L+1)/(n-j+1)$ in the formula of
+Theorem~\ref{thm:noisy}. Substituting $z=1-y/K_n$ gives
+\[
+ B_{n,m}=\mathbb E\left[
+ \frac{(L+1)^2}{(n-J+1)K_n}
+ \int_0^{K_n}(1-y/K_n)^m(1-y/(nw))^L\dd y\right],
+\]
+with the whole contribution set to zero for $L<0$. For $m=0$ the
+expression is one, by taking the trace in each block.
+On $0\le L<nw/2$ the prefactor is bounded and the probability is
+at most $\exp(-nw^2/8)$ by the binomial tail bound. Even after a factor
+$K_n$ this part tends to zero since the integral is at most $K_n$.
+
+On $L\ge nw/2$ the last power is bounded by $e^{-y/2}$.
+Here $L/(nw)\to1$ in probability by the variance bound
+$\operatorname{Var} L\le n$. The prefactor tends to one in probability
+and is bounded in second moment, since $\mathbb E(L-nw)^4=O(n^2)$
+by independence and centring. Thus for fixed $y$ the expected integrand
+including the prefactor tends to $e^{-(1+\theta)y}$ for $y>0$.
+Integrate by domination. For the second assertion subtract from $m=0$
+and replace the first power by
+$(K_n/m)[1-(1-y/K_n)^m]\le y$, which tends to $y$. The limiting
+integral is $\int_0^\infty ye^{-y}\dd y=1$.
+
+For $\theta=\infty$, multiply the formula by $(m+1)/K_n$.
+The first power now carries a probability density on $[0,K_n]$
+of mean $K_n/(m+2)$. The deficit of the second power from one is
+at most $Ly/(nw)$ for $L\ge0$. Its weighted expectation tends to zero
+by Cauchy--Schwarz, using the bounded second moments of both the
+prefactor and $L/(nw)$. The expected prefactor tends to one.
+\end{proof}
+
+\bpage{At the boundary of a vanishing signal}
+When the input radius is comparable to $1/\sqrt n$, the angular
+momentum itself has fluctuations comparable to its mean scale.
+Replacing it by its expected size can now change the answer.
+\begin{proposition}\label{prop:critical}
+Suppose $\sqrt n\,w_n\to c\in[0,\infty)$ and let $Y$ have a normal
+distribution of mean $c$ and variance one. Write $Y_+=\max\{Y,0\}$.
+For fixed $m$ the limiting score is
+\[
+ \lim_{n\to\infty} B_{n,m}(w_n)=
+ 2\mathbb E\left[Y_+^2\int_0^1 z^m e^{-2cY_+(1-z)}\dd z\right].
+\]
+For $m=m_n\to\infty$, $(m+1)B_{n,m}(w_n)\to2\mathbb E Y_+^2$.
+\end{proposition}
+\begin{proof}
+Retain the binomial variable and keep the original integration variable.
+With the same convention for $L<0$ we have
+\[
+ B_{n,m}=\mathbb E\left[
+   \frac{(L+1)^2}{n-J+1}
+   \int_0^1 z^m\left(1-\frac wh(1-z)\right)^L\dd z\right].
+\]
+Put $Y_n=L/\sqrt n$. Its characteristic function at $\xi$ is
+\[
+ \big[\cos(\xi/\sqrt n)+i w_n\sin(\xi/\sqrt n)\big]^n
+       \longrightarrow \exp(ic\xi-\xi^2/2).
+\]
+Thus $Y_n$ converges in distribution to $Y$.
+On bounded ranges of $Y_n$ the integrand with its prefactor converges
+uniformly to the indicated continuous function of $Y_n$ and $z$.
+Indeed $(n-J+1)/n\to1/2$ there, and expanding the logarithm gives
+the exponent $-2cY_n(1-z)+o(1)$ on the nonnegative side.
+The squared prefactor numerator after division by $n$ tends to zero
+at the joining point. Tails are uniformly negligible since the
+prefactor is at most $2(|Y_n|+1)^2$ and the fourth moments of $Y_n$
+are bounded. This proves the first limit. For growing $m$ integrate
+instead against the probability density $(m+1)z^m$. The factor after
+$z^m$ differs from one by at most $L(w/h)(1-z)$ for $L\ge0$.
+Its integrated deficit is at most $Lw/[h(m+2)]$, uniformly small on
+bounded ranges of $Y_n$. The same tail bound applies.
+\end{proof}
+At $c=0$ symmetry gives $2\mathbb E Y_+^2=1$. The limiting score
+for fixed $m$ equals that of an uninformed preparation.

@@ -1,0 +1,30 @@
+\bpage{How many specimens are owed?}
+\label{sec:copies}
+Retain the address rule. On a miss supply $U_n(x)$, on a hit supply the target $U_m(\bar x)$. The true label is the same across the batch. The target address is independent and may always be regenerated. Removing it cannot increase error. Hence it suffices to deliver the state. On a miss alone call the optimum $e$. We always have $e_p\le ae$.
+
+Put $H_j=\operatorname{Sym}^j(\mathbb C^d)$, $D_j=D_j(d)$, $t=n+m$, $P=\Pi_t$ on $H_n\otimes H_m$ and $r=D_n/D_t$. Here and below $d\ge2$, $n,m\ge1$.
+\begin{proposition}[The continuous family]\label{prop:haar}
+On the full sphere $e=1-r$ and $e_p=a(1-r)$. The same holds on a list supporting a weighted projective $t$-design.
+\end{proposition}
+\begin{proof}
+Write $u=\bar x$. On a miss the mean score against the target projector is $\tr(JP)/D_t\le D_n/D_t$ by the moment identity, restricting the input to $H_n$. The channel $J_0=rP$ has output partial trace $I_{H_n}$ by this identity. It measures $D_n U_n(z)\dd z$ and returns $U_m(\bar z)$. It scores $r$ on each input. The target ray is an eigenvector by unitary covariance under its stabiliser, or by the occupation calculation on page~\pageref{sec:examiner}. Hence the trace error equals $1-r$. Keep the hit intact for the upper bound. Any hit scores at most one for the converse.
+\end{proof}
+
+The fidelity benchmark for uniform inputs is established \cite[Section VII and Appendix A]{Yang}. We need its trace interpretation and dependence on the number returned. Only the balanced case $n=m$ automatically preserves the classical decision laws by transposition. The two-state trace distance is $\sqrt{1-|\langle x,y\rangle|^{2n}}$, by diagonalising the difference on its two-dimensional span. This detects unequal copy counts for a nonorthogonal distinct pair.
+
+\bpage{Two limits which ought to be kept apart}
+At fixed $d$, the ratio $r$ is the product of $(n+j)/(n+m+j)$ for $1\le j<d$. For $m$ fixed the error tends to zero. For $m=n$ it tends to
+\[
+                         a(1-2^{1-d}).
+\]
+The target has been allowed to grow with the evidence. For fixed finite lists the answer will instead approach zero even in this second experiment.
+
+There is a useful intermediate reference test. Write $\Delta_b(n)$ for the balanced device on all rays. If $D_n(l)\le b$ with $1\le l\le d$, then
+\[
+ a\left(1-\frac{D_n(l)}{D_{2n}(l)}\right)
+ \le\Delta_b(n)
+ \le a\min\left\{\frac{b-1}{b+1},\,1-\frac{D_n}{D_{2n}}\right\}.
+\]
+For the lower bound restrict the unknown rays to an $l$-dimensional subspace and teleport its symmetric power. A measurement on this subspace extends to the full space. Conversely, compression of the input space costs nothing on these states and the target support can be enforced by projection and replacement. The upper bounds follow respectively by probe simulation and by delivery.
+
+\fig{limits.pdf}{Balanced copies. Left, exact trace risk on all rays on a miss. Right, a fixed three-ray list. The ordinate on the right is the cycle expression proved below, not the exact risk. Its zeros are exact recurrences.}

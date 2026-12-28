@@ -1,0 +1,5 @@
+150 graphs; max absolute Gram error 1.2212787807550452e-15 max trace loss 0.0023819386548384093 max trace loss / z 0.025552224923826472
+35 dimension pairs tested for the score operator and all Bell corrections.
+Noisy qubits: 48 joint score, channel and trace checks passed
+n=40000, w=0.5: B(m=n/2)=0.400014, K(1-B(m=1))=0.999925, (m+1)B/K(m=n^2)=1.000092
+n=40000, sqrt(n)w=1: B(m=1)=0.741285 vs 0.741971, (m+1)B(m=n)=3.829772 vs 3.849320

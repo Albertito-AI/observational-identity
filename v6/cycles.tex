@@ -1,0 +1,162 @@
+\bpage{The two weakest overlaps on a circuit}
+\label{sec:cycles}
+Take a fixed list of $N$ distinct rays with unit representatives $x_i$. On a miss we receive $X_i=x_i^{\otimes n}$. On a hit we receive the desired $y_i=\bar x_i^{\otimes n}$. The notation for a vector here specifies its pure state. The number of copies on both sides is the same. The apparatus is asked once which route to take for the entire batch.
+
+Join $i$ and $j$ when $i\ne j$ and $\langle x_i,x_j\rangle\ne0$. Give the edge weight $w_{ij}=|\langle x_i,x_j\rangle|^n$. For a simple cycle $C$ let $\theta_C$ be the argument of the product of the original inner products around $C$, and $w_{(1)}(C),w_{(2)}(C)$ its two smallest weights, counting ties. Put
+\[
+ L_n=\max_C w_{(1)}(C)w_{(2)}(C)|\sin(n\theta_C)|.
+\]
+Empty maxima are zero. Neither the phases chosen for the vectors nor the orientation of a cycle affect this number.
+
+\begin{theorem}[Conversion on a finite list]\label{thm:cycle}
+Let $M$ be the number of edges and $a=1-p/q$. For every $n\ge1$,
+\[
+                \frac{a L_n}{17N^2}\le e_p\le a e .
+\]
+Here $e$ is the optimal worst trace distance on a miss alone. If $L_n=0$, then $e=0$. If $M>0$ and $\max w_{ij}\le1/(16M)$, then
+\[
+                     \boxed{e\le 64 M^2 L_n .}
+\]
+The lower bound also holds for $e$ with $a=1$. The smallness condition holds eventually for each fixed list. The constants can be bounded in terms of $N$ alone.
+\end{theorem}
+
+The error can oscillate, including exact zeros. A bound based on discriminating the rays first would miss this behaviour. In particular the strongest overlap on a triangle need not enter the asymptotic estimate at all.
+
+\bpage{When do the phases agree exactly?}
+Write $s_{ij}=\langle X_i,X_j\rangle$, $q_{ij}=\langle y_i,y_j\rangle$ with inner product linear in its second argument. We may change the phase of each $X_i$ independently. On each edge the ratio $r_{ij}=s_{ij}/q_{ij}$ has modulus one and its product around a cycle is $\exp(2in\theta_C)$. Reversing an edge conjugates its ratio.
+
+Choose a spanning tree in each component. Starting at its root, fix the phases of the $X_i$ to make every tree ratio one. If $L_n=0$, so is every cyclic phase defect. The unique cycle completed by each remaining edge now forces its ratio to be one. Both Gram matrices agree, including at zero entries. The map $X_i\mapsto y_i$ preserves the norm of every linear combination and hence defines an isometry on the span. It implements exact conversion.
+
+This use of Gram matrices and spanning trees has established precedents \cite[Theorem~2]{CJW}, \cite[Corollary~4.1]{CW}. We need quantitative control over all channels even when the cyclic ratios are only approximately one. Keeping hits unchanged and processing misses by an optimal channel gives $e_p\le ae$ by using a fixed set of $p$ addresses and reporting the requested label.
+
+\fig{cycle.pdf}{A realisable example with all overlaps of modulus $2/5$ and phase sum $\pi/3$. The three by three Gram matrix is strictly diagonally dominant. The bars show the phase factor alone. Exact conversion recurs at multiples of three.}
+
+\bpage{Can an error on a hit conceal a miss?}
+\begin{proof}[Proof of Theorem~\ref{thm:cycle}, lower bound]
+Consider any strategy with worst error $\epsilon$. Forget the returned label, which cannot increase trace distance. The actual miss probability $b\ge a$ is independent of $i$, since the address and random seed precede any specimen. Conditional on a miss or a hit, averaging over these data gives two channels, each independent of $i$. Dilate them to isometries $V,U$ by retaining their Kraus indices in orthogonal environments. The delivered state is the system marginal of the unit vector
+\[
+ Z_i=\sqrt b\,V X_i\ \oplus\ \sqrt{1-b}\,U y_i,\qquad
+ \langle Z_i,Z_j\rangle=q_{ij}(1-b+br_{ij})
+\]
+on edges. A branch of zero weight is omitted. This representation still holds after any rephasing of $X_i$. In the problem with misses only take $b=1$.
+
+Decompose $Z_i=y_i\otimes u_i+\xi_i$ with $\xi_i$ in the tensor product of $y_i^\perp$ and the environment. Testing the projector onto $y_i$ gives
+\[
+       1-\|u_i\|^2=\|\xi_i\|^2\le\epsilon,\qquad
+       \|(I\otimes\langle u_i|)\xi_i\|\le\epsilon.
+\]
+For the second bound the contracted vector is the off-diagonal column of the marginal relative to $y_i$. If nonzero, the Hermitian operator interchanging $y_i$ and the normalised column and vanishing on their orthogonal complement has norm one. Its expected difference from the target is twice the column norm.
+
+Put $d_{ij}=\|u_i-u_j\|$. In the two cross terms of $\langle Z_i,Z_j\rangle$ replace the environment vector beside each remainder by its own, at cost at most $\sqrt\epsilon\,d_{ij}$ per term. The two remainders together contribute at most $\epsilon$. Thus
+\begin{equation}\label{eq:cyclepair}
+ w_{ij}\left|1-b+br_{ij}-\langle u_i,u_j\rangle\right|
+ \le 3\epsilon+2\sqrt\epsilon\,d_{ij}.
+\end{equation}
+\end{proof}
+
+\bpage{Opening the cycle at its weakest edge}
+\begin{proof}[Proof continued]
+On an edge of weight $w$ with ratio one,
+$w d_{ij}^2\le 6\epsilon+4\sqrt\epsilon\,d_{ij}$ by taking real parts. Solving this quadratic and substituting back into \eqref{eq:cyclepair} gives
+\[
+  d_{ij}\le 6\sqrt\epsilon/w,\qquad
+  |1-\langle u_i,u_j\rangle|\le15\epsilon/w^2.
+\]
+Open an arbitrary cycle at one weakest edge $ij$ of weight $w$. Fix the phases anew to make all ratios on the remaining path one. Write the path as $i=i_0,\ldots,i_l=j$ with smallest weight $W=w_{(2)}(C)$. We have $w\le W$ and $d_{ij}\le6l\sqrt\epsilon/W$.
+
+The imaginary part of the overlap must also be controlled. For $v_h=u_{i_h}$ telescope
+\[
+ 1-\langle v_0,v_l\rangle
+ =1-\|v_0\|^2+
+ \sum_{h=0}^{l-1}
+  \big(\langle v_h,v_h-v_{h+1}\rangle+
+       \langle v_0-v_h,v_h-v_{h+1}\rangle\big).
+\]
+The two terms in the sum have magnitudes at most $16\epsilon/W^2$ and $36h\epsilon/W^2$ respectively. Thus
+\[
+ |1-\langle u_i,u_j\rangle|
+ \le [1+16l+18l(l-1)]\epsilon/W^2
+ \le 18l^2\epsilon/W^2.
+\]
+Return to the omitted edge. Its phase obeys $|1-r_{ij}|=2|\sin(n\theta_C)|$. By \eqref{eq:cyclepair},
+\[
+ 2b|\sin(n\theta_C)|
+ \le \frac{(18l^2+3+12l)\epsilon}{wW}
+ \le \frac{33l^2\epsilon}{wW}.
+\]
+Since $l<N$, taking the maximum proves the stated lower bound. No conditional error on the missed branch was inferred from the error of the mixture.
+\end{proof}
+
+\bpage{A forest for all the repairs at once}
+\begin{proof}[Proof of the upper bound, choosing the cuts]
+It remains to construct a single channel for all the edges. Assume $L_n>0$ and $\max w_{ij}\le 1/(16M)$. Choose a spanning tree of maximum total weight in each component and fix phases to give ratio one on the forest. For each edge $e=ij$, tree edges included, let $W_e$ be the least weight on the tree path between its endpoints, and put $H_e=|1-r_{ij}|/2$. Then
+\[
+    w_e\le W_e,\qquad
+    \lambda_n:=\max_e w_e W_e H_e\le L_n .
+\]
+Indeed otherwise a heavier edge could replace a lighter one on its path. A chord completes a cycle with two weakest weights $w_e,W_e$ and phase factor $H_e$. A tree edge has $H_e=0$.
+
+Conversely $L_n\le N\lambda_n$. In a cycle $C$, the defect of the product of the ratios is at most the sum of their defects. For each $e\in C$, remove a weakest edge of its tree path. Any path between its endpoints must cross this cut on an edge of weight at most $W_e$, by maximality of the tree. Apply this to $C$ with $e$ deleted. Thus $w_eW_e\ge w_{(1)}(C)w_{(2)}(C)$. Sum over the cycle. In particular $\lambda_n>0$.
+
+For each $e$ retain just such a cut, assigning vertices to its two sides by $\sigma_e(i)\in\{+,-\}$. Assign any other component entirely to one side. Set
+\[
+ h_e=\min\{1,\lambda_n/W_e^2\},\qquad
+ z=64M^2\lambda_n,\qquad \alpha=\sqrt{1-z}.
+\]
+We have $0<z\le1/4$ since $\lambda_n\le(\max w_{ij})^2$, and $z\le h_e$ since $W_e\le1/(16M)$. Each cut, even if repeated, will receive its own pair of orthogonal vectors.
+\end{proof}
+
+\bpage{How far apart the environments should be}
+\begin{proof}[Proof continued]
+Take mutually orthonormal environment vectors $f_0$, $f_{e,+}$, $f_{e,-}$ for all edges and additional private vectors $g_i$ for all vertices. Define the unit vectors
+\[
+ v_i=\sqrt{1-\frac1M\sum_e h_e}\,f_0
+          +\sum_e\sqrt{h_e/M}\, f_{e,\sigma_e(i)} .
+\]
+For an edge $e=ij$,
+\[
+ 0\le 1-\langle v_i,v_j\rangle
+   =\frac1M\sum_{f:\,\sigma_f(i)\ne\sigma_f(j)}h_f
+   \le h_e .
+\]
+Indeed the tree edge defining any separating cut lies on the path from $i$ to $j$. Its weight $W_f$ is at least $W_e$, so $h_f\le h_e$. The cut for $e$ itself separates $i,j$.
+
+The Gram matrix of the $y_i$ has smallest eigenvalue at least $1-M\max w_{ij}\ge15/16$ by its absolute row sums off the diagonal. Hence there are dual vectors $y^j$ in their span satisfying $\langle y^j,y_k\rangle=\delta_{jk}$ and $\|y^j\|^2\le2$, using the diagonal entries of the inverse Gram matrix.
+
+Orient each edge $e=ij$ from the smaller index to the larger. On its starting vertex alone add a correction with coefficient $c_{ij}$ determined by
+\[
+  \alpha\sqrt{h_e/M}\,\overline{c_{ij}}
+       =s_{ij}-(1-z)q_{ij}\langle v_i,v_j\rangle .
+\]
+The right side is bounded in modulus by $2w_eH_e+2w_eh_e$. In both ranges of $h_e$,
+\[
+ w_e H_e/\sqrt{h_e}\le\sqrt{\lambda_n},\qquad
+ w_e\sqrt{h_e}\le\sqrt{\lambda_n}.
+\]
+For $h_e<1$ use $w_e W_e H_e\le\lambda_n$ and $w_e\le W_e$. Otherwise $w_e\le W_e\le\sqrt{\lambda_n}$. Consequently $|c_{ij}|^2\le32M\lambda_n$.
+\end{proof}
+
+\bpage{An isometry with the required Gram matrix}
+\begin{proof}[Conclusion of the proof]
+Sum over edges starting at $i$ and choose $t_i\ge0$ by
+\[
+ t_i^2=z-\sum_{j:\,i\to j}|c_{ij}|^2\|y^j\|^2 .
+\]
+The sum is at most $64M^2\lambda_n=z$. Form
+\[
+ Z'_i=\alpha y_i\otimes v_i+
+ \sum_{j:\,i\to j} c_{ij}\,y^j\otimes f_{ij,\sigma_{ij}(j)}
+             + t_i y_i\otimes g_i .
+\]
+Here $ij$ in a subscript denotes the edge $e=ij$. The correction for $ij$ occupies the side of the cut opposite to $i$. Consequently all the environment directions in this expression are mutually orthogonal, and $\|Z'_i\|=1$.
+
+Compare two rows with $i<j$. Their corrections have disjoint environment indices. A correction in row $i$ has zero inner product with the main term in row $j$ unless its dual vector is $y^j$. No correction starting at $j$ ends at $i$. Thus a nonedge gives zero, while an edge gives
+\[
+ \langle Z'_i,Z'_j\rangle
+     =(1-z)q_{ij}\langle v_i,v_j\rangle
+       +\alpha\sqrt{h_{ij}/M}\,\overline{c_{ij}}=s_{ij}.
+\]
+The Gram identity makes $X_i\mapsto Z'_i$ an isometry on the input span. One can project onto this span and return a fixed state on the complement to obtain a channel on all inputs. Tracing out the environment leaves weight at least $1-z$ on the desired projector in a convex mixture, by orthogonality within each row. The trace distance is at most $z$ on every ray. This proves even $e\le64M^2\lambda_n$.
+\end{proof}
+
+\feature{For a fixed list the two weakest overlaps in each cycle govern the cost up to constants. Exactly which cycles matter can change with the number of copies.}
