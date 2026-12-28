@@ -1,0 +1,9 @@
+\subsection{The same target under a mean allowance}
+
+In the same class of terminating controllers the state count for any fixed $0<\eta<G(T)$ under the mean allowance is of order $h^{-1}$. The upper bound follows from Theorem~\ref{thm:meanseq}. For the lower bound one can even discard the mean allowance. For every such binary terminal decision,
+\[
+                             V\le\tanh((M-2)h).
+\]
+Indeed, discard unreachable states and write $Q$ for the transient transition matrix and $q$ for the column of one-step probabilities of absorption at the positive terminal. The vector of positive answer probabilities solves $(I-Q)f=q$. Expand Cramer's rule in the rows, choosing a single successor independently according to the transition law at each transient state. This is the harmonic tree formula \cite[eq.~(1.9)]{pitman}. A directed cycle contributes zero to both determinants since its rows sum to zero, also with the replaced column. Each acyclic choice contributes its product probability to the denominator by triangularity and the same weight times the deterministic hit indicator to the numerator.
+
+Thus the odds of the positive answer are the ratio of the sums of forest weights leading from the initial state to the two terminals. Each edge probability changes between hypotheses by a factor in $[e^{-2h},e^{2h}]$, by averaging the conditional reply laws. Therefore the two log odds differ by at most $4(M-2)h$. The largest difference of two logistic probabilities at that separation occurs at opposite log odds, giving the bound. If a terminal is unreachable the variation is zero.

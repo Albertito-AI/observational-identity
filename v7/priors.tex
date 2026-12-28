@@ -1,0 +1,88 @@
+\clearpage\section{When an observer already favours one answer}
+Under a fixed prior $\pi\in(0,1)$ for the positive sign, let $V_z$ be one
+minus twice the minimum probability of error. Put
+\[
+ z=\tfrac12\log((1-\pi)/\pi),\qquad
+ G_z(T)=1-\frac{F(T,z)}{\cosh z},\qquad
+ D_z(T)=\frac{e^{-T/2}\phi_T(z)}{\cosh z}.
+\]
+Use $N_h(T,z),H_h(T,z)$ for the two suprema of this score under the
+absolute ceiling. At $z=0$ we recover the previous quantities.
+
+\begin{theorem}[A change of regime for fixed schedules]\label{thm:prior}
+For fixed $T>0$ and real $z$, as $h\downarrow0$,
+\begin{align*}
+ N_h(T,z)&=G_z(T)+\tfrac16 D_z(T)\big(T+3-z^2/T\big)_+ h^2
+                       +O_{T,z}(h^3),\\
+ H_h(T,z)&=G_z(T)+\tfrac23 D_z(T)\phi_1(1)h^2\log(1/h)
+                       +O_{T,z}(h^2).
+\end{align*}
+In particular, past the fixed-schedule threshold $|z|=\sqrt{T(T+3)}$
+the term of order $h^2$ in the first line vanishes. The adaptive
+coefficient stays positive.
+\end{theorem}
+
+\begin{proof}[Fixed schedules, first step]\renewcommand{\qedsymbol}{}
+The smaller weighted likelihood, doubled, is $w e^{-|Y-z|}/\cosh z$.
+This explains the normal benchmark $G_z$, since the normal pair with
+means $\pm T$ and variance $T$ has densities $e^{\pm y-T/2}\phi_T(y)$.
+In the preceding Fourier proof replace $P$ by $P_z$, using $|Y-z|$
+in place of $|Y|$, and insert $\cos(uz)$ in the integral.
+The absolute remainders are unchanged, uniformly in $z$.
+The transform of the second moment now supplies
+$-\phi_T''(z)=(1/T-z^2/T^2)\phi_T(z)$. Thus
+\[
+ V_z=G_z(T)+\frac{C D_z(T)}{6T}(T+3-z^2/T)
+           -\frac{wP_z}{L\cosh z}+O_T(h^3).
+\]
+This gives the upper bound. For any fixed finite full schedule,
+$P_z\le c h\,\mathbb P_0(|Y-z|\le h)=O_T(h^2)$ by the normal approximation
+at $s=T$, uniformly in $z$. When the coefficient of $C$ is nonpositive,
+take a full schedule with maximum strength $h^2$. Its error relative to
+the normal benchmark is therefore $O_T(h^4)$.
+\end{proof}
+
+\clearpage\section{Placing the threshold between two sums}
+When the coefficient is positive, the case $z=0$ has been proved.
+For $z\ne0$ and positive coefficient let $n$ run through the odd integers from the first one at least
+$T/b(h)$ and set $a_n=b^{-1}(T/n)$. For real $n$ in a range of
+$O_{T,z}(1/h)$ consecutive values from this start, $a_n/h\to1$
+uniformly and
+\[
+ \frac{d}{dn}\frac{|z|}{a_n}
+ =\frac{|z|T}{n^2a_n^2 b'(a_n)}
+ \sim\frac{|z|h}{2T}.
+\]
+Choose the constant in the range large enough to traverse more than
+two units. Some odd $n$ therefore has $|z|/a_n$ within $O_{T,z}(h)$
+of an even integer. The sums $Y/a_n$ are odd, so
+$(a_n-|Y-z|)_+=O_{T,z}(h^2)$. This gives $P_z=O_{T,z}(h^3)$.
+Since $C=Th^2+O_{T,z}(h^3)$ the lower bound follows.
+
+\begin{proof}[Adaptive part of Theorem~\ref{thm:prior}]
+Translate $x$ to $x-z$ in the kernels and in the rule for choosing a
+strong reading. Divide the overlap by $\cosh z$. The concentration
+bounds were uniform over intervals, hence all remainder estimates
+persist. In the last normal product, set $U=T+h^2$, $r=U-s$ and
+let $Z$ be standard normal. Then
+\[
+ e^{-s/2}\mathbb E J_+(r,Z_s-z)
+ =\frac{e^{-U/2}\phi_U(z)}{r}
+   \mathbb E\left[\left(1+r-
+       \left(\sqrt{s/U}\,Z-z\sqrt r/U\right)^2\right)_+\right].
+\]
+The expectation is $2\phi_1(1)+O_{T,z}(\sqrt r)$ by the Lipschitz
+property of the positive part and finite normal moments. The remainder
+divided by $r$ is integrable. This proves the second line.
+\end{proof}
+
+\noindent\textbf{Uniformity over priors.}
+For any fixed finite full schedule, the entire closed convex set of
+attainable pairs of error probabilities using randomised decisions
+is within $O_T(h^2)$ of that for the normal pair in
+Hausdorff distance for the maximum norm. Indeed its supporting minima
+for nonnegative unit $\ell^1$ normals are Bayes errors. Negative normals
+follow by complementing answers, and mixed signs give the same minima
+by a constant answer. Separation from the other set plus a square gives
+the claim. This treats unequal strengths. For the homogeneous comparison
+and uniform smoothing see \cite[Theorem~3.7 and Appendix~E]{dong}.

@@ -1,0 +1,17 @@
+Quantum deliveries: 300 prefixes from explicit joint density matrices
+Eight symmetric subspace channel ranks reached the compulsory bound.
+60 checks of the product against the gamma ratio.
+Mean budget: 48 absorbing chains checked in both sign groups combined
+16 fourth-order limits at both signs of the correction verified within 1e-4 scaled error
+h, full-strength schedule TV, sign-rule TV, adaptive tree nodes after aggregation
+0.333333 0.545204016 0.545204016 243
+0.250000 0.526248550 0.526793095 9296
+0.200000 0.529883866 0.529429904 89961
+0.166667 0.523209541 0.524595137 595106
+At budget .5, Gaussian baseline and adaptive coefficient: 0.520499878 0.070879886
+Fixed schedules: 60 binomial comparisons at six budgets, even and odd.
+All |(V-G)/a^2 - limiting coefficient| < 3/n on the stated grid.
+T=1, n=65536: measured -0.08066, predicted -0.08066.
+T=1, n=65537: measured 0.16131, predicted 0.16131.
+160 acyclic controllers: variance, independent-traveller and derivative bounds checked
+15 pairs of absorbing chains: complete forest sums and variation bounds checked

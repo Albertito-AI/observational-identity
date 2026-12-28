@@ -1,0 +1,155 @@
+\section{What can a small reading buy?}\label{sec:twobudgets}
+
+Suppose that a laboratory is authorised to spend one unit on average. May it spend two on the most baffling half of its cases? The answer changes even the leading term of the best attainable accuracy. There is a smaller effect too. Under an absolute ceiling it matters \emph{where} in the record one uses the strongest permissible reading.
+
+Let $\theta\in\{-1,1\}$ be fixed. Before a reading the observer chooses $0\le a\le h$, using the past and fresh independent randomness. The reply $X$ and charge $b$ obey
+\[
+ {\mathbb P}_\theta(X=x\mid\text{past},a)
+   =\frac{\exp(\theta ax)}{2\cosh a}\quad (x=\pm1),
+ \qquad b(a)=a\tanh a .
+\]
+The instrument draws a fresh independent uniform after each setting is fixed. In particular the displayed law holds conditional on the controller's entire independent random tape and all earlier replies. Include that tape and the settings in the full record for upper bounds. Hiding any part can only lower variation. A fixed schedule can be taken deterministic, since any initial random choice may be revealed.
+
+Thus $aX$ is the increment of \emph{half} the log likelihood ratio, and $b$ is half the conditional relative entropy in either direction. This informational accounting assigns no cost to waiting or storage. An instrument with physical charge proportional to $b$ admits the same calculation after rescaling. No universal conversion into joules is presumed.
+
+Write $S=\sum_i b(a_i)$ and denote by $V$ total variation between the two record laws, with range $[0,1]$. For a decision alone use the variation between the two decision laws. With equal priors the optimal probability of a correct answer is $(1+V)/2$. Independent randomisers may be included in the record. Stopping is equivalent to taking subsequent readings at $a=0$ and ignoring their fair signs.
+
+\begin{theorem}[Mean expenditure and exact memory]\label{thm:meanseq}
+Fix $T,h>0$. Under $\mathbb E_+ S\le T$ and $\mathbb E_- S\le T$ the largest variation, even allowing countable records, is
+\[
+ v(T)=\tanh A,\qquad A\tanh A=T.
+\]
+Among time-homogeneous finite controllers with a fixed initial state, fresh randomisation, no external memory or clock, and almost sure termination under both signs, the least number of states attaining this value with a binary decision is
+\[
+                       2\lceil A/h\rceil+1 ,
+\]
+counting the two absorbing answers. Each transition uses at most one reading.
+\end{theorem}
+
+\begin{proof}
+On a finite prefix with laws $P,Q$, put $M=(P+Q)/2$ and $z=(dP-dQ)/(dP+dQ)$. Then $V=\mathbb E_M|z|$. By the chain rule,
+\[
+  \mathbb E_M[z\,\operatorname{arctanh}z]
+ =\frac{D(P\Vert Q)+D(Q\Vert P)}4
+ =\frac{\mathbb E_+S_n+\mathbb E_-S_n}2\le T,
+\]
+where $S_n$ is expenditure to date. Convexity gives $V\operatorname{arctanh} V\le T$, the sharp symmetric divergence inequality \cite{sason}. On the full record $z_n$ is the conditional expectation of the final $z$ under the mixture. Martingale convergence and Fatou's lemma give the same inequality there, with the integrand infinite at $|z|=1$.
+
+Set $m=\lceil A/h\rceil$ and use the constant reading $a=A/m$. Add the replies until their sum first hits $m$ or $-m$. Under either sign a run of $2m$ positive replies suffices to finish from any initial position, giving a geometric tail in blocks. The stopped likelihood ratio is $\exp(\pm 2A)$ according to the exit sign. Hence $|z|=\tanh A$ and the sign alone attains this variation. By reflection the two expected costs agree. Under the positive hypothesis the expected final half log likelihood is $A\tanh A$, equal to expected cost by summing the conditional means up to exit. This is a lattice version of the sequential probability ratio test \cite{wald}.
+
+Conversely, if the decision is optimal, strict convexity forces $|z|=\tanh A$ almost surely on the full stopped record. Equality of decision and record variation forces the sign of $z$ to be determined by the answer. After relabelling, the final half log likelihood is exactly $A$ or $-A$ according to the answer.
+
+Consider a reachable state under the positive hypothesis. From that state the future sum of increments and the answer have a joint law independent of the prior history. The past sum equals the signed terminal value minus the future sum. It is therefore constant almost surely conditional on that state, also across different arrival times. This argument uses independence of the future randomisers and counts any persistent random seed as memory. Each state has a definite level. Paths from $0$ to both $A$ and $-A$ occur, and adjacent levels along a path differ by at most $h$. The distinct levels in increasing order must therefore span each side of zero with gaps at most $h$. This requires at least $2m+1$ states.
+\end{proof}
+
+\section{An absolute limit changes the machine}
+
+Under $S\le T$ almost surely, a time-homogeneous controller as above with $M$ states has
+\[
+              V\le v\big(\min\{T,(M-2)b(h)\}\big),
+              \qquad v(0)=0 .
+\]
+Indeed, draw an edge for each transition of positive probability. Any reachable cycle containing a transition with positive probability of a positive charge can repeat arbitrarily many times, each time charging at least some fixed $\eta>0$ on that edge, with positive probability for each finite repetition count. This contradicts the ceiling. A paid transition must therefore leave its strongly connected component. At most $M-2$ such departures are possible before absorption. Apply Theorem~\ref{thm:meanseq}.
+
+As $h$ decreases, $O(1/h)$ states suffice under the mean rule. Even $o(1/h^2)$ states give vanishing advantage under the absolute rule. A visible clock would change the state count. The long-run finite-memory testing problem in \cite{bergmemory} imposes different conditions.
+
+To see what the ceiling alone costs, remove the memory restriction. Write $H_h(T)$ for the supremum of $V$ over adaptive rules with $S\le T$ almost surely and $N_h(T)$ for the supremum over schedules fixed in advance. Let $\phi_t$ be the centred normal density of variance $t$, $\Phi$ the standard normal distribution function and $G(T)=2\Phi(\sqrt T)-1$.
+
+\begin{theorem}[The advantage of choosing when to read strongly]\label{thm:seqhard}
+For fixed $T>0$ as $h\downarrow0$,
+\begin{align*}
+ N_h(T)&=G(T)+O_T(h^2),\\
+ H_h(T)&=G(T)+c(T)h^2\log(1/h)+O_T(h^2),\\
+ c(T)&=\tfrac23 e^{-T/2}\phi_T(0)\phi_1(1).
+\end{align*}
+Moreover $G(T)<v(T)$.
+\end{theorem}
+
+The last inequality follows by applying strict convexity in the preceding proof to the normal pair of means $\pm T$ and common variance $T$. Their relative entropies are $2T$ and their likelihood ratio has continuously varying magnitude. Adaptive Gaussian approximation has precedents, including \cite[Theorem~4.1]{tran}. The question here concerns the first term which distinguishes the two schedules.
+
+\section{A calculation at the crossing of the two laws}
+
+For the upper bound it suffices to consider bounded finite trees spending exactly $T$. Truncate at an arbitrary depth, then fill any remaining budget with steps of size $h$ and at most one smaller step, since $b$ is continuous and strictly increasing. Retaining the original prefix cannot reduce its variation. Variation on countable records is the limit of the prefix variations by the mixture argument above. Randomisation can be conditioned upon, since the ceiling holds almost surely. For fixed schedules the filling can itself be fixed in advance.
+
+Use independent fair signs as reference law, writing $\mathbb E_0$ for its expectation. At a node put $x=\sum a_i X_i$, $s=\sum b(a_i)$ and $w=\prod_i(\cosh a_i)^{-1}$ over completed readings. The two likelihoods are $we^{\pm x}$. At the end
+\[
+                   1-V=\mathbb E_0[w e^{-|x|}] .
+\]
+For $r>0$ introduce
+\[
+ K(r,x)=e^{-r/2}\phi_r(x),\qquad
+ F(r,x)=\int_{\mathbb R}K(r,x-y)e^{-|y|}\,dy,\qquad
+ J=K-K_{xx}.
+\]
+Since $(\partial_{xx}-1)e^{-|x|}=-2\delta_0$ in distributions,
+\[
+ F_r=-K,\qquad F_{xx}-F=-2K,\qquad
+ J(r,x)=(1+1/r-x^2/r^2)K(r,x).
+\]
+In particular $F(0,x)=e^{-|x|}$ by continuity and $F(T,0)=1-G(T)$ by completing the square.
+
+The one-step improvement in predicted overlap, with time $r$ left \emph{after} the step, satisfies
+\begin{align}
+ F(r+b(a),x)-\frac{F(r,x+a)+F(r,x-a)}{2\cosh a}
+   &=\frac{a^4}6 J(r,x)+R,\label{eq:seqlocal}\\
+ |R|&\le C_T a^6 r^{-5/2} e^{-c x^2/r}.\nonumber
+\end{align}
+Here $0\le a\le h\le1$, $h^2\le r\le T+1$, and $c>0$ can decrease from line to line. To verify the coefficient, solve $F_{xx}-F=-2K$ in space. The quotient on the left is $F(r,x)$ minus
+\[
+ \frac{1}{\cosh a}\int_0^a\sinh(a-y)\{K(r,x+y)+K(r,x-y)\}\,dy .
+\]
+Taylor expansion of this integral gives
+$(a^2-5a^4/12)K+(a^4/12)K_{xx}$ up to the stated error. The time increment contributes $-bK-b^2 K_r/2$ to the same accuracy. Using $b=a^2-a^4/3+O(a^6)$ and $2K_r=K_{xx}-K$ yields \eqref{eq:seqlocal}. Indeed, up to four space derivatives or two time derivatives of $K$ are bounded by $C_T r^{-5/2}e^{-c x^2/r}$ throughout these expansions since $|y|\le\sqrt r$ and $r+b\le2r$.
+
+\section{Why an observer cannot concentrate all readings at the crossing}
+
+Parametrise a realised tree by charge spent, assigning each positive step its interval $[s_i,s_i+b_i)$ with $b_i=b(a_i)$. Let $x_s$ be the value just before the step containing $s$ and $a_s$ its chosen size. Write $x_T$ for the final value. Uniformly for $T/2\le s\le T$,
+\begin{equation}\label{eq:seqBE}
+ \sup_y\left|\mathbb P_0(x_s\le y)-\Phi(y/\sqrt{s})\right|\le C_T h.
+\end{equation}
+Indeed the increments $a_iX_i$ retained if $s_i+b_i\le s$ are predictably selected martingale differences with zero conditional third moments under the fair law. Their sum of conditional variances is $s+O_T(h^2)$, since the undershoot in cost is at most $h^2$ and $a^2=b(a)(1+O(h^2))$. Divide by $\sqrt s$. The conditional fourth moments are bounded by $(h^2/s)$ times the respective conditional second moments. Theorem~1 of \cite{wumsf} with $\rho=1$ and both small parameters $O_T(h)$ proves \eqref{eq:seqBE} for sufficiently small $h$, independently of tree depth. In particular for $r\ge h^2$,
+\[
+                    \mathbb E_0 e^{-c x_s^2/r}\le C_T\sqrt r .
+\]
+This follows by integrating the probabilities of centred intervals. The same bound holds for $s<T/2$ when $r\ge T/2$, by enlarging the constant.
+
+Put $r_s=T+h^2-s$ and keep the extra $h^2$ until the calculation is over. At the root this changes $F(T,0)$ by $O_T(h^2)$. At the leaves the change is bounded in expectation by
+\[
+ \mathbb E_0\int_0^{h^2} K(t,x_T)\,dt
+ \le C h\,\mathbb E_0 e^{-x_T^2/(2h^2)}=O_T(h^2).
+\]
+Telescope \eqref{eq:seqlocal} with weights $w$ just before each step. Each child weight is the parent weight divided by $\cosh a$. The resulting expression is
+\begin{equation}\label{eq:seqmain}
+ V-G(T)=\frac16\int_0^T e^{-s/2}
+                \mathbb E_0[a_s^2 J(r_s,x_s)]\,ds+O_T(h^2).
+\end{equation}
+
+Here are the uniform error details. Within each step $r_s$ lies between the end value $r$ and $2r$, so the expected sum of absolute remainders is bounded by
+\[
+ C_T h^4\int_0^T r_s^{-5/2}\mathbb E_0 e^{-c x_s^2/r_s}\,ds
+ \le C_T h^4\int_0^T r_s^{-2}\,ds=O_T(h^2),
+\]
+using $a_i^6\le C h^4 b_i$. The derivative $|J_r|$ has the same kernel bound $C_T r^{-5/2}e^{-c x^2/r}$. Hence replacing the end time by $r_s$ costs the same order. Finally $a_i^4/b_i=a_i^2(1+O(h^2))$ and $w=e^{-s/2}(1+O_T(h^2))$, since $\log\cosh a=b(a)/2+O(a^4)$. The absolute integral with $a_s^2$ replaced by $h^2$ is $O_T(h^2\log(1/h))$, by $|J|\le C_T r^{-3/2}e^{-c x^2/r}$. This justifies both replacements.
+
+\section{The sign of the correction}
+
+In \eqref{eq:seqmain} replace $a_s^2 J$ by $h^2 J_+$ for an upper bound, with $J_+=\max(J,0)$. This bound is attainable to $O_T(h^2)$. At charge $s_i$ use $h$ when
+\[
+                |x_{s_i}|<\sqrt{r_{s_i}(1+r_{s_i})}
+\]
+and $h^2$ otherwise, reducing the final step to fit. This tree is finite. Away from the final step the rule maximises the leading expression at the start of each interval up to $h^4|J|$. The cost of using that sign throughout the interval is $O_T(h^2)$ in total, by the preceding derivative estimate and $|u_+-v_+|\le|u-v|$. A final shortened step can lose at most the contribution over $T-h^2\le s\le T$, bounded by $C_T h^2\int_{T-h^2}^T r_s^{-1}ds=O_T(h^2)$ for small $h$.
+
+For $s\ge T/2$ replacing $x_s$ by a normal variable $Z_s$ of variance $s$ and mean zero changes $\mathbb E_0 J_+(r_s,x_s)$ by $O_T(h r_s^{-3/2})$, using \eqref{eq:seqBE} and integration by parts, since $\int|\partial_x J|\,dx\le C_T r_s^{-3/2}$. After multiplication by $h^2$ and integration this costs $O_T(h^2)$. Earlier times contribute $O_T(h^2)$ without approximation. The same estimates hold for signed $J$.
+
+Write $r=r_s$ and $U=T+h^2$. Multiplying the two normal densities gives, with $Z$ standard normal,
+\[
+ e^{-s/2}\mathbb E J_+(r,Z_s)
+ =\frac{e^{-U/2}\phi_U(0)}{r}\,
+       \mathbb E[(1+r-(s/U)Z^2)_+] .
+\]
+Since $1-s/U=r/U$, the last expectation equals
+$\mathbb E[(1-Z^2)_+]+O_T(r)=2\phi_1(1)+O_T(r)$ by integration. Integrating $1/r$ contributes $2\log(1/h)+O_T(1)$. This proves the coefficient in Theorem~\ref{thm:seqhard}.
+
+For fixed schedules $a_s^2$ comes outside the expectation. With signed $J$ the last expectation becomes $1+r-s/U=r(1+1/U)$. The singularity cancels. Thus all full fixed schedules achieve $G(T)+O_T(h^2)$, which also gives the asserted supremum by filling. \hfill$\square$
+
+The distinction is small but diagnostic. The adaptive observer avoids the negative part of a fourth-order correction. Merely decreasing the strength of every reading cannot reproduce that selection.

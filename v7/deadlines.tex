@@ -1,0 +1,120 @@
+\bpage{A debt falling due tonight}\label{sec:debt}
+Let $d\ge2$. A source can supply any one pure ray of $\mathbb C^d$, always the same unknown ray. At date $j$ a machine receives $a_j$ fresh copies of $\psi$ and must release $b_j$ copies in the orientation $\bar\psi$ before the next input arrives. Conjugation is in a fixed known basis. A source knowing the label could prepare either orientation. The machine gets only the specimens. Neither tomography records nor a classical description of the ray arrive with them.
+
+Both counts are nonnegative integers. The schedule is deterministic. There is no recall and no message from the examiner. Each operation can be any completely positive trace preserving map on the available registers. It may keep a quantum memory. The examiner can keep all the deliveries. The test used in the proof knows the target ray, as is allowed when measuring distance separately at each parameter. It makes no suggestion that a recipient ignorant of the ray can certify it from a single run.
+
+Write $A_j=\sum_{i\le j}a_i$, $B_j=\sum_{i\le j}b_i$ and
+\[
+ t_j=A_j+B_j,\qquad r_j=A_j+B_{j-1},\qquad
+ D_s=\binom{s+d-1}{d-1},\quad D_0=1 .
+\]
+Use $t_0=B_0=0$. Write $\Pi_s$ for orthogonal projection onto the symmetric tensors $S_s$ of degree $s$. Counting occupation numbers gives dimension $D_s$. Put $P_u=|u\rangle\langle u|$. For the first $j$ releases let $\rho_j(\psi)$ be the joint output and define
+\[
+ p_j(\psi)=\tr[\rho_j(\psi)P_{\bar\psi}^{\otimes B_j}],
+ \qquad e_j(\psi)=\tfrac12\|\rho_j(\psi)-P_{\bar\psi}^{\otimes B_j}\|_1.
+\]
+Thus $p_j$ is the probability that \emph{all} the deliveries pass, including those due long ago. A one-particle score cannot be substituted here. By the two-outcome test of the target, $e_j\ge1-p_j$.
+
+\bpage{The product imposed by the calendar}
+\begin{theorem}[Delivery at successive dates]\label{thm:calendar}
+With unrestricted finite memory at every finite date, put
+\[
+                    s_j=\prod_{i=1}^j\frac{D_{r_i}}{D_{t_i}}.
+\]
+The maximum of $\int p_j\,d\mu$ over machines is $s_j$ for normalised invariant measure $\mu$ on the rays. So is the maximum of $\inf_\psi p_j(\psi)$. The minimum of $\sup_\psi e_j(\psi)$ is $1-s_j$. A single rule, using only the counts already announced, attains all three values for every prefix and every ray.
+\end{theorem}
+
+The single-date ratio is established work. Yang, Chiribella and Adesso give the conjugation benchmark \cite{yang}. Brzi\'c and coauthors exhibit the common isometry for transposition and cloning \cite[eq.~(11)]{clone}. We shall need precisely that isometry. The question is whether a succession of such operations remains optimal against a machine having a coherent memory of all preceding dates. The memory changes the numerators as well as the denominators.
+
+\lead{An elementary integration rule}
+For $z$ uniform on the unit sphere,
+\[
+           \int P_z^{\otimes s}\,d\mu(z)=\Pi_s/D_s.
+\]
+Indeed take independent standard complex Gaussian coordinates. The angular and radial parts are independent. A monomial and its conjugate of different multi-indices integrate to zero by phase symmetry. At equal index $\alpha$ the Gaussian moment is $\prod\alpha_i!$, and the radial moment is $(s+d-1)!/(d-1)!$ by elementary integration. In the normalised occupation basis the extra factor $s!/\prod\alpha_i!$ makes every diagonal entry $1/D_s$. In particular
+\[
+       \tr_b\Pi_{r+b}=(D_{r+b}/D_r)\Pi_r .
+\]
+These formulae apply also when one of the factors is the scalar space.
+
+\bpage{An upper bound with every earlier output still present}
+\begin{proof}[Proof of Theorem~\ref{thm:calendar}, first part]\renewcommand{\qedsymbol}{}
+For a channel $\mathcal N$ use its unnormalised matrix
+\[
+     R=\sum_{x,y}|x\rangle\langle y|\otimes\mathcal N(|x\rangle\langle y|).
+\]
+Positivity follows by applying the channel to one half of an unnormalised maximally entangled vector. The score against input $P$ and output effect $F$ is $\tr[R(P^t\otimes F)]$. Use the whole input space, allowing arbitrary extensions on unused subspaces.
+
+Let $R_j$ be the matrix for all inputs and releases to date, with final memory traced out. Causality gives, up to a permutation of tensor factors,
+\[
+            \tr_{\mathrm{last\ output}}R_j
+              =R_{j-1}\otimes I_{a_j},\qquad R_0=1,
+\]
+where $I_a$ denotes the identity on $a$ copies. This follows from trace preservation of the last operation even when the earlier output is entangled with the memory. It is the necessary part of the network conditions in \cite[Theorem~5]{comb}.
+
+Input transposition places every factor of the score in the \emph{same} orientation. Hence if $u_j=\int p_j\,d\mu$, then
+\begin{align*}
+ D_{t_j} u_j
+ &=\tr(R_j\Pi_{t_j})\\
+ &\le \tr[R_j(\Pi_{r_j}\otimes I_{b_j})]\\
+ &=\tr[(R_{j-1}\otimes I_{a_j})\Pi_{r_j}]
+   =D_{r_j} u_{j-1}.
+\end{align*}
+The inequality is inclusion of two subspaces. The final equality integrates coherent powers again. Iteration bounds the average. Taking an infimum instead of an average cannot improve it. This argument makes no product assumption on the outputs.
+\end{proof}
+
+\bpage{The specimen left behind by a successful test}
+\begin{proof}[Conclusion of the proof]
+Store a system in $S_{t_{j-1}}$. Append the new specimens and project onto $S_r$ with $r=r_j$. On the orthogonal outcome replace the register by the maximally mixed state on $S_r$. This is a channel. For $b=b_j$, use
+\[
+ W_{r,b}u=\sqrt{\frac{D_r}{D_{r+b}}}
+ \sum_{z}\Pi_{r+b}(u\otimes |z\rangle)\otimes |z\rangle ,
+\]
+where $z$ ranges over the computational strings of length $b$. Keep the first register and release the second. The partial trace identity gives $W^*W=I$ on $S_r$. Moreover
+\[
+ (I\otimes\langle\bar\psi|^{\otimes b})W_{r,b}\psi^{\otimes r}
+       =\sqrt{D_r/D_{r+b}}\,\psi^{\otimes(r+b)} .
+\]
+One may contract earlier released registers immediately in the calculation, since no subsequent map acts on them. Conditioned mathematically on all earlier passes, the retained state is exactly the next required power. The incoming projection therefore succeeds with probability one on that branch. The product formula follows. The machine never needs the examiner's outcomes.
+
+The initial projection and replacement commute with rotations. The sum of the paired strings is invariant under $U^{\otimes b}\otimes\bar U^{\otimes b}$, and the symmetric projection commutes with common rotations. Hence the joint output at $\psi$ is invariant under the conjugate stabiliser of $\psi$. Rotate its orthogonal complement by a common phase. The invariant vector space for all such phases on the outputs is exactly the target line. The target is therefore an eigenvector with eigenvalue $s_j$. Positivity on its complement gives $e_j=1-s_j$, attaining the lower bound.
+\end{proof}
+
+This is conditional reasoning about a joint probability, with no physical selection of successful runs. On an unconditional branch the retained register generally contains an imperfect copy.
+
+\bpage{What happens when the deliveries never cease?}\label{sec:tail}
+The all-pass events are nested for a fixed ray. For the infinite test the probability of success is their limiting probability. For the full output use the operational distance on finite blocks, taking the supremum over all blocks. Approximation by local observables gives the same norm distance on the norm completion of the union of the observable algebras. The all-pass event belongs to the classical law of the successive outcomes. The nested target projections need not converge in operator norm. In fact when a new nonempty delivery is included, the difference from the earlier projection extended by identity has norm one.
+
+\begin{corollary}[The summability test]\label{thm:sum}
+The optimal worst-ray all-pass probability on the infinite schedule is $s_\infty=\lim_j s_j$. The least uniform distance is $1-s_\infty$. Further,
+\[
+ s_\infty>0\quad\Longleftrightarrow\quad
+                 \sum_{j\ge1}\frac{b_j}{1+t_j}<\infty .
+\]
+\end{corollary}
+\begin{proof}
+Every strategy is bounded by the finite-prefix optima. The preceding single strategy attains them simultaneously. Write
+\[
+ -\log s_j=\sum_{i\le j}\sum_{k=1}^{d-1}
+       -\log\left(1-\frac{b_i}{t_i+k}\right).
+\]
+The term $k=1$ is at least $b_i/(1+t_i)$, so divergence forces the product to vanish. If that series converges its summands are eventually below $1/2$, and $-\log(1-x)\le2x$ there.
+\end{proof}
+
+For $b_j=1$ and $A_j=\lceil j(\log(j+1))^\gamma\rceil$, $\gamma\ge0$, the threshold is $\gamma>1$. For $0<\gamma\le1$ the optimal error if everything can wait until date $j$ tends to zero, while a machine meeting every earlier deadline has error tending to one. The growing collection of input states is identical in those two comparisons.
+
+If $s_\infty=0$, every fixed strategy has limiting success zero for almost every ray by bounded convergence of the average. There need not be failure on every ray. A machine may devote itself to one known direction.
+
+\bpage{A comparison at equal copy counts}\label{sec:regular}
+Take $a_i=b_i=1$ and put $\nu=d-1$. The factor at date $i$ telescopes in the occupation index, leaving
+\[
+ s_n=\prod_{i=1}^n\frac{2i}{2i+\nu}
+     =\frac{\Gamma(1+\nu/2)\Gamma(n+1)}{\Gamma(n+1+\nu/2)}
+     \sim\Gamma(1+\nu/2)n^{-\nu/2}.
+\]
+By contrast one final delivery has probability $D_n/D_{2n}\to2^{-\nu}$. For a qubit the first two immediate deliveries have success $8/15$, against $3/5$ when pooled.
+\fig{calendar.pdf}{The same qubit source under three rules. The middle curve uses memory growing with the date. The lower curve permits no persistent register. All scores test the complete output.}
+
+For fixed counts, moving an input earlier across a positive release strictly improves the product. Indeed $D_r/D_{r+b}=\prod_{k=1}^{d-1}(r+k)/(r+b+k)$ increases strictly in $r$ for $b>0$. Moving an input across a whole interval changes precisely the factors in that interval. Splitting an output when there is no intervening input changes nothing.
+
+The preceding paper \cite{vi} studied a device that sometimes follows the right route. Here the schedule describes an experiment entirely on the wrong route. If a separate, independent readable flag grants a perfect stream with probability $1-\lambda$, the two block errors average to $\lambda(1-s_n)$ when the flag is preserved. Routings chosen anew at each date are a different problem.

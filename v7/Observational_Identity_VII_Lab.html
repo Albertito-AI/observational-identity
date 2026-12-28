@@ -1,0 +1,38 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>What does a deadline cost?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152d42;background:#f5f4f0;font:17px/1.55 Georgia,serif}
+main{margin:0 auto;max-width:940px;padding:clamp(15px,4vw,48px)}header,small,label,strong,button,output,footer{font-family:system-ui,sans-serif}
+header,footer{color:var(--a);font-size:13px;font-weight:660;letter-spacing:.09em}header{border-bottom:1px solid #ccd3d3;padding-bottom:16px}h1{font-size:clamp(32px,5vw,48px);line-height:1.13;margin:24px 0 10px}p{margin:10px 0 18px}section{padding:clamp(14px,3vw,25px);background:white;border-radius:12px}
+.controls,.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}label,output{font-weight:640;font-size:14px}output{float:right;color:var(--a)}input{display:block;accent-color:var(--a);width:100%;margin:13px 0 8px}
+svg{display:block;margin:12px auto;width:100%;max-width:680px}svg text{font:16px system-ui;fill:#152d42}strong{font-size:24px;color:var(--a);display:block}
+button{background:var(--a);color:white;border:0;font-weight:620;padding:11px 16px;border-radius:5px;cursor:pointer}
+small{display:block;font-size:14px}footer{letter-spacing:0;margin-top:18px}a{color:inherit}button:focus-visible{outline:3px solid #d48c48;outline-offset:2px}
+@media(max-width:580px){.controls,.grid{grid-template-columns:1fr} body{font-size:16px}svg text{font-size:20px}}
+</style>
+<body style="--a:#274f88"><main><header>ATLAS OPEN MATHEMATICS &nbsp; / &nbsp; OBSERVATIONAL IDENTITY VII</header><h1>What does a deadline cost?</h1><p>The source sends copies of the same unknown pure state. The machine owes one conjugate copy per date. Compare daily delivery, grouped deliveries and a final release. The examiner tests every promised copy together.</p>
+<section><div class="controls"><label>Specimen dimension<output id="a0v"></output><input type="range" id="a0" min="2" max="8" step="1" value="2"></label><label>Number of dates<output id="a1v"></output><input type="range" id="a1" min="2" max="80" step="1" value="12"></label><label>Inputs per date<output id="a2v"></output><input type="range" id="a2" min="1" max="12" step="1" value="1"></label><label>Release interval in dates<output id="a3v"></output><input type="range" id="a3" min="1" max="16" step="1" value="4"></label></div><svg id="plot" viewBox="0 0 520 226" role="img" aria-label="Optimal joint success probability versus elapsed dates for three release schedules."></svg>
+<div class="grid" aria-live="polite"><div><small>Pass every grouped delivery</small><strong id="left"></strong></div><div><small>Pass when everything waits</small><strong id="right"></strong></div></div><p id="note"></p>
+<button id="reset">Restore example</button></section><p>At every plotted date, clear all debts still outstanding. Thus a point between scheduled releases describes what would happen if the experiment ended there. The machine may retain a growing quantum memory. The target test presumes that the examiner knows the ray.</p>
+<footer>Albert Tan Sin Hon · 28 December 2026 · <a href="https://github.com/Albertito-AI/observational-identity/tree/main/v7">Source and paper</a> · CC BY 4.0 / MIT</footer></main>
+<script>
+const el=id=>document.getElementById(id), txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>', rect=(x,y,w,h,col)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+col+'"/>'
+const controls=[...document.querySelectorAll('input')];
+const run=()=>{let args=controls.map(a=>{el(a.id+'v').textContent=a.value;return Number(a.value)});update(...args)}
+controls.forEach(c=>c.oninput=run);el('reset').onclick=()=>{controls.forEach(c=>c.value=c.defaultValue);run()}
+
+function update(d,n,a,g){
+ function ratio(r,b){let x=1;for(let k=1;k<d;k++)x*=(r+k)/(r+k+b);return x}
+ function p(t,g){let s=1,last=0;while(last<t){let j=Math.min(t,last+g);s*=ratio(j*a+last,j-last);last=j;}return s}
+ const percent=v=>(100*v).toPrecision(4)+'%';
+ let H='';for(let y of [0,.5,1])H+=txt(4,185-135*y,(100*y)+'%')+rect(69,180-135*y,425,.9,'#cadae2');
+ function draw(g,col,dash){let q=[];for(let t=0;t<=n;t++)q.push((69+t*425/n)+','+(180-135*p(t,g)));return '<polyline fill="none" stroke-width="3.3" stroke="'+col+'" stroke-dasharray="'+dash+'" points="'+q.join(' ')+'"/>'}
+ H+=draw(n,'#00635c','')+draw(1,'#b9472b','')+draw(g,'#274f88','6 3');
+ H+=txt(64,207,'0')+txt(234,207,'Dates')+txt(474,207,n);
+ for(let [x,c,t] of [[20,'#00635c','Final'],[175,'#274f88','Grouped'],[375,'#b9472b','Daily']])H+=rect(x,9,25,5,c)+txt(x+32,17,t);
+ el('plot').innerHTML=H;el('left').textContent=percent(p(n,g));el('right').textContent=percent(p(n,n));
+ el('note').textContent='Daily success is '+percent(p(n,1))+'. For '+(n*a)+' original copies and '+n+' deliveries, grouping releases into '+Math.ceil(n/g)+' batches yields worst-case trace distance '+(1-p(n,g)).toPrecision(5)+'. '+(g>=n||g===1?'Two curves coincide at this setting.':'');
+}
+
+run()
+</script></body></html>

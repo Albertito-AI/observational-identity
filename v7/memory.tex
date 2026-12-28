@@ -1,0 +1,95 @@
+\bpage{Can the memory be compressed?}\label{sec:compress}
+At the end of date $j$, the rule above stores $D_{t_j}$ dimensions. Count all registers carried across a cut, including classical information, and permit arbitrary local workspace discarded at that date. A predetermined schedule of operations can depend on time. It cannot read an external diary. Any surviving correlation with a private randomiser costs memory.
+
+\begin{theorem}[A compulsory register]\label{thm:cut}
+Suppose the next date after a given cut supplies no more inputs and calls for $b\ge t=t_j$ outputs. A machine attaining the optimal worst-ray pass probability through that next date needs at least $D_t$ dimensions across the cut. This is sharp. In particular it is the exact requirement for a machine which must remain optimal for any unannounced continuation.
+\end{theorem}
+\begin{proof}
+Retain the memory in the matrix of the prefix and compress its nonmemory factors to $S_t$. This defines the positive matrix of a completely positive map $F$ from $S_t$ to the memory. Indeed a sum of positive rank-one matrices gives a Kraus representation by reshaping each vector. The unnormalised memory after successful tests is $F(P_\psi^{\otimes t})$ by the input transpose rule applied to all the contracted factors.
+
+Compose with the next operation, discarding its memory. Write $R$ for the matrix of this composite. It has trace $D_t u_j$ because the last operation preserves trace. Its integrated success equals $\tr(\Pi_{t+b}R)/D_{t+b}$. Optimal worst success gives equality in the average estimate. Hence $\tr[(I-\Pi_{t+b})R]=0$, which by positivity forces $R$ to be supported on $S_{t+b}$. Also the final score is constant on every ray, by continuity and the equality between average and minimum.
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\bpage{How a future demand reads an earlier register}
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:cut}]
+Powers $P_z^{\otimes k}$ span the operators on $S_k$. Indeed the expectation of a matrix on those powers is a polynomial in $z,\bar z$, homogeneous in each. Zero on the unit sphere implies zero everywhere by scaling. In occupation coordinates its coefficients recover all matrix entries, since $z,\bar z$ are an invertible complex linear change from the real and imaginary coordinates. Thus $R=s_{j+1}\Pi_{t+b}$.
+
+The composite is injective as a map on operators. If $X$ has zero image, the integral representation of the projection gives
+\[
+        \int \tr(X^t P_z^{\otimes t})\,P_z^{\otimes b}\,d\mu(z)=0 .
+\]
+Take the trace after left multiplication by $(X^t)^*\otimes I_{b-t}$. The integral of the squared modulus of the coefficient vanishes. Spanning gives $X=0$. An injective linear map on a space of dimension $D_t^2$ cannot factor through a register with fewer than $D_t$ levels. The constructive rule attains the lower bound.
+\end{proof}
+
+This obstruction concerns total dimension. It does not equate that dimension with an amount of coherent storage. In a single long final release a classical description of a random estimate can also consume substantial space. Nor does the proof impose the same minimum on a known continuation of short releases.
+
+\lead{One overlooked distinction}
+At zero input the demanded conjugates are just guesses. The bound still holds if earlier guesses have used all of the machine's capacity to leave systems entangled across dates. A rank argument applied only to the unconditional memory after a guess would miss precisely those correlations. The compression uses the \emph{unnormalised} register on the pass branch.
+
+\bpage{A fixed memory changes the rate}\label{sec:memory}
+Return to one arrival and one release per date. Let $P_n(M)$ be the largest worst-ray all-pass probability for total memory dimension at most $M$, initialised independently of the ray. Time-dependent operations are allowed. No shared external random tape, prearranged entanglement between dates or access to past outputs is free. Allowing mixed initial memory does not cost a register beyond its stated dimension.
+
+For a specified block of $L$ operations accepting any incoming memory, the chance of passing the block is $\tr(E(\psi)\rho)$ on an incoming state $\rho$. This defines an effect $0\le E(\psi)\le I_M$ by linearity and positivity. Put
+\[
+ f(\psi)=\|E(\psi)\|_{\mathrm{op}},\qquad
+ c_L=\sup_{\text{blocks}}\int\log f(\psi)\,d\mu(\psi),
+ \quad \log 0=-\infty .
+\]
+Only the bound allows the best initial state to depend on $\psi$.
+
+\begin{theorem}[An exponential rate with two finite bounds]\label{thm:memory}
+There is a strictly negative finite number $\lambda_M$ such that
+\[
+ \lim_{n\to\infty}\frac1n\log P_n(M)=\lambda_M,\qquad
+ \frac{c_L-\log M}{L}\le\lambda_M\le\frac{c_L}{L}
+ \le\frac{\log(Ms_L)}{L}
+\]
+for every $L\ge1$. In particular $P_n(1)=(2/(d+1))^n$.
+\end{theorem}
+
+\begin{proof}[Upper bounds]\renewcommand{\qedsymbol}{}
+Given previous passes, any remaining memory is a density matrix whenever the branch has positive probability. Its next success is at most $f(\psi)$. A concatenation therefore has maximal probability at most the product of the separate maxima. This makes $c_L$ subadditive. Moreover $f\le\tr E$, and starting at $I_M/M$ gives average probability at most $s_L$. Jensen gives $c_L\le\log(Ms_L)$. Integrating the logarithm also gives $\log P_n(M)\le c_n$. Always $c_n\ge -n\log d$ by independent mixed outputs.
+\end{proof}
+
+\bpage{Replacing random rotations by a public calendar}
+\begin{proof}[Conclusion of the proof]
+Restart each block from $I_M/M$, giving $p(\psi)=\tr E(\psi)/M\ge f(\psi)/M$. For any fixed block first perturb each operation independently with probability $\epsilon$ to replace output and memory by maximally mixed registers. This requires no persistent switch. The new block score $p_\epsilon$ obeys
+\[
+ p_\epsilon\ge(\epsilon/d)^L,\qquad
+ p_\epsilon\ge(1-\epsilon)^L p.
+\]
+Its logarithm is continuous, including at all old zeros.
+
+A rotated block receives input transformed by $U$ and rotates its releases back by $\bar U^*$. It scores $p_\epsilon(U\psi)$. For any $\eta>0$, a finite deterministic list $U_1,\ldots,U_q$ obeys, uniformly in $\psi$,
+\[
+ \frac1q\sum_{i=1}^q\log p_\epsilon(U_i\psi)
+ \ge \int\log p_\epsilon(z)\,d\mu(z)-\eta .
+\]
+Indeed the integrand is uniformly continuous on the compact product of the unitary group and sphere. Partition the group into small measurable pieces and approximate their normalised Haar masses by rationals with common denominator. Repeat one representative according to each numerator.
+
+Cycle through this list, resetting the memory between blocks. A final incomplete cycle of length less than $qL$ can use mixed outputs. First let $n$ grow, then send $\eta,\epsilon$ to zero and take the supremum over blocks. This gives
+\[
+ \liminf n^{-1}\log P_n(M)\ge (c_L-\log M)/L.
+\]
+Since $c_n/n$ tends to its infimum by splitting $n$ into equal blocks and a bounded remainder, letting $L$ grow proves the limit and bounds. Some $L$ satisfies $Ms_L<1$. At $M=1$ identical optimal single-date channels give the lower bound matching the one-step upper bound for each $n$.
+\end{proof}
+
+\bpage{How much can an extra register buy?}
+There is a simple, if incomplete, answer in the limit of large $M$. With $\nu=d-1$ there are positive constants depending only on $d$ with
+\[
+            c_d M^{-2/\nu}\le-\lambda_M
+                    \le C_d M^{-1/\nu}\qquad(M\ge2).
+\]
+For the left inequality choose $L=\lceil K M^{2/\nu}\rceil$ with fixed $K$ large enough that $Ms_L\le1/2$. Theorem~\ref{thm:memory} applies.
+
+For the right inequality put $r=\lfloor c M^{1/\nu}\rfloor$ with $c$ small so that $D_{3r}\le M$, considering first large $M$. Start with $r$ ordinary dates. The successful branch stores $2r$ copies. Discard $r$ of them. Retaining the rest requires only $D_r$ dimensions since a reduced state of a symmetric tensor is supported on the symmetric subspace. Now run blocks of length $r$ starting with this reserve. After each block discard $2r$ copies and keep $r$. No outcome need be reported. On all preceding passes each such block scores
+\[
+               \prod_{i=1}^r\frac{r+2i}{r+2i+\nu}
+                \ge \exp\left(-\sum_{i=1}^r\frac{\nu}{r+2i}\right)
+                \ge e^{-\nu}.
+\]
+The initial cost is incurred once. Dividing the log score by elapsed dates proves the claim, increasing $C_d$ to cover the finitely many remaining $M$.
+
+\feature{Discarding the entire register after each block would introduce an unnecessary logarithm. A partial discard preserves enough of the conditional power to avoid starting again.}
+
+These bounds leave a genuine gap in the power of $M$. The finite-block formula controls the rate at a fixed dimension. It does not settle the growth of the optimal dimension as an accuracy requirement changes. In particular the compulsory-register theorem is about exact optimality for a specified future demand.

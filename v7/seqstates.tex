@@ -1,0 +1,32 @@
+\section{How many states can replace a clock?}
+
+For the binary decision of a time-homogeneous controller, the count of paid transitions following Theorem~\ref{thm:meanseq} can be sharpened. The cubic order has a precedent in the analysis of skip-forward programs for biased coins \cite[Section~VI.D]{bgz}. A two-copy martingale argument gives an explicit bound here.
+
+\begin{theorem}[State count under the absolute ceiling]\label{thm:seqstates}
+An almost surely terminating controller with $M$ states as in Theorem~\ref{thm:meanseq}, subject to $S\le T$ almost surely, has decision variation
+\[
+                          V\le h(M-2)^{1/3}.
+\]
+For any fixed $0<\eta<G(T)$, the least state count yielding $V\ge\eta$ is of order $h^{-3}$ as $h\downarrow0$.
+\end{theorem}
+\begin{proof}
+Within a strongly connected component all internal transitions have zero charge. From each possible entry state, simulate independent randomisation and zero-strength readings until the first exit or the first positive reading is chosen. The latter must exit for either reply, almost surely. Presample the random choices of successor for each possible reply as well. This sampling uses no knowledge of the hypothesis. Each component is entered at most once and infinite internal delay has probability zero. Hence we have a mixture of acyclic binary graphs with at most $M-2$ transient vertices, one per possible transient entry state. It suffices by convexity to treat any fixed graph in this representation. A deterministic jump can ignore a zero-strength reading.
+
+Interpolate the reply law by replacing $\theta$ with $z\in[-1,1]$. At a vertex $i$ let $p_i$ be its visit probability, $f_i$ the probability of ending at the positive terminal starting there, and $d_i$ the mean absolute change of $f$ at departure. Process the vertices in topological order, moving the traveller only at its present vertex. Its current value $f$ is a martingale. If $p$ is the probability of the positive reply and the two successor values are $u,v$, then $d_i=2p(1-p)|u-v|$ and $\partial_z p=2a_i p(1-p)$. Differentiating the finite recursion therefore gives
+\[
+ \left|\partial_z f_{\rm start}\right|\le h\sum_i p_i d_i,
+ \qquad \sum_i p_i d_i^2\le \operatorname{Var}(\text{terminal value})\le1/4.
+\]
+The second inequality follows by conditional Jensen and orthogonality of martingale differences.
+
+Run two independent travellers. At each vertex move the first, then the second. The expected absolute difference of their values cannot decrease at either move, by conditional convexity. If both are at vertex $i$, the first move increases the conditional expectation by $d_i$. This happens with probability $p_i^2$. The expected final difference is at most $1/2$, so $\sum_i p_i^2 d_i\le1/2$. H\"older's inequality now yields
+\[
+ \sum_i p_i d_i
+ \le \Big(\sum_i p_i d_i^2\Big)^{1/3}
+      \Big(\sum_i p_i^2 d_i\Big)^{1/3}(M-2)^{1/3}
+ \le (M-2)^{1/3}/2.
+\]
+Integration from $-1$ to $1$ proves the bound.
+
+For sufficiency take $n=\lfloor T/b(h)\rfloor$ readings of strength $h$ and use majority, breaking ties fairly. The variation tends to $G(T)$ by the normal limit for bounded signs, since $\sqrt n\tanh h\to\sqrt T$ and their variance tends to one. Stop early if the running signed sum of replies reaches magnitude $\lceil L/h\rceil$, and return its sign. Under either hypothesis the probability of early exit for $L>T$ is at most $nh^2/(L-T)^2$ by the martingale maximal inequality applied to the centred sum times $h$. Indeed the absolute drift up to $n$ is at most $T$ in these units. Choose $L$ large enough that the loss in variation, at most twice this bound, leaves the desired margin for small $h$. Recording the time and running sum requires only $O_{T,\eta}(h^{-3})$ states.
+\end{proof}

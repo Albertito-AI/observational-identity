@@ -1,0 +1,58 @@
+\bpage{The day after every finite day}
+Suppose the examiner has kept every entry in an indefinitely long notebook. A colleague has read each finite beginning of it, with its order, its choices and its joint probabilities intact. What fact could have escaped the colleague? And what if the colleague has seen, on each occasion, a different machine explain the entries so far?
+
+These questions concern three statements which have sometimes passed under one name. The two laws may be identical. They may instead admit no conclusive finite test. Or for every prescribed date a substitute may be found which will work until that date. Only the first speaks directly of the law of the complete record.
+
+\feature{For honest countable records, equality at every finite stage leaves no distinction for infinity to reveal. An error which merely stays positive at each finite stage can disappear in the limit. A simulation that is excellent when allowed to wait can fail with probability one for almost every ray when made to deliver on time.}
+
+In \cite{vi} I compared preparations received all at once. A finite list of rays and a whole sphere could behave quite differently. Here the same unknown ray returns each day. The new question is whether information that has not yet arrived can be replaced by memory of what has. Time is imposed as a sequence of irrevocable commitments.
+
+The second experiment asks what a weak binary reading costs. It separates the work done along each possible history from the work done on average. We shall find that this distinction changes even the power of the number of internal states required to reach a given accuracy. The analyses are linked by a common question about allowed records. They do not presume a physical exchange rate between a quantum register and a unit of statistical evidence.
+
+\bpage{Which events belong to the record?}\label{sec:record}
+Let $\mathcal F_n$ be the increasing information from the first $n$ entries of a record, with $\mathcal F=\sigma(\bigcup_n\mathcal F_n)$. Include choices, reported settings and randomisation available to the examiner. For laws $P,Q$ on this same space write $V(P,Q)=\sup_A|P(A)-Q(A)|$.
+
+\begin{proposition}[No additional event]\label{prop:none}
+The full variation is the limit of the prefix variations. Consequently equal prefix laws imply equal probabilities for all measurable events of the record, including decisions made at stopping times and limits of decision rules. If two laws agree for all finite experiments, this conclusion applies to each infinite policy whose every prefix was among those experiments.
+\end{proposition}
+\begin{proof}
+Use the finite dominating measure $P+Q$. Every measurable set can be approximated in this measure by sets from the algebra $\bigcup_n\mathcal F_n$. Indeed the approximable class is closed under complements and finite unions, and countable unions reduce to finite ones by continuity from below. The difference of probabilities changes by at most the measure of the symmetric difference. Take the supremum and use monotonicity.
+\end{proof}
+
+For finite quantum deliveries let the local observables be all matrices on finite prefixes, embedded by tensoring with identity. Consistent density matrices define a bounded linear expectation of norm one on their union and hence a unique continuous extension to its norm closure. For the difference of two such states, the norm is the supremum of the finite norms by density. Half of that norm is the supremum of the prefix trace distances. This proof requires neither a joint probability for incompatible measurements nor a trace-class operator on a chosen infinite tensor product.
+
+Information about an unmeasured variable can always be added by enlarging the final space. Two measures on a product with a secret bit can give it opposite values while agreeing on the whole visible sequence. Reading the bit would then be an additional physical operation. A null-set completion common to the equal laws makes no such difference.
+
+\bpage{A distinction that takes forever}
+Take independent signs with probabilities $(1+\theta x u_i)/2$ for $x=\pm1$, $\theta=\pm1$ and $0\le u_i<1$. Both signs permit every finite string. No finite record, even at an almost surely finite stopping time, permits a certain answer under both hypotheses. Indeed a zero-probability error event at any finite stopping date has zero probability under the other law too.
+
+The affinity of the prefix probabilities, namely the sum of the square roots of the products of corresponding masses, is
+\[
+                   H_n=\prod_{i\le n}\sqrt{1-u_i^2}.
+\]
+For any finite pair $1-H_n\le V_n\le\sqrt{1-H_n^2}$. Use the minimum of the two masses for the first inequality and Cauchy--Schwarz on the difference and sum of square roots for the second. Thus perfect separation of the complete records occurs exactly when $\sum_i u_i^2=\infty$. In that case $V_n\to1$ and one may choose a subsequence of decision dates with summable errors under both laws. Almost surely the answers on that subsequence are eventually correct. No observer is thereby handed the last date on which the answer is wrong.
+
+For a convergent sum the product stays strictly positive, so Proposition~\ref{prop:none} bounds full variation away from one. This elementary special case is consistent with the stronger product-measure dichotomy of Kakutani \cite{kak}. At $u_i=(i+1)^{-\alpha}$ with $\alpha>0$, the boundary is $\alpha=1/2$.
+
+\lead{What was equal?}
+Every finite prefix in this example has the same \emph{support} under the two hypotheses. Its probabilities differ as soon as some $u_i>0$. Substituting support for law would turn an ordinary accumulation of evidence into a false paradox. In the quantum problem below, substituting a terminal comparison for a comparison at each date has an equally striking effect.
+
+\bpage{One substitute for all dates}
+Let $\mathcal S$ be a nonempty compact space of admissible strategies. For each horizon $n$ let $e_n(S)$ be the largest error over the worlds and tests up to that date. Suppose the errors are lower semicontinuous and nondecreasing in $n$. The worlds and allowed tests must be fixed consistently as the horizon increases.
+
+\begin{proposition}[A common strategy]\label{prop:compact}
+Under these hypotheses
+\[
+         \min_{S\in\mathcal S}\sup_n e_n(S)
+                =\sup_n\min_{S\in\mathcal S}e_n(S).
+\]
+\end{proposition}
+\begin{proof}
+At the value on the right the closed sets of strategies meeting that value up to date $n$ are nonempty and nested. Compactness gives a common member. The reverse inequality needs no assumptions.
+\end{proof}
+
+For fixed finite input, output and memory dimensions at each date, take the product of the spaces of channels, including the initial state. Each space is compact by positivity and the partial trace condition on its matrix. A diagonal subsequence gives compactness of the countable product. Finite scores are continuous by matrix multiplication, and their supremum over tests or worlds is lower semicontinuous. A closed constraint on this product is permissible. If optimising separately over truncated machines, require extendibility to an admissible full strategy. Unconstrained channels with those fixed dimensions always have extensions.
+
+Here is a failure with a particularly small alphabet. The desired record consists of zeros. A substitute is required eventually to ring a bell with probability one. For each finite horizon it can ring the next day. Yet the full variation of every substitute from the desired record is one, and even its supremum over finite horizons is one. Eventual ringing is not closed in the prefix topology. The machine that never rings is exactly the missing limit.
+
+One must also distinguish a schedule which is revealed successively from a licence to redesign the past. The next result gives an explicit common machine in a problem where the final-output tasks alone would make no such promise.

@@ -1,22 +1,21 @@
 cff-version: 1.2.0
 message: Use the preferred citation for the paper. This file accompanies its verification software.
-title: What Does a Quantum Observer Remember? Entangled tests, repeated preparations and a law for finite lists
+title: What Can an Infinite Record Reveal? Quantum copies on a schedule and the cost of choosing when to look
 type: software
 authors:
 - family-names: Tan
   given-names: Sin Hon Albert
   orcid: https://orcid.org/0009-0001-8996-7933
-version: '6.0'
+version: '7.0'
 date-released: '2026-12-28'
 url: https://github.com/Albertito-AI/observational-identity
 preferred-citation:
   type: report
-  title: What Does a Quantum Observer Remember? Entangled tests, repeated preparations and a law for finite lists
+  title: What Can an Infinite Record Reveal? Quantum copies on a schedule and the cost of choosing when to look
   authors:
   - family-names: Tan
     given-names: Sin Hon Albert
     orcid: https://orcid.org/0009-0001-8996-7933
-  version: '6.0'
+  version: '7.0'
   year: 2026
-  url: https://github.com/Albertito-AI/observational-identity/blob/main/v6/Observational_Identity_VI.pdf
-  doi: 10.5281/zenodo.25707555
+  url: https://github.com/Albertito-AI/observational-identity/blob/main/v7/Observational_Identity_VII.pdf
