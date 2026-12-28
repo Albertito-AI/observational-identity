@@ -4,6 +4,8 @@
 
 ## When Is a Question Worth Asking? Causal feedback, irreversible measurements and the price of a reply
 
+[Zenodo · 10.5281/zenodo.25705653](https://doi.org/10.5281/zenodo.25705653)
+
 **Version 3.0 · 28 December 2026 · Albert Tan Sin Hon · [ORCID](https://orcid.org/0009-0001-8996-7933)**
 
 [27-page paper](v3/Observational_Identity_III.pdf) · [Offline experiment](v3/Observational_Identity_III_Lab.html) · [Mathematical source](v3/Observational_Identity_III.tex) · [Numerical checks](v3/checks.txt)
