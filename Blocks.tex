@@ -1,0 +1,334 @@
+\bpage{One signal in each row}
+\label{sec:blockgame}
+Draw the galleries of the opening example on a sheet of paper, one square per door.
+Put two squares in the first row, four in the second, and
+double the number at each succeeding row. Either the whole sheet is blank,
+or exactly one square in \emph{every} row is marked. The observer knows the
+strength of the mark in each row. Can she distinguish the two cases?
+
+Put $N_k=2^k$, $k\ge1$. The blank state is $0$. An alternative $x$ is a
+sequence of positions $x_k\in\{1,\ldots,N_k\}$. For an action $a=(k,j)$ and
+given finite heights $h_k>0$, set
+\[
+ f_{k,j}(0)=0,\qquad f_{k,j}(x)=h_k\,\mathbf 1_{\{x_k=j\}},
+ \qquad r_k=\frac{h_k^2}{N_k}.
+\]
+The state space is the disjoint union of a point and a countable product of
+finite discrete spaces. It is compact metrisable. The labels are clopen and
+each coordinate is continuous. The available actions form a countable discrete
+space. We observe $Y_i=\sqrt{b_i}\,f_{a_i}(x)+Z_i$ with fresh independent
+standard normal $Z_i$, $b_i\ge0$, and $\sum_i b_i\le B$ on every path,
+$0<B<\infty$.
+
+In a \emph{predetermined} plan all actions and precisions are fixed given
+an independent random seed. An adaptive plan may also use previous answers.
+Both may use all the data in drawing conclusions. The positions are fixed
+independently of the observer's seed. Each row must contain its mark under
+the alternative. If the observer could count on only a single mark somewhere
+on the entire sheet, the problem would be a different one.
+
+\begin{theorem}[Adaptive observation]\label{thm:blockadaptive}
+There is a measurable verdict on one entire record, correct almost surely
+at every state, if and only if $\sup_k r_k=\infty$.
+\end{theorem}
+\begin{theorem}[Predetermined observation]\label{thm:blockfixed}
+Under a predetermined plan the corresponding condition is
+$\sup_k r_k/k=\infty$.
+\end{theorem}
+
+In each theorem the very same condition characterises the existence of
+guesses converging in probability at every state, or eventually correct almost
+surely at every state. The positive constructions even give uniform convergence
+of error probabilities to zero. We give the arguments separately. The
+earlier theory of sparse sensing supplies methods of elimination and of
+comparison with the blank state \cite{castro,haupt}.
+
+\bpage{The cost of looking in the wrong square}
+Give the alternatives a law $\pi$ by choosing their positions independently
+and uniformly in each row, once and for all. This is a device for testing a
+universal assertion. It imposes no distribution on the actual state of nature.
+Write $P_0,P_x$ for the laws of the record, including the seed, and
+$Q=\int P_x\,\pi(dx)$. A superscript $n$ restricts a law to the seed and the
+first $n$ readings.
+
+\begin{proof}[Necessity in Theorem~\ref{thm:blockadaptive}]
+Suppose $R=\sup_k r_k<\infty$. By convexity of relative entropy in its second
+argument and the chain rule,
+\begin{align*}
+ D(P_0^n\Vert Q^n)
+ &\le \int D(P_0^n\Vert P_x^n)\,\pi(dx)\\
+ &=\frac12\,\mathbb E_0\sum_{i=1}^n b_i
+       \int f_{a_i}(x)^2\,\pi(dx)
+ \ \le\ \frac{BR}{2}.
+\end{align*}
+Indeed at a fixed past the two Gaussian means differ by
+$\sqrt{b_i}f_{a_i}(x)$. The expected log density ratio under the blank law
+is half the square of that difference. The expectation over pasts is also
+under the blank law. This is the reason the position average is exactly
+$h_k^2/N_k$ whenever the observer chooses a square in row $k$. Averaging
+instead over the adaptive history of a marked sheet could invalidate the
+calculation.
+
+For any event in this prefix with probabilities $p$ and $q$ under $P_0$ and
+$Q$, respectively, the same bound holds for
+\[
+ p\log(p/q)+(1-p)\log\big((1-p)/(1-q)\big)
+ \ \ge\ p\log(1/q)-\log 2.
+\]
+This follows by grouping the likelihoods on the event and its complement,
+with the usual limiting conventions. Thus $p\to1$ and $q\to0$ are impossible.
+Pointwise consistent guesses would give just those limits for declarations
+of a blank sheet, by dominated convergence over $\pi$.
+
+An exact verdict on the entire record would supply an event of probabilities
+one and zero. Approximate it in $(P_0+Q)$-measure by finite-prefix events.
+Such approximations exist since the approximable sets form a monotone class
+containing the generating algebra. The same contradiction follows.
+\end{proof}
+
+The argument also gives a numerical obstruction. The binary inequality
+passes to every record event by the same approximation. If the false alarm
+probability is at most $1/2$, take $p\ge1/2$ for the event of declaring a
+blank. Then the average miss probability $q$ is at least $e^{-BR}/4$.
+This bounds the worst miss probability below as well.
+
+\bpage{Why the observer may discard half the squares}
+\begin{proof}[Sufficiency in Theorem~\ref{thm:blockadaptive}]
+Take one row with $N=2^k$, height $h=h_k$ and an integer $s\ge1$.
+In round $\ell=0,\ldots,k$ examine all $N/2^\ell$ surviving squares, once
+each, at individual precision
+\[
+ b^{(\ell)}=\frac{8(s+\ell)\log 2}{h^2}.
+\]
+Until the last round retain the half with the highest readings. Break ties
+by position. At round $k$ use a fresh reading of the last square and declare
+the sheet marked if that reading exceeds $t_k$, where
+$t_\ell=h\sqrt{b^{(\ell)}}/2$.
+
+Conditional on any previous rounds, a surviving mark falls below $t_\ell$
+with probability at most $2^{-s-\ell}$, by the normal tail bound
+$\Pr(Z\ge t)\le e^{-t^2/2}$ for $t\ge0$. The same bound holds for a blank
+square exceeding $t_\ell$. Hence the chance that blank squares exceeding
+$t_\ell$ number at least half the surviving population is at most
+$2\cdot 2^{-s-\ell}$, by Markov's inequality. Outside these two events
+the mark survives a halving round, up to null ties. The last reading has
+conditional error at most $2^{-s-k}$ if the mark survives, or if the whole
+sheet is blank. A union bound gives worst error at most $6\cdot 2^{-s}$.
+The cost on \emph{every} path is at most
+\[
+ \sum_{\ell=0}^k \frac{N}{2^\ell}\,b^{(\ell)}
+ \le \frac{16(s+1)\log 2}{r_k}.
+\]
+
+At stage $m\ge1$ put $s=m+3$. As the ratios are unbounded and each is
+finite, choose a later row making this cost at most $B\,2^{-m}$. Keep the
+last completed guess during a stage, using a fixed guess before the first.
+Stage lengths are finite and deterministic. The uniform error bounds tend
+to zero and are summable over stages. Almost surely only finitely many stages
+err at each state. Take the eventual answer on records where it exists,
+and a fixed default otherwise. This gives the required measurable verdict.
+\end{proof}
+
+For eight squares, the successive populations are $8,4,2,1$. They use
+fifteen readings altogether. Measuring in units of $8\log 2/h^2$, their
+combined cost is
+\[
+ 8s+4(s+1)+2(s+2)+(s+3)=15s+11.
+\]
+There is no randomness in this bill. What the earlier readings purchase
+is the right to choose \emph{where} to spend the next, larger precision
+per square.
+
+\bpage{What a predetermined survey can afford}
+\begin{proof}[Sufficiency in Theorem~\ref{thm:blockfixed}]
+In one row examine each square once at precision
+$b=8(s+k)\log 2/h_k^2$ for an integer $s\ge1$. Report a mark if the maximum
+exceeds $h_k\sqrt b/2$. A blank sheet gives a false alarm with probability
+at most $2^k 2^{-s-k}=2^{-s}$. A marked sheet is missed with probability at
+most $2^{-s-k}$, by examining the marked square alone. The cost is
+\[
+ N_k b=\frac{8(s+k)\log 2}{r_k}.
+\]
+If $r_k/k$ is unbounded, then for each fixed $s$ so is $r_k/(s+k)$.
+With $s=m$ choose increasing rows costing at most $B\,2^{-m}$ at stage $m$.
+The same summability argument applies. Every square to be examined, and its
+precision, is specified in advance.
+\end{proof}
+
+\lead{The converse requires a different argument}
+Suppose $C=\sup_k r_k/k<\infty$. Fix a predetermined schedule. If a seed
+is used, first hold it fixed. Write $b_{kj}$ for the total precision ever
+assigned to square $(k,j)$ and $B_k=\sum_j b_{kj}$. Call a square heavily
+examined if
+\[
+ h_k^2 b_{kj}>\tfrac12\log N_k .
+\]
+The fraction $p_k$ of such squares in row $k$ satisfies
+\[
+ p_k\le\frac{2h_k^2 B_k}{N_k\log N_k}
+       \le \frac{2C B_k}{\log 2}.
+\]
+In particular $\sum_k p_k<\infty$. Choose $k_0$ so that
+$p_k\le1/2$ for all $k\ge k_0$. Under the original product law the event
+that no mark from row $k_0$ onwards occupies a heavily examined square has
+probability $\prod_{k\ge k_0}(1-p_k)>0$, since $\log(1-p_k)\ge-2p_k$ there.
+
+Condition on this event. The positions are still independent, each uniform
+on its permitted set $J_k$, which includes the whole row for $k<k_0$.
+The next calculation shows why a positive fraction of alternatives can
+defeat a survey whose total effort was fixed in advance.
+
+\bpage{A mixture that no fixed survey can exclude}
+\begin{proof}[Necessity in Theorem~\ref{thm:blockfixed}]
+For this fixed schedule let $Q'$ be the mixture under the conditioned law.
+Through reading $n$, let $I_{kj}$ index the visits to square $(k,j)$.
+The likelihood factor for a mark there, relative to blank observations, is
+\[
+ L_{kj}=\exp\!\left(
+ h_k\sum_{i\in I_{kj}}\sqrt{b_i}\,Y_i
+ -\tfrac12 h_k^2\sum_{i\in I_{kj}} b_i\right).
+\]
+Under $P_0$ the factors are independent with means one and second moments
+$\exp(q_{kj})$, $q_{kj}=h_k^2\sum_{i\in I_{kj}} b_i$. Unvisited squares give
+one. The row likelihood $L_k=|J_k|^{-1}\sum_{j\in J_k}L_{kj}$ therefore
+satisfies, for $k\ge k_0$,
+\[
+ \mathbb E_0 L_k^2
+ =1+|J_k|^{-2}\sum_{j\in J_k}(e^{q_{kj}}-1)
+ \le 1+2 N_k^{-1/2},
+\]
+since $e^{q_{kj}}\le\sqrt{N_k}$ and $|J_k|\ge N_k/2$. For earlier rows use
+the finite bounds $\exp(h_k^2 B_k)$. Row factors multiply by independence.
+Since $\sum_k 2^{-k/2}<\infty$, the prefix likelihood has second moment
+bounded by some $M<\infty$ independent of $n$. Thus $Q'(A)\le\sqrt{M P_0(A)}$
+for every prefix event by Cauchy--Schwarz, hence for every record event by
+the monotone class theorem.
+
+A perfect decision would declare a mark on a $P_0$-null event of original
+mixture probability one, hence of $Q'$-probability one. This is impossible.
+For randomised plans, apply Fubini first to the putative decision under the
+blank law and the \emph{original} mixture. Almost every seed would give
+such a separator. Only then fix the seed and condition the prior.
+
+Finally pointwise consistent guesses would have errors tending to zero
+under both the blank law and original mixture. Choose a subsequence with
+summable errors under both. Its eventual answer would separate those laws,
+the contradiction just obtained.
+\end{proof}
+
+\bpage{The error can approach zero without reaching it}
+For each $k$ let $h_k^2=k\,2^k$. Fix $B=16\log 2$. The predetermined scan
+with $s=k$ costs exactly $B$ and has worst error at most $2^{-k}$. Thus
+\[
+ \inf_{\text{predetermined plans of cost at most }B}
+ \ \sup_x \Pr_x\{\text{wrong verdict}\}=0 .
+\]
+Yet $r_k/k=1$. Even if permitted the entire infinite record, no single
+predetermined plan with this cap can attain that infimum. Each improved
+scan spends the same budget afresh. An observer who can act on past
+readings succeeds with any positive budget, since $r_k=k$.
+
+\lead{What if the alternative were named in advance?}
+For any specified alternative the maximal contrast with the blank sheet is
+$\sup_k h_k$. If infinite, an observer told the positions can examine only
+the known marked square in each of a suitably sparse sequence of rows.
+At stage $m$ choose a height with $8m\log 2/h_k^2\le B\,2^{-m}$ and spend
+that precision. The midpoint test has error at most $2^{-m}$. This plan
+works for that pair. Even at $h_k^2=2^k$ every pair consisting of the blank
+and a named alternative admits such a plan, while $r_k=1$ precludes one
+adaptive plan for all alternatives.
+
+\lead{Two safeguards}
+The alternative mean family is nonconvex. Averaging two sheets that differ
+in one row produces a row with two half marks. A random unknown mark has
+a different law from a deterministic pair of half marks. Replacing the
+family by its convex hull changes the problem.
+
+No finite prefix can decide with certainty. Conditional normal densities
+are strictly positive, so for any fixed pair all finite-prefix laws are
+mutually absolutely continuous, including the common seed. An almost surely
+finite error-free stopping rule would declare a blank sheet with positive
+probability by some finite step under the blank law, hence also under a marked
+one. The successful constructions rely on arbitrarily many readings,
+unbounded gain and no fixed charge per reading. A precision cap alone
+does not express the energy or duration of a physical experiment.
+
+\bpage{The least precision for arbitrarily small error}
+The constant $16\log 2$ bought a particularly simple calculation. There
+is a sharp boundary, even when all predetermined randomised plans are
+admitted. Write $e(B)$ for their infimum of worst error, allowing verdicts
+on entire records. The probability averages over the independent design
+seed as well as the observational noise, with the state fixed before the
+seed is drawn.
+
+\begin{theorem}[Precision threshold]\label{thm:blockthreshold}
+Put $L=\limsup_{k\to\infty}r_k/k$ in the extended nonnegative reals.
+For each $0<B<\infty$,
+\[
+             e(B)=0 \quad\Longleftrightarrow\quad B L\ge 2\log 2.
+\]
+When $0<L<\infty$ and $BL\ge 2\log 2$, this zero infimum is never attained.
+\end{theorem}
+
+\begin{proof}[The upper bound, including equality]
+Take a subsequence on which $r_k/k\to L$ and suppose $BL\ge 2\log 2$.
+Write $N=2^k$ and retain a uniformly chosen subset of
+\[
+ m=\left\lfloor N\min\left\{1,\frac{B r_k}{2(1+k^{-1/4})\log N}\right\}
+ \right\rfloor
+\]
+positions. Then $m/N\to1$. For large $k$ examine each retained square at
+precision $B/m$. A retained mark has mean
+$\mu=h_k\sqrt{B/m}\ge\sqrt{2(1+k^{-1/4})\log N}$. Consequently
+$g=\mu-\sqrt{2\log N}\to\infty$, even at equality.
+
+Declare a mark when the maximum exceeds $t=\sqrt{2\log N}+g/2$.
+The false alarm probability is at most $N e^{-t^2/2}\to0$.
+The worst miss probability is at most $1-m/N+e^{-g^2/8}\to0$, as the
+probability of omitting any particular position is $1-m/N$. This last
+point explains the value of drawing positions at random. For finite $L$
+nonattainment of zero follows from Theorem~\ref{thm:blockfixed}.
+\end{proof}
+
+The lower bound must be uniform over all surveys. A separate argument
+against each survey, however conclusive, does not by itself give that bound.
+
+\bpage{A common lower bound for all surveys}
+\begin{proof}[Lower bound in Theorem~\ref{thm:blockthreshold}]
+Suppose $BL<2\log 2$. Choose $BL/\log 2<c<2$ and $k_0$ so that
+$\rho=B\sup_{k\ge k_0}(r_k/k)/(c\log 2)<1$. For a fixed schedule now
+call a square heavy if $h_k^2 b_{kj}>c\log N_k$. Then
+$\sum_{k\ge k_0}p_k\le\rho$. The conditioning event used above has mass
+at least $\delta=1-\rho>0$, and $|J_k|\ge\delta N_k$ in the tail.
+
+Take $1<p<2$ with $pc<2$. For real $u,v$,
+\[
+ |u+v|^p\le |u|^p+p\,\operatorname{sgn}(u)|u|^{p-1}v+2|v|^p .
+\]
+Indeed the signed $(p-1)$st power is H\"older of exponent $p-1$ with
+constant two, by subadditivity on a half-line and the triangle inequality
+across zero. Integrate the derivative along the segment. Applying the
+inequality successively to independent centred summands bounds the
+$p$th absolute moment of their sum by twice the sum of their $p$th
+absolute moments.
+
+Reuse the prefix likelihoods above. Apply the inequality first at $u=1$
+with $v=L_k-1$ and then to the centred sum defining $L_k-1$. Since
+$\mathbb E_0 L_{kj}^p=\exp(p(p-1)q_{kj}/2)$, in the tail
+\begin{align*}
+ \mathbb E_0 L_k^p
+ &\le 1+4|J_k|^{-p}\sum_{j\in J_k}\mathbb E_0|L_{kj}-1|^p\\
+ &\le 1+8\delta^{1-p} N_k^{-(p-1)(1-pc/2)} .
+\end{align*}
+Here $|z-1|^p\le1+z^p$ for $z\ge0$. These factors have bounded product.
+For earlier rows Jensen gives bounds $\exp(p(p-1)h_k^2B/2)$. Thus the
+product bound $M$ is independent of schedule and prefix.
+
+For the event $A$ declaring a mark, H\"older and monotone class extension
+give $Q'(A)\le M^{1/p}P_0(A)^{1-1/p}$. Hence the original mixture satisfies
+\[
+ Q(A^c)\ge\delta\big(1-M^{1/p}P_0(A)^{1-1/p}\big).
+\]
+Integrate this last inequality over seeds. Concavity gives the same bound
+for unconditional probabilities. If the false alarm probability tends to zero, the worst miss probability has lower limit at least $\delta$.
+\end{proof}

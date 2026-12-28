@@ -1,0 +1,34 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Can one plan ever be enough?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152d42;background:#f5f4f0;font:17px/1.55 Georgia,serif}
+main{margin:0 auto;max-width:940px;padding:clamp(15px,4vw,48px)}header,small,label,strong,button,output,footer{font-family:system-ui,sans-serif}
+header,footer{color:var(--a);font-size:13px;font-weight:660;letter-spacing:.09em}header{border-bottom:1px solid #ccd3d3;padding-bottom:16px}h1{font-size:clamp(32px,5vw,48px);line-height:1.13;margin:24px 0 10px}p{margin:10px 0 18px}section{padding:clamp(14px,3vw,25px);background:white;border-radius:12px}
+.controls,.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}label,output{font-weight:640;font-size:14px}output{float:right;color:var(--a)}input{display:block;accent-color:var(--a);width:100%;margin:13px 0 8px}
+svg{display:block;margin:12px auto;width:100%;max-width:680px}svg text{font:16px system-ui;fill:#152d42}strong{font-size:24px;color:var(--a);display:block}
+button{background:var(--a);color:white;border:0;font-weight:620;padding:11px 16px;border-radius:5px;cursor:pointer}
+small{display:block;font-size:14px}footer{letter-spacing:0;margin-top:18px}a{color:inherit}button:focus-visible{outline:3px solid #d48c48;outline-offset:2px}
+@media(max-width:580px){.controls,.grid{grid-template-columns:1fr} body{font-size:16px}svg text{font-size:20px}}
+</style>
+<body style="--a:#5b4284"><main><header>ATLAS OPEN MATHEMATICS &nbsp; / &nbsp; OBSERVATIONAL IDENTITY II</header><h1>Can one plan ever be enough?</h1><p>There are 2ᵏ doors in row k. Either all rows are empty, or each has one hidden signal. Its squared strength is 2ᵏ times k raised to the power p. Can you eventually settle the question?</p>
+<section><div class="controls"><label>Growth exponent p<output id="a0v"></output><input type="range" id="a0" min="0" max="2" step="0.05" value="1"></label><label>Budget in units of 2 ln 2<output id="a1v"></output><input type="range" id="a1" min="0.1" max="2" step="0.1" value="1"></label></div><svg id="plot" viewBox="0 0 520 220" role="img" aria-label="Logarithms of the adaptive and predetermined signal ratios across growing rows"></svg>
+<div class="grid" aria-live="polite"><div><small>With feedback · one successful plan</small><strong id="left"></strong></div><div><small>Fixed schedule · one successful plan</small><strong id="right"></strong></div></div><p id="note"></p>
+<button id="reset">Restore example</button></section><p>Success means eventual correctness with probability one for every state. A finite guarantee is impossible under Gaussian noise. The claims assume a hard total precision budget, no charge per reading and no upper limit on gain. See Theorems 6 to 8.</p>
+<footer>Albert Tan Sin Hon · 28 December 2026 · <a href="https://github.com/Albertito-AI/observational-identity">Source and paper</a> · CC BY 4.0 / MIT</footer></main>
+<script>
+const el=id=>document.getElementById(id), txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>', rect=(x,y,w,h,col)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+col+'"/>'
+const controls=[...document.querySelectorAll('input')];
+const run=()=>{let args=controls.map(a=>{el(a.id+'v').textContent=a.value;return Number(a.value)});update(...args)}
+controls.forEach(c=>c.oninput=run);el('reset').onclick=()=>{controls.forEach(c=>c.value=c.defaultValue);run()}
+
+function update(p,B){
+const pass=p>1||(p===1&&B>=1)
+el('left').textContent=p>0?'Yes':'No'
+el('right').textContent=p>1?'Yes':'No'
+el('note').textContent=!pass?'Every predetermined design has worst error bounded away from zero at this budget.':p===1?'The error can be made arbitrarily small. Yet every single predetermined plan fails somewhere, even if its entire infinite record is available.':'A single predetermined plan can succeed by visiting increasingly informative rows. Feedback also succeeds.'
+let s=txt(12,23,'Growth of log₂ signal ratios')+txt(12,51,'Purple   rₖ')+txt(212,51,'Orange   rₖ / k')+rect(28,148,455,1,'#71838d')
+for(let j=0;j<2;j++){let k=p-j;s+='<path d="M28 148 L483 '+(148-40*k)+'" stroke="'+(j?'#b54b23':'#5b4284')+'" stroke-width="4" fill="none"/>'}
+el('plot').innerHTML=s+txt(14,214,'Row 1')+txt(300,214,'Row 1,024   (log scale)')
+}
+run()
+</script></body></html>

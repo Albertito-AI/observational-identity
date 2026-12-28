@@ -1,0 +1,275 @@
+\input{style}
+\newcommand{\repo}{https://github.com/Albertito-AI/observational-identity}
+\newcommand{\pre}[1]{\href{https://arxiv.org/pdf/#1}{arXiv:#1}}
+\begin{document}\color{ink}\thispagestyle{empty}
+\noindent{\color{sea}\atlas\hfill\smallcap{Observational Identity II\quad / \quad 2.0}}
+\par\vspace{7mm}
+\noindent{\fontsize{23}{28}\selectfont\bfseries What No Observer Can Decide}\par
+\medskip\noindent{\large Known laws, adaptive experiments and a lifetime budget}\par
+\bigskip\noindent\textbf{Albert Tan Sin Hon}\hfill 28 December 2026\\
+\href{https://orcid.org/0009-0001-8996-7933}{\color{slate}\small ORCID 0009-0001-8996-7933}\hfill{\small Mathematical working paper}
+\par\bigskip
+\noindent\includegraphics[width=\linewidth]{branches.pdf}
+\par\smallskip{\footnotesize\color{slate}A search through eight positions. One observer divides the next round of attention before seeing the scores. Another concentrates it on the survivors. The illustration shows one possible history.}
+\lead{Abstract}
+A measurement may exist for each pair of rival worlds, yet there may be no single way of learning which kind of world one inhabits. I ask what remains of this difficulty when the law of every reading is given, successive experiments may depend on all earlier answers, and the observer has indefinitely long to think. For Gaussian instruments I separate agreement of all experimental laws, learning by successive revisions, and a verdict based on the entire infinite record. With a fixed total precision I give the infimum of worst error for compact convex families of possible means. For a countable sequence of searches with one hidden signal per block I obtain different necessary and sufficient conditions for eventual success with and without feedback. In a boundary example fixed plans have arbitrarily small worst error, yet every such plan fails somewhere even with its complete record. These are statements about specified instruments. The assumptions needed to apply them to physical observers form part of the question.
+\vfill
+\noindent{\small\color{sea}\href{\repo}{Source and calculations}\quad / \quad
+\href{https://doi.org/10.5281/zenodo.25704007}{First paper, joint archive}\quad / \quad
+\href{https://github.com/Albertito-AI/five-spheres}{Cosmology series}}\hfill{\small\color{slate}CC BY 4.0}
+
+\bpage{The observer who never has to stop}
+If one has failed to answer a question after a hundred years, it may be a considerable consolation to be allowed a hundred more. I propose to allow the observer all the years she asks for. I shall even let her successor inspect the complete sequence of her notes, although no date exists on which those notes are complete.
+
+What, precisely, has she been allowed to do? If a dynamical law and a complete initial state are put into her hands, a unique evolution leaves no ambiguity of the sort considered here. But one may give her the law of every possible observation without telling her the state. The latter is the more interesting gift.
+
+Suppose a light is concealed in each of a succession of galleries. Gallery $k$ has $2^k$ doors and the light behind its one occupied door has strength $h_k$. The other possibility is that there are no lights at all. The observer knows the sequence $h_k$. She may look behind a door for as small a share of her resources as she pleases. A weaker reading costs less. She has one allowance for the whole enterprise.
+
+\feature{For $h_k^2=k\,2^k$ a suitable observer can eventually be correct with probability one, whatever the positions. An observer assigning all exposures in advance cannot do this, even if she draws the plan at random and hands her entire record to an ideal mathematician.}
+
+Yet, given a modest fixed allowance, she can arrange in advance for her worst error to be less than any specified positive number. Where, then, has the remaining error gone when its infimum is zero?
+
+In the first paper \cite{first} the obstruction concerned exact readings, analytic functions and an obligation to stop. Here even quite ordinary linear readings with independent errors suffice. The difference resides partly in the order of the quantifiers and partly in what the next question may depend on.
+
+\bpage{Which truth and which observer?}
+Write $X=C_+\sqcup C_-$ for a state space partitioned by a binary proposition. Both sides are nonempty. Each question $a$ in a nonempty standard Borel set $A$ has a known real response $f_a(x)$ before noise. The index $x$ includes any unknown initial conditions. The state remains fixed. For each $x$ suppose $a\mapsto f_a(x)$ Borel measurable. When a prior is used the requisite joint measurability is assumed.
+
+An observer starts with an independent random seed and at step $i$ chooses an action $a_i$ and a finite precision $b_i\ge0$ by measurable rules from the seed and earlier replies. She sees
+\begin{equation}\label{read}
+ Y_i=\sqrt{b_i}\,f_{a_i}(x)+Z_i,\qquad Z_i\ \text{independent standard normal}.
+\end{equation}
+The noises are independent of the seed. For $b_i>0$, division by $\sqrt{b_i}$ gives an unbiased measurement of variance $1/b_i$. In the limited experiment
+\begin{equation}\label{cap}
+ \sum_{i\ge1} b_i\le B,\qquad 0<B<\infty,
+\end{equation}
+on every path. All finite allocations obeying the cap are allowed. A stopped experiment can be padded with zero allocations. A predetermined design fixes the whole sequence from its seed. Its decision can use every reply.
+
+\lead{Four tests of success}
+A finite certificate stops almost surely at a finite index with zero probability of error in each state. A learner produces a guess after each step. We distinguish convergence in probability from being eventually correct almost surely at each state. A complete verdict is a measurable function of the seed and infinite sequence, correct almost surely at each state. It need never announce itself at a finite date.
+
+The phrase \emph{every observer} below quantifies over the rules just defined. Computation and memory are free. Precision is an experimental cost. Equating it to energy in joules would require a separate physical theory.
+
+\bpage{The truths no channel can carry}
+Set $F(x)=(f_a(x))_{a\in A}$. This is a list of possible means. Consider all protocols of the preceding section, including a single reading of any chosen positive affordable precision.
+
+\begin{proposition}[Fixed witnesses]\label{fixed}
+Two states give equal transcript laws under every protocol if and only if $F(x)=F(y)$. A binary truth is constant on every such class exactly when it factors set-theoretically through $F$. If it takes both values on one class, the best possible worst error, even for a complete record, is $1/2$.
+\end{proposition}
+\begin{proof}
+Use the same seed and noises. Equal means give the same choices and replies by induction. One unequal coordinate gives different Gaussian laws at once. A constant on each fibre defines a map on the realised profiles by taking that value. Finally, on an opposite pair with common law the errors sum to one. A fair coin attains the lower bound.
+\end{proof}
+
+Equality of singleton outcome distributions would be insufficient in a more general model with correlated noises. Here the conditional law given the past has been specified. Nothing in the factorisation supplies a measurable or stable reconstruction.
+
+\lead{Two reversals}
+Even if every pair is separated, a finite certificate is impossible in this model. Condition on the seed. Every finite vector of replies has a strictly positive density, a product of the successive conditional densities. Integrating over the common seed shows equivalence of finite record laws. A finite declaration with positive probability in one state therefore has positive probability in every other state. Take the countable union over declaration dates.
+
+In the other direction, an infinite record can sometimes carry much more than any finite declaration. With one repeated unit-precision real mean and no total cap, the empirical average converges to the mean almost surely. Every Borel property of that mean has a complete verdict. We shall see that some of these verdicts are beyond the reach of any sequence of provisional opinions.
+
+\bpage{When successive opinions can settle}
+For this section drop the total cap. Suppose $X$ compact metric and each $f_a$ continuous in $x$. Say a set is $F_\sigma$ when it is a countable union of closed sets, relative to $X$. A partition is saturated if equal mean profiles have the same label.
+
+\begin{theorem}[Unbounded total precision]\label{learn}
+The following conditions are equivalent.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Some learner's error tends to zero at every state.
+\item Some predetermined learner is eventually correct almost surely at every state.
+\item The partition is saturated and both sides are $F_\sigma$.
+\end{enumerate}
+The error can tend to zero uniformly exactly when the partition is saturated and both sides are closed.
+\end{theorem}
+
+\begin{proof}
+For a fixed finite step $n$, the probability $p_n(x)$ of a positive guess is continuous even under discontinuous feedback. Indeed, for $x_j\to x$ the total variation distance between successive history laws at $x_j,x$ is bounded by the preceding distance plus
+\[
+ \int \big\|K_i(x_j,h)-K_i(x,h)\big\|_{\rm TV}\,P_x^{i-1}(\dd h).
+\]
+Here $h$ includes the seed, $P_x^{i-1}$ denotes its joint law with earlier replies and $K_i$ is the next reply kernel. Insert the measure with the old history law at $x$ and the new kernel at $x_j$ to get the inequality. At fixed $h$ the action and precision are fixed, so Gaussian translation continuity and dominated convergence finish the induction.
+
+If guesses converge in probability to the label, Proposition~\ref{fixed} gives saturation and
+\[
+ C_+=\bigcup_{m\ge1}\ \bigcap_{n\ge m}\{x:p_n(x)\ge2/3\}.
+\]
+The other side has the corresponding formula with $1-p_n$. Uniform convergence makes the indicator continuous. These arguments need only finite-step continuity and therefore survive a lifetime cap as necessary conditions.
+\end{proof}
+
+\bpage{The construction and its boundary}
+\begin{proof}[Proof of Theorem~\ref{learn}, continued]
+Exhaust the two sides by increasing nonempty compact sets $K_n^+,K_n^-$. Every pair in $K_n^+\times K_n^-$ differs on some coordinate. By continuity and a finite subcover there is a finite list $A_n$ and a number $\delta_n>0$ with
+\[
+ \max_{a\in A_n}|f_a(x)-f_a(y)|\ge\delta_n
+ \quad(x\in K_n^+,\ y\in K_n^-).
+\]
+Measure each listed coordinate precisely enough that the probability of any error exceeding $\delta_n/3$ is at most $2^{-n}$ for the whole stage. Finite precision suffices by a Gaussian tail bound and a union bound. Choose the nearer projected compact set in maximum norm, breaking ties in a fixed way. Hold the last completed answer until a new one is ready. Any given state belongs to its compact set from some stage onwards. The probability of any stage error after stage $m$ is then bounded by the tail of a convergent series. Eventual correctness implies convergence in probability. When the sides are closed, take them in full at every stage. The error bounds are uniform.
+\end{proof}
+
+\lead{One real number}
+On $[0,1]$ take $f(x)=x$. Positivity is learnable with revisions since $(0,1]=\bigcup_n[1/n,1]$. Its complement is closed. Uniform learning fails. Rationality has a complete verdict from the infinite average but admits no such learner. Indeed, a closed subset of the irrationals has empty interior in the interval. If the irrationals were $F_\sigma$, adding the rational singletons would cover a complete interval by countably many nowhere dense sets, contrary to the Baire category theorem.
+
+This distinction has a substantial history in statistical decision theory \cite{genin}. The point here is to check that even the adaptive choice of a possibly discontinuous instrument rule fails to evade the necessity argument. A correct opinion at every sufficiently late date need not come with a date at which its permanence is known.
+
+\bpage{The cost of distinguishing two states}
+Restore the lifetime cap \eqref{cap}. Let $u$ and $v$ be the two profiles in an ordered pair, with positive and negative labels respectively. Put $d=\sup_a |u_a-v_a|$, and let $\Phi$ be the standard normal distribution function. For a decision the risk is the larger of the two error probabilities, averaged over its seed and instrument noise. Infima below include decisions based on the complete record.
+
+\begin{lemma}[A scalar experiment dominates the entire record]\label{scalar}
+If $d<\infty$, every adaptive transcript for this pair can be simulated from a single observation
+\[
+ G\sim N(\pm\sqrt B\,d/2,1)
+\]
+by one random rule independent of the unknown sign. The infimum risk for the pair is $\Phi(-\sqrt B\,d/2)$, interpreted as zero when $d=\infty$.
+\end{lemma}
+\begin{proof}
+Start with $r=Bd^2$ and $R=G$, drawing the seed independently. Given the simulated past, maintain $R\sim N(\pm\sqrt r/2,1)$ conditionally. For the next choice $(a,b)$ made from that past, let $\delta=\sqrt b(u_a-v_a)$. We have $\delta^2\le r$ because all previous decrements together with this one cost at most $Bd^2$. Set $\alpha=\delta/\sqrt r$ when $r>0$ and zero otherwise, $\gamma=\sqrt{1-\alpha^2}$. With fresh standard normal $Z$, report
+\[
+ \sqrt b\,(u_a+v_a)/2+\alpha R+\gamma Z.
+\]
+Keep $R'=\gamma R-\alpha Z$, $r'=r-\delta^2$. Orthogonality gives conditional independence of the reported noise and the new residual, with exactly the required means and unit variances. The induction gives every finite law and hence the infinite law. This is a special form of Gaussian simulation \cite{smith}.
+
+A decision on the simulation cannot beat the scalar equal-prior error, obtained by comparing the two densities at zero. This bounds the larger error below. Spending $B$ at one coordinate with contrast tending to $d$ gives the matching infimum by a midpoint test, also when the contrast is unbounded. If $d=0$ use a coin.
+\end{proof}
+
+\bpage{A sharp result for convex alternatives}
+Write $K_\pm=F(C_\pm)$ and suppose that each is compact in the product topology on $\R^A$ and convex. Overlap is allowed. The risk now takes the supremum over all states.
+
+\begin{theorem}[Lifetime risk]\label{convex}
+With the channel \eqref{read} and budget \eqref{cap} put
+\[
+ d_*=\min_{u\in K_+,\,v\in K_-}\ \sup_{a\in A}|u_a-v_a|.
+\]
+The infimum risk over all adaptive decisions equals that over finite predetermined designs. Both are
+\[
+ \boxed{\displaystyle \Phi(-\sqrt B\,d_*/2).}
+\]
+Here $d_*$ can be infinite. No compactness of the action set is required.
+\end{theorem}
+\begin{proof}
+The lower semicontinuous extended distance attains its minimum on the compact product. When finite, Lemma~\ref{scalar} applied to a minimising pair gives the lower bound. For $d_*=0$ toss a fair coin. Otherwise fix $0<c<d_*$. The sets where one contrast exceeds $c$ in absolute value form an open cover of the product. Take a finite subcover indexed by $J$.
+
+In $\R^J$ the projected difference $K_+|_J-K_-|_J$ is compact convex and disjoint from $[-c,c]^J$. A strict separating vector $w$ normalised to $\sum_{a\in J}|w_a|=1$ gives
+\[
+ \min_{u\in K_+}\sum_{a\in J}w_a u_a-
+ \max_{v\in K_-}\sum_{a\in J}w_a v_a>c .
+\]
+For instance use the vector between nearest points of the two compact sets and differentiate the squared distance along each line segment in its set.
+
+Spend $B|w_a|$ once per nonzero coefficient. Use $\sum_a\sgn(w_a)\sqrt{|w_a|}\,Y_a$, with one independent reading per term. This has variance one and a gap in means greater than $\sqrt B\,c$. Bisect the gap and take $c$ up to $d_*$. This is also the proof when $d_*=\infty$.
+\end{proof}
+
+\bpage{A pair, a family and a whole lifetime}
+\begin{corollary}\label{exhaust}
+Suppose each class can be exhausted by increasing nonempty families whose images are compact and convex. Under any fixed positive lifetime cap a learner can be eventually correct almost surely at every state if and only if every opposite pair has unbounded contrast. This condition also characterises a complete verdict and pointwise consistency in probability.
+\end{corollary}
+\begin{proof}
+A single bounded-contrast pair gives a positive lower bound for every decision. In the converse direction give stage $m$ precision $B2^{-m}$ and apply Theorem~\ref{convex} to the two families at level $m$. Use a finite predetermined design with error below $2^{-m}$. Each state is covered eventually, and the errors have a summable tail. Use the limiting label wherever it exists, with an arbitrary default elsewhere.
+\end{proof}
+
+\lead{A calculation in two channels}
+Let the negative class have profile $(0,0)$ and the positive class have profiles $(s,2-2s)$, $0\le s\le1$. For either channel taken alone, a positive state gives exactly the negative reading law. The nearest positive profile in maximum norm is $(2/3,2/3)$. The weights $(2/3,1/3)$ give the constant weighted mean $2/3$ over the entire segment. At $B=9$ the exact risk is $\Phi(-1)$, about $0.158655$.
+
+\fig{convex.pdf}{Left, the square of radius $2/3$ touches the positive segment. Right, the two worst densities of the weighted statistic. Each shaded tail is an error probability for one hypothesis.}
+
+\input{Blocks}
+
+\bpage{What remains when the state itself is random?}
+The measurement errors in \eqref{read} are renewed. The unknown sky usually is not. Let a continuous real field $f$ on a compact metric space $A$ be drawn once from a Borel probability law $\Pi_i$ on $C(A)$, $i=0,1$. The action $a$ reads $f(a)$ with the channel noise. Which field law was used? All apparatus randomness is independent of the initial draw.
+
+\begin{proposition}[Finite precision erases singularity]\label{mix}
+Under \eqref{cap} the two complete transcript laws are mutually absolutely continuous, even for singular field laws. For every coupling $\gamma$ of $\Pi_0,\Pi_1$ the larger error is bounded below by
+\[
+ \int\Phi\!\left(-\frac{\sqrt B}{2}\,\|f-g\|_\infty\right)
+ \gamma(\dd f,\dd g)>0.
+\]
+\end{proposition}
+\begin{proof}
+Fix the protocol. Given any two deterministic fields, the simulation in Lemma~\ref{scalar} applies with finite contrast. The two scalar densities are everywhere positive and the simulation uses a common kernel, so the two transcript laws have precisely the same null events. If an event has zero probability in the first mixture, it has zero conditional probability for at least one field and hence for all of them. Interchange the mixtures. Measurability follows by successive integration of the observation kernels, first on cylinders and then by monotone class.
+
+For each pair the average of the two conditional errors is bounded below by the scalar equal-prior error, by the same proof. Integrate over $\gamma$. The average of the resulting errors is at most their maximum. The integrand is strictly positive on every pair.
+\end{proof}
+
+This requires neither bounded support of the priors nor a finite expected supremum. It also precludes pointwise convergence of the two error probabilities to zero along a sequence of ever more elaborate designs with the same cap. A bare claim that the ideal fields are mutually singular says little about such a laboratory.
+
+\bpage{A physical question with an exact answer}
+Take a line with metric $a(t)^2(-\dd t^2+\dd z^2)$, $0\le t<T$, $a(t)=(1-t/T)^{-1}$. A stationary clock has unlimited proper time. Consider a freely propagating massless scalar test field in this two-dimensional spacetime. Its wave equation reduces to the ordinary one, since $\sqrt{|\det g|}\,g^{ij}$ is constant. In particular
+\[
+ \phi(t,z)=u(z-t)+v(z+t)
+\]
+solves it for arbitrary smooth compactly supported profiles. The local characteristic readings
+\[
+ (\phi_z-\phi_t)/2=u'(z-t),\qquad
+ (\phi_z+\phi_t)/2=v'(z+t)
+\]
+can be separated by the stipulated instruments. Let locally absolutely continuous receiving paths start at the origin with $|y'|\le\beta<1$. Impose this speed bound almost everywhere. Allow only these two calibrated measurements on those paths, with no disturbance of the field. The initial data vary. The equation and the background are known.
+
+\begin{proposition}[A complete description of the invisible data]\label{wave}
+Set $L=(1+\beta)T$. Two states give the same characteristic readings on every such path precisely when their $u'$ agree on $(-L,0]$ and their $v'$ agree on $[0,L)$. The criterion is unchanged for equality in law of all protocols with the channel \eqref{read} at these events and any positive budget.
+\end{proposition}
+\begin{proof}
+At time $t$, $y(t)-t\in[-(1+\beta)t,0]$ and $y(t)+t\in[0,(1+\beta)t]$. This gives sufficiency, including feedback by induction with common seeds and noises. Conversely, travelling at speed $\beta$ to the left realises every first argument, and travelling to the right every second argument. One reading of positive precision detects any difference in law.
+\end{proof}
+
+Even a swarm of test probes descended from the origin reporting to the receiver cannot enlarge these intervals. At any contributing event $(s,z)$, $|z|\le s$ and $|y(t)-z|\le t-s$. These inequalities imply $y(t)-t\le z-s\le0$ and $0\le z+s\le y(t)+t$.
+
+\bpage{A truth concealed even from a perfect detector}
+Write $U=u'$ and $V=v'$. For continuous weights $p,q$ consider the initial quantity
+\[
+ J_{p,q}=\int_{\R}p(z)U(z)\,\dd z+\int_{\R}q(z)V(z)\,\dd z.
+\]
+It is instructive that simply saying the weights must vanish outside the two visible intervals would be wrong. Each derivative integrates to zero. This constrains how two hidden components may be joined.
+
+\begin{corollary}[The invisible complement]\label{weights}
+$J_{p,q}$ is constant on the classes of Proposition~\ref{wave} precisely when $p$ is a single constant off $[-L,0]$ and $q$ a single constant off $[0,L]$. The two constants may differ.
+\end{corollary}
+\begin{proof}
+Subtracting global constants from the weights changes nothing. Agreement on the visible intervals now proves sufficiency. Conversely, fix any two points in the open complement of the first closed interval, even in different components. Take $U$ to be the difference of two smooth unit-integral bumps concentrating at the two points, both supported in the complement. Its primitive starting from zero at the far left has compact support. Put $V=0$. This state gives the same readings as zero, so the two weighted averages must agree. Shrinking the bumps proves equality of the two values of $p$. Repeat for $q$.
+\end{proof}
+
+A simpler hidden truth is the presence of a right-moving pulse wholly to the right of zero at the initial time. Compare $u=v=0$ with a nonzero $u$ supported in $(1,2)$ and $v=0$. The conserved conformal wave energy $\int(U^2+V^2)\dd z$ differs. Indeed the usual half-sum of squared time and space derivatives integrates to this expression after translation. Even the field value itself vanishes throughout the accessible cone in this example.
+
+The field is a test field. Measuring the absolute value of $\phi$ as well as its derivatives would change the general classification. Gravitational response, a preparation record or an observer already standing by the pulse would constitute different experiments.
+
+\bpage{Reading the boundary numerically}
+To see why a limiting statement can be hard to recognise in a modest calculation, take $h_k^2=k2^k$ and use exactly the budget $B=2\log 2$. In Theorem~\ref{thm:blockthreshold} write $m$ for the random subset size, $\mu$ for the shifted mean and $t$ for the threshold. Independence gives the exact error probabilities
+\begin{align*}
+ e_0&=1-\Phi(t)^m,\\
+ e_1&=(1-m/N)\Phi(t)^m
+      +(m/N)\Phi(t-\mu)\Phi(t)^{m-1}.
+\end{align*}
+These expressions include the chance of omitting the mark. A simulation that always places it in a retained square would conceal the most interesting part of the boundary calculation.
+
+\fig{threshold.pdf}{The equality case of Theorem~\ref{thm:blockthreshold}. The horizontal axes use the row number $k$. Already at $k=64$ the row contains more than $10^{19}$ positions. The right panel uses logarithmic probability scaling.}
+
+The accompanying program uses logarithms for the normal tail and integer arithmetic for the subset size at equality. It also checks a finite feedback search in which the decision to keep a position is followed by a fresh reading. Reusing the largest of the old scores in the final step would give a different null law.
+
+\feature{A resource model that charges even a small positive fixed amount per question allows only finitely many questions. No error-free full decision survives that change here. Increasingly large signal heights and arbitrarily cheap measurements matter in the positive results.}
+
+\bpage{Which part of the argument is at issue?}
+The passage from a countable union of closed sets to a sequence of opinions has close predecessors. Genin and Kelly \cite{genin} give a topological characterisation of statistical solvability in chance and almost surely. Theorem~\ref{learn} spells out how the argument works for a compact parameter space of controlled Gaussian responses. The feedback kernel can jump with the record. One cannot simply suppose that the experiment at step $n$ is a continuous function of the state.
+
+The Gaussian comparison in Lemma~\ref{scalar} belongs with the adaptive simulation of Smith and Thakurta \cite{smith}. The separation argument in Theorem~\ref{convex} draws on a classical principle for convex testing \cite{gold} and is related to uniform approximation in design \cite{dette}. The product topology permits a finite separating design arbitrarily close to the infimum. The Gaussian simulation prevents feedback with countably many stages from improving it.
+
+For sparse searches, likelihood comparisons under the blank law and the iterative removal of unpromising positions have clear antecedents \cite{castro,haupt}. The claim offered for scrutiny is narrower. It concerns one infinite configuration with a mark in every row under one pathwise allowance. Theorems~\ref{thm:blockadaptive}, \ref{thm:blockfixed} and \ref{thm:blockthreshold} together distinguish two existence thresholds and the different threshold for a zero infimum. They include a randomised design at the critical constant. I have no proof of historical priority.
+
+\lead{A problem left open}
+Let each additional choice of instrument require a known positive cost $c_k$ for row $k$, besides precision. How rapidly must $c_k$ decay to preserve the separation between one successful plan and arbitrarily accurate plans? Charging $c_k$ once per row, once per instrument, or once per reading gives three different questions. The last of them may destroy a search whose likelihood calculation is sound.
+
+\feature{A question about all observers becomes testable when we specify the observations they may share, the cost of asking, and the occasion on which an answer is owed.}
+
+\clearpage
+\section{Sources and reproducibility}
+All proofs are given above. The numerical scripts check examples and bounds. A finite calculation cannot verify a statement about the existence of an infinite protocol. Links refer to the versions used for the stated pinpoints.
+\begingroup\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\bibitem{first} A. Tan Sin Hon. \emph{When Are Two Universes the Same? Identity, experiments and adaptive inference}. Observational Identity I, 1.0 (2026), \S\S 1--3, 7. \href{https://doi.org/10.5281/zenodo.25704007}{Joint deposit with Five Spheres VIII}.
+\bibitem{genin} K. Genin and K. T. Kelly. The topology of statistical verifiability. \emph{Electronic Proceedings in Theoretical Computer Science} 251 (2017), 236--250. Theorem 4.3. \pre{1707.09378}.
+\bibitem{gold} A. Goldenshluger, A. Juditsky and A. Nemirovski. Hypotheses testing by convex optimization. \pre{1311.6765}, version 7, \S 2.3.1, pp.~5--6, especially the discussion after (7).
+\bibitem{dette} H. Dette and S. Titoff. Optimal discrimination designs. \emph{Annals of Statistics} 37 (2009), 2056--2082. Theorem 2.1. \pre{0908.1912}.
+\bibitem{smith} A. Smith and A. Thakurta. Fully adaptive composition for Gaussian differential privacy. \pre{2210.17520}, Theorem 1 and proof. The common mechanism here is a comparison of two experiments under a sum of squared Gaussian shifts.
+\bibitem{castro} R. M. Castro. Adaptive sensing performance lower bounds for sparse signal detection and support estimation. \emph{Bernoulli} 20 (2014), 2217--2246. \S 2 and proof of Theorem 3.1. \pre{1206.0648}.
+\bibitem{haupt} J. Haupt, R. Castro and R. Nowak. Distilled sensing. Adaptive sampling for sparse detection and estimation. \pre{1001.5311}, version 2, Algorithm 1.
+\end{thebibliography}
+\endgroup
+\lead{Research record}
+\noindent\href{\repo}{Independent project archive} \quad / \quad \href{https://github.com/Albertito-AI/observational-identity/blob/main/experiments.py}{Calculations and figure source}\par
+\smallskip\noindent\small Working paper, 28 December 2026. OpenAI Codex assisted with research, proofs, internal adversarial review, writing, figures and computation. Independent peer review remains open. Original text and illustrations are available under Creative Commons Attribution 4.0. Code is available under the MIT licence.
+\end{document}
