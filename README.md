@@ -37,6 +37,14 @@ sh build.sh
 
 Check the supplied files before rebuilding. Platform differences can affect PDF metadata, typography and final digits. Numerical checks illustrate the analysis. They do not prove the theorems.
 
+## ATLAS Nic III · When the instrument itself changes
+
+Albert Tan Sin Hon · 29 December 2026
+
+Did the source grow brighter, or did the instrument grow more sensitive? The same six values can settle the question under one observing schedule and leave it open under another. If each pair is used only once, the receivers may drift and one report can be wrong by any amount, nine reports first make a finite guarantee possible. With common positive bounds on log error and drift, ten achieve the least possible error. The optimal ten form a pentagon on one date and its five diagonals on the other.
+
+[Paper](https://albertito-ai.github.io/Albertito-AI/math-arcade/applied-physics/ATLAS_Nic_III.pdf) · [Interactive laboratory](https://albertito-ai.github.io/Albertito-AI/math-arcade/applied-physics/ATLAS_Nic_III_Lab.html) · [Ten results](https://albertito-ai.github.io/Albertito-AI/math-arcade/applied-physics/#atlas-nic-iii) · [DOI 10.5281/zenodo.25755042](https://doi.org/10.5281/zenodo.25755042)
+
 ## ATLAS Nic II · When one reading can be wrong
 
 Albert Tan Sin Hon · 29 December 2026
