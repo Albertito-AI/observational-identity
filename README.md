@@ -39,7 +39,7 @@ Check the supplied files before rebuilding. Platform differences can affect PDF 
 
 ## Applied physics companion
 
-[What can one more measurement tell us?](https://github.com/Albertito-AI/Albertito-AI/tree/main/site/math-arcade/applied-physics) is a separate collection of five ATLAS working papers by Albert Tan Sin Hon, dated 29 December 2026. It applies observational identity to wireless charging, coupled resonators, clock signals, lensed supernovae and electrical diagnostics. [Fifteen named contributions](https://github.com/Albertito-AI/Albertito-AI/blob/main/site/math-arcade/applied-physics/ATLAS_Contribution_Register.pdf) state the assumptions, paper pages and supporting files. These calculations have undergone internal review. Historical priority and empirical validation remain open. The Zenodo identifiers for the Observational Identity series refer only to their respective editions. [Zenodo edition 1.0 · 10.5281/zenodo.25723371](https://doi.org/10.5281/zenodo.25723371).
+[What can one more measurement tell us?](https://github.com/Albertito-AI/Albertito-AI/tree/main/site/math-arcade/applied-physics) is a separate collection of five ATLAS working papers by Albert Tan Sin Hon, dated 29 December 2026. It applies observational identity to wireless charging, coupled resonators, clock signals, lensed supernovae and electrical diagnostics. [Fifteen named contributions](https://github.com/Albertito-AI/Albertito-AI/blob/main/site/math-arcade/applied-physics/ATLAS_Contribution_Register.pdf) state the assumptions, paper pages and supporting files. [Zenodo edition 1.0 · 10.5281/zenodo.25723371](https://doi.org/10.5281/zenodo.25723371).
 
 ## Earlier edition
 
