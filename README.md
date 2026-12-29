@@ -37,6 +37,14 @@ sh build.sh
 
 Check the supplied files before rebuilding. Platform differences can affect PDF metadata, typography and final digits. Numerical checks illustrate the analysis. They do not prove the theorems.
 
+## ATLAS Nic · The product of two unseen powers
+
+A station can establish that one of two deliveries reached 130 milliwatts while remaining unsure whether the first reached 100. What relationship between the two unseen quantities survives every change of circuit that preserves the readings?
+
+In [ATLAS Nic](https://albertito-ai.github.io/Albertito-AI/math-arcade/applied-physics/#atlas-nic), Albert Tan Sin Hon gives the **sharp power interval** for a fixed record and proves **completeness of the power product** across finite passive reciprocal links at fixed voltage and loads. The **odd returns theorem** quantifies recovery from incomplete pairwise products. The **four-reading residual identity** explains why a transverse displacement can leave only a second-order trace.
+
+[Paper](https://albertito-ai.github.io/Albertito-AI/math-arcade/applied-physics/ATLAS_Nic.pdf) · [Interactive laboratory](https://albertito-ai.github.io/Albertito-AI/math-arcade/applied-physics/ATLAS_Nic_Lab.html) · [Results and calculations](https://albertito-ai.github.io/Albertito-AI/math-arcade/applied-physics/ATLAS_Nic_Research.zip) · [Zenodo · 10.5281/zenodo.25741563](https://doi.org/10.5281/zenodo.25741563)
+
 ## Applied physics companion
 
 [What can one more measurement tell us?](https://github.com/Albertito-AI/Albertito-AI/tree/main/site/math-arcade/applied-physics) is a separate collection of five ATLAS working papers by Albert Tan Sin Hon, dated 29 December 2026. It applies observational identity to wireless charging, coupled resonators, clock signals, lensed supernovae and electrical diagnostics. [Fifteen named contributions](https://github.com/Albertito-AI/Albertito-AI/blob/main/site/math-arcade/applied-physics/ATLAS_Contribution_Register.pdf) state the assumptions, paper pages and supporting files. [Zenodo edition 1.0 · 10.5281/zenodo.25723371](https://doi.org/10.5281/zenodo.25723371).
