@@ -37,6 +37,14 @@ sh build.sh
 
 Check the supplied files before rebuilding. Platform differences can affect PDF metadata, typography and final digits. Numerical checks illustrate the analysis. They do not prove the theorems.
 
+## ATLAS Nic II · When one reading can be wrong
+
+Albert Tan Sin Hon · 29 December 2026
+
+Two receivers are each compared with six others. Even if one pair report can be wrong by any amount, the ratio of the two gains has a sharp error bound. Neither individual log gain has a finite bound. Which other relationships survive? The paper characterises all exactly observable functions and derives the comparison budgets for protecting every gain in a two-hub array.
+
+[Paper](https://albertito-ai.github.io/Albertito-AI/math-arcade/applied-physics/ATLAS_Nic_II.pdf) · [Interactive laboratory](https://albertito-ai.github.io/Albertito-AI/math-arcade/applied-physics/ATLAS_Nic_II_Lab.html) · [Nine results](https://albertito-ai.github.io/Albertito-AI/math-arcade/applied-physics/#atlas-nic-ii) · [DOI 10.5281/zenodo.25753908](https://doi.org/10.5281/zenodo.25753908)
+
 ## ATLAS Nic · The product of two unseen powers
 
 A station can establish that one of two deliveries reached 130 milliwatts while remaining unsure whether the first reached 100. What relationship between the two unseen quantities survives every change of circuit that preserves the readings?
